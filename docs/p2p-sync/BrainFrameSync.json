@@ -3889,8 +3889,8 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "6e2d7411-2dc2-4187-84d0-e05119550348",
             "zIndex": -1,
+            "id": "6e2d7411-2dc2-4187-84d0-e05119550348",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "Peer Storage",
@@ -3928,8 +3928,8 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "dc3c69fd-f6fa-42cc-bd01-d187c29f0af5",
             "zIndex": -1,
+            "id": "dc3c69fd-f6fa-42cc-bd01-d187c29f0af5",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "Blind Peer Application",
@@ -3946,11 +3946,11 @@
                 "d27fa8f1-8835-4d7c-ac39-1d0471f12e26",
                 "54208ed5-17bc-4ad7-9725-60ea53633c10",
                 "38c0f296-8723-47da-957e-78193066b73e",
-                "e999ebbf-0a4b-45df-99bb-2cb1c1fb07a4",
                 "14552b01-fc82-4710-8e4d-1d1101b0436d",
                 "750e7bc8-be4f-4715-b2e2-be767c168b37",
                 "adc670cc-0b44-4f9f-92a3-8caca7d48de7",
-                "c5ad7396-717b-46c3-872c-e1da94bb95ed"
+                "c5ad7396-717b-46c3-872c-e1da94bb95ed",
+                "e999ebbf-0a4b-45df-99bb-2cb1c1fb07a4"
               ],
               "containedElements": [
                 "164465bc-acb2-4166-b401-10a92a0dd3a3",
@@ -4104,6 +4104,7 @@
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 3,
             "ports": {
               "groups": {
                 "top": {
@@ -4187,7 +4188,6 @@
               ]
             },
             "id": "dd1a9d1b-1312-456b-b909-fc99470214e5",
-            "zIndex": 3,
             "data": {
               "type": "tm.Store",
               "name": "Encrypted Data",
@@ -4228,6 +4228,7 @@
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 4,
             "ports": {
               "groups": {
                 "top": {
@@ -4311,7 +4312,6 @@
               ]
             },
             "id": "36a178ce-2e78-4665-84a9-951e0be6cc95",
-            "zIndex": 4,
             "data": {
               "type": "tm.Store",
               "name": "Unencrypted\nMetadata",
@@ -4352,6 +4352,7 @@
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 5,
             "ports": {
               "groups": {
                 "top": {
@@ -4435,7 +4436,6 @@
               ]
             },
             "id": "9b6a1e21-84ab-4165-a64b-3bc30c9689c8",
-            "zIndex": 5,
             "data": {
               "type": "tm.Store",
               "name": "Iceberg catalog",
@@ -5090,60 +5090,6 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "Records the standalone\ndoes not have",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": [
-                "dc3c69fd-f6fa-42cc-bd01-d187c29f0af5"
-              ]
-            },
-            "labels": [
-              "Records the standalone\ndoes not have"
-            ],
-            "id": "e999ebbf-0a4b-45df-99bb-2cb1c1fb07a4",
-            "source": {
-              "cell": "164465bc-acb2-4166-b401-10a92a0dd3a3",
-              "port": "fae39c2f-dc87-4366-92c4-554d6de2abdf"
-            },
-            "target": {
-              "cell": "a55957e8-112b-4602-8c81-102f39bc00df",
-              "port": "8371b4b1-c3ba-4689-8b51-9b56713f420a"
-            },
-            "vertices": [
-              {
-                "x": 650,
-                "y": 260
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
               "name": "Records\n(rejected)",
               "description": "All incoming records from a removed peer are rejected",
               "outOfScope": false,
@@ -5331,6 +5277,60 @@
             ]
           },
           {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Records the member\ndoes not have",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "dc3c69fd-f6fa-42cc-bd01-d187c29f0af5"
+              ]
+            },
+            "labels": [
+              "Records the member\ndoes not have"
+            ],
+            "id": "e999ebbf-0a4b-45df-99bb-2cb1c1fb07a4",
+            "source": {
+              "cell": "164465bc-acb2-4166-b401-10a92a0dd3a3",
+              "port": "fae39c2f-dc87-4366-92c4-554d6de2abdf"
+            },
+            "target": {
+              "cell": "a55957e8-112b-4602-8c81-102f39bc00df",
+              "port": "8371b4b1-c3ba-4689-8b51-9b56713f420a"
+            },
+            "vertices": [
+              {
+                "x": 650,
+                "y": 260
+              }
+            ]
+          },
+          {
             "position": {
               "x": 570,
               "y": 345.00000000000045
@@ -5354,6 +5354,7 @@
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 11,
             "ports": {
               "groups": {
                 "top": {
@@ -5437,7 +5438,6 @@
               ]
             },
             "id": "abf18736-87a5-4fb3-a4b6-0ea9da57b602",
-            "zIndex": 11,
             "data": {
               "type": "tm.Store",
               "name": "Key Pair",
@@ -5478,6 +5478,7 @@
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 12,
             "ports": {
               "groups": {
                 "top": {
@@ -5561,7 +5562,6 @@
               ]
             },
             "id": "8725a595-4f52-4a93-bf90-94e88c5e529b",
-            "zIndex": 12,
             "data": {
               "type": "tm.Store",
               "name": "Storage\nConfiguration",
@@ -5602,6 +5602,7 @@
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 13,
             "ports": {
               "groups": {
                 "top": {
@@ -5685,7 +5686,6 @@
               ]
             },
             "id": "811b002c-b7a7-4411-88d2-c17220218b45",
-            "zIndex": 13,
             "data": {
               "type": "tm.Store",
               "name": "Storage Credentials",
@@ -5723,6 +5723,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 14,
             "ports": {
               "groups": {
                 "top": {
@@ -5806,7 +5807,6 @@
               ]
             },
             "id": "d7f7b324-b34a-4e72-8ba5-6289742c3e96",
-            "zIndex": 14,
             "data": {
               "type": "tm.Actor",
               "name": "Operator",
@@ -5830,7 +5830,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Standalone\nPeer"
+                "text": "Member\nPeer"
               },
               "body": {
                 "stroke": "#333333",
@@ -5840,6 +5840,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 15,
             "ports": {
               "groups": {
                 "top": {
@@ -5923,11 +5924,10 @@
               ]
             },
             "id": "a55957e8-112b-4602-8c81-102f39bc00df",
-            "zIndex": 15,
             "data": {
               "type": "tm.Process",
-              "name": "Standalone\nPeer",
-              "description": "",
+              "name": "Member\nPeer",
+              "description": "Any current member, including other blind peers.",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
@@ -5937,6 +5937,13 @@
               "isWebApplication": false,
               "privilegeLevel": "",
               "threats": []
+            },
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove"
+              ],
+              "name": null
             }
           },
           {
@@ -5960,6 +5967,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 16,
             "ports": {
               "groups": {
                 "top": {
@@ -6043,7 +6051,6 @@
               ]
             },
             "id": "3dc02feb-b9b7-4807-8b92-a0b87961eded",
-            "zIndex": 16,
             "data": {
               "type": "tm.Process",
               "name": "Joining\nPeer",
@@ -6080,6 +6087,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 17,
             "ports": {
               "groups": {
                 "top": {
@@ -6163,7 +6171,6 @@
               ]
             },
             "id": "15c18bf0-40ba-4261-998d-503a66ce47d9",
-            "zIndex": 17,
             "data": {
               "type": "tm.Process",
               "name": "Removed\nPeer",
@@ -6200,6 +6207,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 18,
             "ports": {
               "groups": {
                 "top": {
@@ -6283,7 +6291,6 @@
               ]
             },
             "id": "78d1786d-dc29-4d62-89d8-f09b7cfb69cd",
-            "zIndex": 18,
             "data": {
               "type": "tm.Actor",
               "name": "Any other\ninternet host",
@@ -6318,7 +6325,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Standalone\nPeer N"
+                "text": "Member\nPeer N"
               },
               "body": {
                 "stroke": "#333333",
@@ -6414,8 +6421,8 @@
             "id": "1a648c04-7fe8-44c9-a200-77321db1870e",
             "data": {
               "type": "tm.Process",
-              "name": "Standalone\nPeer N",
-              "description": "",
+              "name": "Member\nPeer N",
+              "description": "Any current member, including other blind peers.",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
@@ -7449,100 +7456,6 @@
             "target": {
               "cell": "66f4ac4c-41c8-4aea-b28b-6aae814cea2c",
               "port": "58226640-5cf0-42ee-ada3-5b4133169f6c"
-            },
-            "vertices": []
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": "block"
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Send/receive",
-              "description": "All data between the standalone peer and the blind peer hosted by the services passes through this network ingress. First block of any attempted improper access.",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": true,
-              "isEncrypted": true,
-              "isPublicNetwork": true,
-              "protocol": "brainframe over https",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "Send/receive"
-            ],
-            "id": "66dbdf55-353f-4759-bc4d-76cc04fba0e5",
-            "source": {
-              "cell": "1a648c04-7fe8-44c9-a200-77321db1870e",
-              "port": "2e54ed6a-0c5e-4897-bb21-cd3c7280f10a"
-            },
-            "target": {
-              "cell": "66f4ac4c-41c8-4aea-b28b-6aae814cea2c",
-              "port": "58226640-5cf0-42ee-ada3-5b4133169f6c"
-            },
-            "vertices": []
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": "block"
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Send/receive",
-              "description": "All data from outside, after initial sanitization/scrubbing.",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": true,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "brainframe",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "Send/receive"
-            ],
-            "id": "fcb2bf53-7cdd-43ed-9a32-d051a7a60c3f",
-            "source": {
-              "cell": "66f4ac4c-41c8-4aea-b28b-6aae814cea2c",
-              "port": "05aa7f40-6fa4-4799-aa95-551d1d1e0146"
-            },
-            "target": {
-              "cell": "3cc6c12f-b9df-46d0-8ab0-2f5ae4cc56c1",
-              "port": "57be725a-df6c-479b-8591-122d9765e7f5"
             },
             "vertices": []
           },
@@ -10409,6 +10322,110 @@
             "vertices": []
           },
           {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Send/receive",
+              "description": "All data from outside, after initial sanitization/scrubbing.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "brainframe",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Send/receive"
+            ],
+            "id": "fcb2bf53-7cdd-43ed-9a32-d051a7a60c3f",
+            "source": {
+              "cell": "66f4ac4c-41c8-4aea-b28b-6aae814cea2c",
+              "port": "05aa7f40-6fa4-4799-aa95-551d1d1e0146"
+            },
+            "target": {
+              "cell": "3cc6c12f-b9df-46d0-8ab0-2f5ae4cc56c1",
+              "port": "57be725a-df6c-479b-8591-122d9765e7f5"
+            },
+            "vertices": [],
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead"
+              ],
+              "name": null
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Send/receive",
+              "description": "All data between the member peer and the blind peer hosted by the services passes through this network ingress. First block of any attempted improper access.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "brainframe over https",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Send/receive"
+            ],
+            "id": "66dbdf55-353f-4759-bc4d-76cc04fba0e5",
+            "source": {
+              "cell": "1a648c04-7fe8-44c9-a200-77321db1870e",
+              "port": "2e54ed6a-0c5e-4897-bb21-cd3c7280f10a"
+            },
+            "target": {
+              "cell": "66f4ac4c-41c8-4aea-b28b-6aae814cea2c",
+              "port": "58226640-5cf0-42ee-ada3-5b4133169f6c"
+            },
+            "vertices": []
+          },
+          {
             "position": {
               "x": 1444.5,
               "y": 608
@@ -11746,7 +11763,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Keeper N, Standalone Peer N, Blind Peer N,\nand Blind Peer N Storage are all single items\nin this diagram, but in the real world are simply\none of many. The diagram will not include\nduplicate entries for these items."
+                "text": "Keeper N, Member Peer N, Blind Peer N,\nand Blind Peer N Storage are all single items\nin this diagram, but in the real world are simply\none of many. The diagram will not include\nduplicate entries for these items."
               }
             },
             "visible": true,
@@ -11755,7 +11772,7 @@
             "id": "fa8b3640-f469-4c3e-834e-0b5908502ae8",
             "data": {
               "type": "tm.Text",
-              "name": "Keeper N, Standalone Peer N, Blind Peer N,\nand Blind Peer N Storage are all single items\nin this diagram, but in the real world are simply\none of many. The diagram will not include\nduplicate entries for these items.",
+              "name": "Keeper N, Member Peer N, Blind Peer N,\nand Blind Peer N Storage are all single items\nin this diagram, but in the real world are simply\none of many. The diagram will not include\nduplicate entries for these items.",
               "hasOpenThreats": false
             }
           },
@@ -12572,8 +12589,8 @@
             },
             "visible": true,
             "shape": "td-text-block",
-            "id": "71b12a1b-aaa5-4beb-99c9-88b649da1aed",
             "zIndex": 35,
+            "id": "71b12a1b-aaa5-4beb-99c9-88b649da1aed",
             "data": {
               "type": "tm.Text",
               "name": "This is the service's own\nimplementation of a\nBlind Peer, not a copy\nof the Blind Peer diagram.\nIts flows are analyzed here.",
@@ -12601,6 +12618,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 36,
             "ports": {
               "groups": {
                 "top": {
@@ -12684,7 +12702,6 @@
               ]
             },
             "id": "239223a8-b54e-4fce-8770-a79df3a1cd44",
-            "zIndex": 36,
             "data": {
               "type": "tm.Actor",
               "name": "Infrastructure\nProviders",

@@ -58,6 +58,128 @@ table. Running STRIDE and LINDDUN against each adversary supplies the Threats
 table: for example, the service against Information disclosure and Linking, or
 a stolen writing peer against Tampering and Elevation of privilege.
 
+## Data-flow diagrams (BrainFrameSync.json)
+
+Entries here concern the Threat Dragon model behind 01's data-flow diagram
+section. Each entry names its diagram, the element or arrow, the text there as
+of the 2026-12-03 07:05 save, and which field to change: the **label** (shown
+on the canvas) or the **description** (shown only in the side panel). `python3
+-I docs/p2p-sync/check3.py docs/p2p-sync/BrainFrameSync.json` rechecks every
+H, L, P and B entry, and accepts its words in either field.
+
+### Hosted Sync Service - Logging & Monitoring
+
+- [ ] **L1.** *Hosted Sync Service - Logging & Monitoring* diagram. Add two
+  **processes**, named exactly as in the Hosted Sync Service diagram so they
+  count as copies: "Payment Processor Webhook" and "Reconciliation". Draw:
+  1. Payment Processor Webhook → **Service Logs**. Label: "Webhook logging";
+     description: "Events received, signature failures."
+  2. Reconciliation → **Service Logs**. Label: "Reconciliation logging";
+     description: "Corrections made."
+
+  Draw no other arrows on the copies; their other arrows are in the Hosted
+  Sync Service diagram.
+- [ ] **L2.** *Hosted Sync Service - Logging & Monitoring* diagram. Delete the
+  actor **Service Operator** and its two arrows ("System Status" and "Admin
+  Login Information Requests"). The Hosted Sync Service diagram already has
+  Admin Console ↔ Service Operator, and an arrow belongs in one diagram only.
+- [ ] **L3.** *Hosted Sync Service - Logging & Monitoring* diagram. Draw an
+  arrow from **Service Logs** to **Retention**. Label: "Expired entries";
+  description: "Retention reads which entries are past their age, and counts
+  them for its audit entry."
+
+### Standalone Peer
+
+- [ ] **P1.** *Standalone Peer* diagram. Add a **process** named "Member
+  Peers"; description: "Any other member of the ensemble, of any type,
+  including blind peers." Draw:
+  1. **Peer** → Member Peers. Label: "Records out"; description: "Signed
+     records, agreement records, membership records, key-packages."
+  2. Member Peers → **Peer**. Label: "Records in"; description: "Records Peer
+     does not have yet, and refusals (for example, a blind peer over quota)."
+- [ ] **P2.** *Standalone Peer* diagram. Add a **process** named "Joining
+  Peer". Draw Joining Peer → **Peer**, label "Invitation acceptance"; and
+  **Peer** → Joining Peer, label "Missing records".
+- [ ] **P3.** *Standalone Peer* diagram. Add an **actor** (not a process: it
+  is no longer a member) named "Removed Peer". Draw Removed Peer → **Peer**.
+  Label: "Records"; description: "Quarantined on a writing UI peer, dropped on
+  any other."
+- [ ] **P4.** *Standalone Peer* diagram. Add an **actor** named "Any Network
+  Host"; description: "Anything on the LAN or the internet that is not a
+  member." Draw Any Network Host → **Peer**. Label: "Connection attempts";
+  description: "Unauthenticated connections and fake discovery answers."
+- [ ] **P5.** *Standalone Peer* diagram, after P4. Draw **Peer** → **Any
+  Network Host**. Label: "Discovery broadcast"; description: "mDNS: service,
+  version, peer ID, device name."
+- [ ] **P6.** *Standalone Peer* diagram, arrow **Keeper → Peer**. Label now:
+  "Edits, Commands, Pairing"; description now ends "Keeper confirms pairing
+  with other peers". Keep the label. Append to the description: "Keeper
+  enters cloud API keys for Cloud Backup."
+- [ ] **P7.** *Standalone Peer* diagram, process **Peer**. Description now:
+  "UI Peer, Headless Peer. Can be reading or writing." Append: "Writes
+  diagnostic logs to stderr (note names with --trace-scan); the operating
+  system is out of scope."
+
+### Blind Peer
+
+- [ ] **B1.** *Blind Peer* diagram, process **Standalone Peer**; description
+  empty. Do this only if blind peers sync with each other (for example, a NAS
+  blind peer and the hosted service); if they never do, skip it. Rename it to
+  "Member Peer", and set its description: "Any current member, including other
+  blind peers."
+- [ ] **B2.** *Blind Peer* diagram. Draw an arrow from **Operator** to **Blind
+  Peer**. Label: "Invitation"; description: "Ensemble ID, admitting peer's
+  fingerprint, where to connect."
+- [ ] **B3.** *Blind Peer* diagram. Draw an arrow from **Blind Peer** to
+  **Operator**. Label: "Peer ID, fingerprint"; description: "Shown so the
+  operator can give them to the admitting keeper."
+- [ ] **B4.** *Blind Peer* diagram, process **Removed Peer**, which has an
+  arrow in ("Records (rejected)") but none out. Either:
+  - change it from a process to an **actor** (delete and re-add it, then
+    redraw "Records (rejected)" from it to Blind Peer); or
+  - draw **Blind Peer** → Removed Peer, label "Connection refused".
+- [ ] **B5.** *Blind Peer* diagram, actor **Any other internet host**. Rename
+  it to "Any Network Host"; description: "Anything on the LAN or the internet
+  that is not a member." Then draw **Blind Peer** → Any Network Host. Label:
+  "Discovery broadcast"; description: "mDNS, when the blind peer runs on a
+  LAN."
+- [ ] **B6.** *Blind Peer* diagram, process **Blind Peer**. Description now:
+  "Can be run locally inside a LAN, or on the public internet. Model depicts
+  on the internet due to higher risk factor there." Append: "Writes diagnostic
+  logs to stderr; the operating system is out of scope."
+
+### Decisions still to make
+
+Each names the diagram it changes and what each answer adds there.
+
+- [ ] **D7. Is Cloud Backup part of BrainFrame, or an outside tool?** Changes
+  the *Standalone Peer* diagram, process Cloud Backup ("Files get copied and
+  placed plain, never interpreted").
+  - Part of BrainFrame: 01's AS11 (`01:396`) says backups happen outside
+    BrainFrame, so change AS11. Then draw app-data ↔ Cloud Backup,
+    bidirectional, label "Encryption keys", since the keys live in app-data
+    (`06:272`).
+  - Outside tool: change Cloud Backup from a process to an actor, as File
+    Sync Tools is, and delete the Cloud configuration and Cloud credentials
+    stores and their arrows.
+
+### Remaining diagram work
+
+In this order, after the entries above.
+
+- [ ] **R1.** Trust boundaries: draw them on every diagram. As of 2026-12-03,
+  Standalone Peer has one, Blind Peer two, and the two hosted diagrams none.
+- [ ] **R2.** Level 0: rebuild the *BrainFrame Sync* diagram, which holds 7
+  leftover nodes and no flows, as one process each for Peer, Blind Peer and
+  Hosted Sync Service, plus the actors they talk to.
+- [ ] **R3.** Balancing: check each level-1 diagram's outside arrows against
+  level 0's arrows into and out of the matching process.
+- [ ] **R4.** STRIDE: go over every element and arrow for Spoofing, Tampering,
+  Repudiation, Information disclosure, Denial of service and Elevation of
+  privilege, recording each threat in Threat Dragon.
+- [ ] **R5.** LINDDUN: the same, for Linking, Identifying, Non-repudiation,
+  Detecting, Data disclosure, Unawareness and Non-compliance.
+
 ## Threat model (01)
 
 Entries here concern [01-threat-model.md](01-threat-model.md): what can go
@@ -126,6 +248,13 @@ question.
   01:529 holds what the service needs (account IDs, for billing) and what a
   blind peer needs. Marking each item "blind peer", "service" or both answers
   half of the question.
+- [ ] **F46. Blind peers sync with each other, but no document says so.**
+  Decided 2026-12-03 (D2), and drawn as "Member Peer" in the Blind Peer and
+  Hosted Sync Service diagrams. The README glossary's **Blind peer** entry
+  (`README:162`) now reads: "a peer that receives, stores, and passes on
+  history it cannot read. It cannot check what it carries. …" Add a sentence
+  there, such as: "Blind peers sync with any member, including other blind
+  peers, for example a NAS blind peer and the hosted service."
 
 ### Housekeeping
 

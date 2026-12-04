@@ -1,0 +1,49 @@
+accounts -> admin console
+admin console -> provisioning
+admin console -> service operator
+any internet host -> network ingress
+any internet host -> web frontend
+billing and matching -> admin console
+billing and matching -> provisioning
+billing and matching -> reconciliation
+billing and matching -> web frontend
+blind peer n -> blind peer n storage
+blind peer n -> usage metering
+blind peer n storage -> admin console
+blind peer n storage -> usage metering
+brainframe email provider -> keeper n
+ci/cd system -> deployment
+deployment -> infrastructure secret store
+deployment -> peer secret store
+deployment -> terraform state
+infrastructure secret store -> payment processor webhook
+infrastructure secret store -> provisioning
+infrastructure secret store -> reconciliation
+infrastructure secret store -> web frontend
+keeper email provider -> keeper n
+keeper n -> payment processor
+keeper n -> web frontend
+legal system -> service operator
+network ingress -> blind peer n
+payment processor -> keeper n
+payment processor -> payment processor webhook
+payment processor -> reconciliation
+payment processor webhook -> billing and matching
+payment processor webhook -> provisioning
+peer secret store -> blind peer n
+peer secret store -> network ingress
+provisioning -> blind peer n
+reconciliation -> billing and matching
+reconciliation -> payment processor
+reconciliation -> provisioning
+service operator -> admin console
+service operator -> ci/cd system
+service operator -> legal system
+standalone peer n -> network ingress
+usage metering -> usage records
+usage records -> web frontend
+web frontend -> accounts
+web frontend -> brainframe email provider
+web frontend -> keeper email provider
+web frontend -> keeper n
+web frontend -> payment processor

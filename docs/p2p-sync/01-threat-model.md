@@ -339,7 +339,6 @@ flowchart LR
   n6 <-.->|"Configures, Uses, Reports"| n7
   n5 <-->|"Subscriptions and Subscription Statuses"| n11
   n5 -->|"Notifies Keeper"| n13
-  n14 -->|"Manages Configuration"| n5
   n9 <-->|"Manages, Reports"| n5
   n6 <-->|"Uses, Monitors"| n5
   n5 <-->|"Infrastructure, DNS, certificates"| n15
@@ -352,6 +351,8 @@ flowchart LR
   n5 <-->|"OIDC verification"| n12
   n6 <-.->|"Payment Information and Verification"| n11
   n9 <-.->|"Support Request, Ownership Confirmation"| n6
+  n14 <-->|"Manages Configuration"| n5
+  n16 -->|"Records (Rejected)"| n5
 ```
 
 Notes on this diagram:
@@ -566,6 +567,7 @@ flowchart LR
   end
   n12(("Member Peer N"))
   n13["Any Network Host"]
+  n14["Removed Peer"]
   n13 -->|"Attempts to access"| n11
   n9 <-->|"Read/write"| n10
   n10 -->|"Reads disk usage"| n2
@@ -583,6 +585,7 @@ flowchart LR
   n7 -->|"Read-only storage credentials"| n2
   n2 -->|"Usage records writing"| n6
   n6 -->|"Per-engram Usage"| n4
+  n14 -->|"Records (Rejected)"| n11
 ```
 
 Notes on this diagram:

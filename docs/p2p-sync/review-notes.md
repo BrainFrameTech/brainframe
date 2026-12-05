@@ -71,8 +71,6 @@ H, L, P and B entry, and accepts its words in either field.
 
 In this order, after the entries above.
 
-- [ ] **R3.** Balancing: check each level-1 diagram's outside arrows against
-  level 0's arrows into and out of the matching process.
 - [ ] **R4.** STRIDE: go over every element and arrow for Spoofing, Tampering,
   Repudiation, Information disclosure, Denial of service and Elevation of
   privilege, recording each threat in Threat Dragon.

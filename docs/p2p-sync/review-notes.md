@@ -71,11 +71,6 @@ H, L, P and B entry, and accepts its words in either field.
 
 In this order, after the entries above.
 
-- [ ] **R1.** Trust boundaries: draw them on every diagram. As of 2026-12-03,
-  Standalone Peer has one, Blind Peer two, and the two hosted diagrams none.
-- [ ] **R2.** Level 0: rebuild the *BrainFrame Sync* diagram, which holds 7
-  leftover nodes and no flows, as one process each for Peer, Blind Peer and
-  Hosted Sync Service, plus the actors they talk to.
 - [ ] **R3.** Balancing: check each level-1 diagram's outside arrows against
   level 0's arrows into and out of the matching process.
 - [ ] **R4.** STRIDE: go over every element and arrow for Spoofing, Tampering,

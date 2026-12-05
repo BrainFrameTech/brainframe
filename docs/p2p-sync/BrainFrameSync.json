@@ -19,8 +19,90 @@
         "cells": [
           {
             "position": {
-              "x": 80,
-              "y": 50
+              "x": 579.2499999999994,
+              "y": 279.9999999999999
+            },
+            "size": {
+              "width": 270,
+              "height": 460
+            },
+            "attrs": {
+              "label": {
+                "text": "An Ensemble"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "64526f80-5931-4edc-8c13-522a6d7e354b",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "An Ensemble",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "4b95fa2e-b9b2-44f0-9e0b-5e59c5e30c79",
+                "15a288eb-cafc-481c-a10b-447383762eb8",
+                "c8f43f9c-d65d-41f3-b29a-0910bf253e11",
+                "2c2f1034-39fd-4b72-882f-66b8689cdeb2",
+                "a975a95c-ae74-4e64-8d56-f0602f1cc5e5",
+                "4d44594b-65a9-4eb6-a44d-4478b234eb84",
+                "b28da08f-d2b6-4b73-aa7f-6c1fd5696971",
+                "a7add39a-8537-456c-9f0c-5f93c60a89b0",
+                "97522276-5b34-4024-806d-40a2074b3bc5"
+              ],
+              "containedElements": [
+                "34504430-6b07-48e8-ab14-9a00bdd9cafa",
+                "42e2d483-7cde-47dd-a88a-4428175a0f4d",
+                "edb22658-354c-4b3c-b11f-2e19ec0b2e29"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 1216,
+              "y": 340.00000000000006
+            },
+            "size": {
+              "width": 200,
+              "height": 160
+            },
+            "attrs": {
+              "label": {
+                "text": "Multiple Engram\nHosting"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "c98edc76-ea6e-41b1-a7d6-1452064b78a0",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Multiple Engram\nHosting",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "9c12c7ca-5ae6-4f83-8741-40d1613cc8e1",
+                "2c2f1034-39fd-4b72-882f-66b8689cdeb2",
+                "f6887703-c6f5-4ac6-a452-9dc2ea14f9b9",
+                "427ea52f-8ec6-4c3f-9c1b-612cb36a5be7",
+                "10ad4cfb-b4a1-4ef0-80af-1f5739ffb40f",
+                "51118084-4ea3-4f3c-9fb9-593a1c300a0e",
+                "988c0fd5-d928-4224-97ff-4a6e64c7bb4d",
+                "2029f7ed-a9dc-4f8d-9541-206fb1aa879b",
+                "a2ff7ab7-41cd-44d0-9479-e3809c461dd1"
+              ],
+              "containedElements": [
+                "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 989.5,
+              "y": 320.00000000000006
             },
             "size": {
               "width": 112.5,
@@ -28,7 +110,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Keeper 1"
+                "text": "Keeper"
               },
               "body": {
                 "stroke": "#333333",
@@ -38,6 +120,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 1,
             "ports": {
               "groups": {
                 "top": {
@@ -121,10 +204,9 @@
               ]
             },
             "id": "a015423d-fd4a-400b-949c-37eb4c9bb1d4",
-            "zIndex": 1,
             "data": {
               "type": "tm.Actor",
-              "name": "Keeper 1",
+              "name": "Keeper",
               "description": "",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -136,125 +218,8 @@
           },
           {
             "position": {
-              "x": 274,
-              "y": 50
-            },
-            "size": {
-              "width": 112.5,
-              "height": 60
-            },
-            "attrs": {
-              "text": {
-                "text": "Keeper 2"
-              },
-              "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
-              }
-            },
-            "visible": true,
-            "shape": "actor",
-            "ports": {
-              "groups": {
-                "top": {
-                  "position": "top",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                },
-                "right": {
-                  "position": "right",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                },
-                "bottom": {
-                  "position": "bottom",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                },
-                "left": {
-                  "position": "left",
-                  "attrs": {
-                    "circle": {
-                      "r": 4,
-                      "magnet": true,
-                      "stroke": "#5F95FF",
-                      "strokeWidth": 1,
-                      "fill": "#fff",
-                      "style": {
-                        "visibility": "hidden"
-                      }
-                    }
-                  }
-                }
-              },
-              "items": [
-                {
-                  "group": "top",
-                  "id": "e340159e-c0b7-4cad-b715-888cc1a9cd6d"
-                },
-                {
-                  "group": "right",
-                  "id": "2e1db439-f8a1-4702-828d-eea62cc8e580"
-                },
-                {
-                  "group": "bottom",
-                  "id": "8e5bdacf-0478-462d-8bc4-2064f45de766"
-                },
-                {
-                  "group": "left",
-                  "id": "be6fdd29-5b55-4781-b2f8-3a63536d38a0"
-                }
-              ]
-            },
-            "id": "96c32dc4-3bc7-4e99-9c6f-af81ef9df66b",
-            "zIndex": 2,
-            "data": {
-              "type": "tm.Actor",
-              "name": "Keeper 2",
-              "description": "",
-              "isTrustBoundary": false,
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "providesAuthentication": false,
-              "threats": []
-            }
-          },
-          {
-            "position": {
-              "x": 454,
-              "y": 50
+              "x": 806.75,
+              "y": 160
             },
             "size": {
               "width": 112.5,
@@ -272,6 +237,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 3,
             "ports": {
               "groups": {
                 "top": {
@@ -355,7 +321,6 @@
               ]
             },
             "id": "07fd6beb-aacc-41be-b91d-f13f5969b00c",
-            "zIndex": 3,
             "data": {
               "type": "tm.Actor",
               "name": "File Sync\nTools",
@@ -370,8 +335,8 @@
           },
           {
             "position": {
-              "x": 627,
-              "y": 50
+              "x": 1880,
+              "y": 230
             },
             "size": {
               "width": 112.5,
@@ -389,6 +354,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 4,
             "ports": {
               "groups": {
                 "top": {
@@ -472,7 +438,6 @@
               ]
             },
             "id": "8fe711c1-ef75-4780-abee-c228c8597624",
-            "zIndex": 4,
             "data": {
               "type": "tm.Actor",
               "name": "Legal System",
@@ -487,16 +452,16 @@
           },
           {
             "position": {
-              "x": 470,
-              "y": 250
+              "x": 753,
+              "y": 330
             },
             "size": {
-              "width": 60,
-              "height": 60
+              "width": 80,
+              "height": 90
             },
             "attrs": {
               "text": {
-                "text": "UI Peer"
+                "text": "Standalone\nPeer"
               },
               "body": {
                 "stroke": "#333333",
@@ -506,6 +471,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 5,
             "ports": {
               "groups": {
                 "top": {
@@ -589,10 +555,153 @@
               ]
             },
             "id": "34504430-6b07-48e8-ab14-9a00bdd9cafa",
-            "zIndex": 5,
             "data": {
               "type": "tm.Process",
-              "name": "UI Peer",
+              "name": "Standalone\nPeer",
+              "description": "UI, Headless, Reading, Writing",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 130,
+              "y": 130
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Keeper, Standalone Peer, and Blind Peer,\nare all single items in this diagram, but in the\nreal world are simply one of many. The diagram\nwill not include duplicate entries for these items."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 8,
+            "id": "bcb4213c-e071-4eeb-adee-54c0239875b4",
+            "data": {
+              "type": "tm.Text",
+              "name": "Keeper, Standalone Peer, and Blind Peer,\nare all single items in this diagram, but in the\nreal world are simply one of many. The diagram\nwill not include duplicate entries for these items.",
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 763,
+              "y": 620
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Blind\nPeer"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 9,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "8dc7b63d-bcd8-4f61-b96e-dfaab4d1116f"
+                },
+                {
+                  "group": "right",
+                  "id": "9d61bf89-60d4-45b2-8db9-48cb883cadd1"
+                },
+                {
+                  "group": "bottom",
+                  "id": "9034acb3-882a-4bc0-a51e-2d645a29445e"
+                },
+                {
+                  "group": "left",
+                  "id": "2f82da33-05fd-4f47-8e7a-ee7a0293c8cc"
+                }
+              ]
+            },
+            "id": "42e2d483-7cde-47dd-a88a-4428175a0f4d",
+            "data": {
+              "type": "tm.Process",
+              "name": "Blind\nPeer",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -607,28 +716,26 @@
           },
           {
             "position": {
-              "x": 577,
-              "y": 250
+              "x": 1271,
+              "y": 400
             },
             "size": {
-              "width": 120,
-              "height": 60
+              "width": 90,
+              "height": 90
             },
             "attrs": {
               "text": {
-                "text": "Engram Files"
+                "text": "Hosted\nSync\nService"
               },
-              "topLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
-              },
-              "bottomLine": {
+              "body": {
+                "stroke": "#333333",
                 "strokeWidth": 1.5,
                 "strokeDasharray": null
               }
             },
             "visible": true,
-            "shape": "store",
+            "shape": "process",
+            "zIndex": 10,
             "ports": {
               "groups": {
                 "top": {
@@ -695,27 +802,2593 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "77ed1492-8e3b-4ec7-82eb-ebfb496e2e50"
+                  "id": "8dc7b63d-bcd8-4f61-b96e-dfaab4d1116f"
                 },
                 {
                   "group": "right",
-                  "id": "73a1ff03-cb27-43a8-a4e0-4ae00d9e0752"
+                  "id": "9d61bf89-60d4-45b2-8db9-48cb883cadd1"
                 },
                 {
                   "group": "bottom",
-                  "id": "dfc84569-df9d-476f-83ff-6f63504de78b"
+                  "id": "9034acb3-882a-4bc0-a51e-2d645a29445e"
                 },
                 {
                   "group": "left",
-                  "id": "3bf899d3-d12b-47d0-ba9d-140da029397a"
+                  "id": "2f82da33-05fd-4f47-8e7a-ee7a0293c8cc"
                 }
               ]
             },
-            "id": "2c1d496b-fd88-405b-be1d-7dff2a1641ad",
-            "zIndex": 6,
+            "id": "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6",
+            "data": {
+              "type": "tm.Process",
+              "name": "Hosted\nSync\nService",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Backup/Restore",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "64526f80-5931-4edc-8c13-522a6d7e354b"
+              ]
+            },
+            "labels": [
+              "Backup/Restore"
+            ],
+            "id": "4b95fa2e-b9b2-44f0-9e0b-5e59c5e30c79",
+            "source": {
+              "cell": "34504430-6b07-48e8-ab14-9a00bdd9cafa",
+              "port": "eabe29cf-67e7-40fc-870d-c7b5b7139bf1"
+            },
+            "target": {
+              "cell": "867045b8-2d74-430d-a586-4c12a10f91c4",
+              "port": "06c292ba-1299-44fa-9c21-bc3088b98745"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Cross\nMachine\nSync",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "64526f80-5931-4edc-8c13-522a6d7e354b"
+              ]
+            },
+            "labels": [
+              "Cross\nMachine\nSync"
+            ],
+            "id": "15a288eb-cafc-481c-a10b-447383762eb8",
+            "source": {
+              "cell": "34504430-6b07-48e8-ab14-9a00bdd9cafa",
+              "port": "eabe29cf-67e7-40fc-870d-c7b5b7139bf1"
+            },
+            "target": {
+              "cell": "07fd6beb-aacc-41be-b91d-f13f5969b00c",
+              "port": "8e5bdacf-0478-462d-8bc4-2064f45de766"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Operates",
+              "description": "Retrieves Peer ID, manages invitations",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "64526f80-5931-4edc-8c13-522a6d7e354b"
+              ]
+            },
+            "labels": [
+              "Operates"
+            ],
+            "id": "c8f43f9c-d65d-41f3-b29a-0910bf253e11",
+            "source": {
+              "cell": "9f187299-7828-4516-b847-04040986676e",
+              "port": "b2e4a759-4af9-4e9d-834f-0481551cd6f0"
+            },
+            "target": {
+              "cell": "42e2d483-7cde-47dd-a88a-4428175a0f4d",
+              "port": "9034acb3-882a-4bc0-a51e-2d645a29445e"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Records",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Records"
+            ],
+            "id": "eff13c67-3498-4858-8fa4-7c87e117e0db",
+            "source": {
+              "cell": "edb22658-354c-4b3c-b11f-2e19ec0b2e29",
+              "port": "1b190148-4dec-4f4e-aae5-dae43e9d748c"
+            },
+            "target": {
+              "cell": "34504430-6b07-48e8-ab14-9a00bdd9cafa",
+              "port": "4f554fd6-aa99-4965-94f6-65e1c9c2b406"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Records",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Records"
+            ],
+            "id": "93309800-0f74-4aad-8440-e696e5fd66b2",
+            "source": {
+              "cell": "42e2d483-7cde-47dd-a88a-4428175a0f4d",
+              "port": "8dc7b63d-bcd8-4f61-b96e-dfaab4d1116f"
+            },
+            "target": {
+              "cell": "edb22658-354c-4b3c-b11f-2e19ec0b2e29",
+              "port": "8ff0bc76-2dbd-4bd4-909a-7699ed74f8e5"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Attempts to\nAccess",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "c98edc76-ea6e-41b1-a7d6-1452064b78a0"
+              ]
+            },
+            "labels": [
+              "Attempts to\nAccess"
+            ],
+            "id": "9c12c7ca-5ae6-4f83-8741-40d1613cc8e1",
+            "source": {
+              "cell": "2e4e4d1c-c18f-43c7-bbbe-ae2ecce0df8e",
+              "port": "b9be1230-0d54-4152-a1bf-d61cd7812334"
+            },
+            "target": {
+              "cell": "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6",
+              "port": "2f82da33-05fd-4f47-8e7a-ee7a0293c8cc"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Records",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "64526f80-5931-4edc-8c13-522a6d7e354b",
+                "c98edc76-ea6e-41b1-a7d6-1452064b78a0"
+              ]
+            },
+            "labels": [
+              "Records"
+            ],
+            "id": "2c2f1034-39fd-4b72-882f-66b8689cdeb2",
+            "source": {
+              "cell": "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6",
+              "port": "2f82da33-05fd-4f47-8e7a-ee7a0293c8cc"
+            },
+            "target": {
+              "cell": "edb22658-354c-4b3c-b11f-2e19ec0b2e29",
+              "port": "b6aa2844-1ec1-4d54-adea-bb82d9d8e07b"
+            },
+            "vertices": [
+              {
+                "x": 1060,
+                "y": 445
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Records\n(Quarantined)",
+              "description": "Quarantined except on Writing UI peer",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "64526f80-5931-4edc-8c13-522a6d7e354b"
+              ]
+            },
+            "labels": [
+              "Records\n(Quarantined)"
+            ],
+            "id": "a975a95c-ae74-4e64-8d56-f0602f1cc5e5",
+            "source": {
+              "cell": "00fe358c-8e10-4848-a153-781cb3cc58e8",
+              "port": "b9be1230-0d54-4152-a1bf-d61cd7812334"
+            },
+            "target": {
+              "cell": "34504430-6b07-48e8-ab14-9a00bdd9cafa",
+              "port": "46d69f49-f793-4eb3-b349-3d59e4422da0"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Records\n(Rejected)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "64526f80-5931-4edc-8c13-522a6d7e354b"
+              ]
+            },
+            "labels": [
+              "Records\n(Rejected)"
+            ],
+            "id": "4d44594b-65a9-4eb6-a44d-4478b234eb84",
+            "source": {
+              "cell": "00fe358c-8e10-4848-a153-781cb3cc58e8",
+              "port": "b9be1230-0d54-4152-a1bf-d61cd7812334"
+            },
+            "target": {
+              "cell": "42e2d483-7cde-47dd-a88a-4428175a0f4d",
+              "port": "2f82da33-05fd-4f47-8e7a-ee7a0293c8cc"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Attempts to\nAccess",
+              "description": "Broadcast to Any Network Host, Receives connections from Any Network Host",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "64526f80-5931-4edc-8c13-522a6d7e354b"
+              ]
+            },
+            "labels": [
+              "Attempts to\nAccess"
+            ],
+            "id": "b28da08f-d2b6-4b73-aa7f-6c1fd5696971",
+            "source": {
+              "cell": "2e4e4d1c-c18f-43c7-bbbe-ae2ecce0df8e",
+              "port": "d0c553c6-86dd-4b7e-860a-4eeaecc9679a"
+            },
+            "target": {
+              "cell": "42e2d483-7cde-47dd-a88a-4428175a0f4d",
+              "port": "9d61bf89-60d4-45b2-8db9-48cb883cadd1"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Attempts to\nAccess",
+              "description": "Broadcast to Any Network Host, Receives connections from Any Network Host",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "64526f80-5931-4edc-8c13-522a6d7e354b"
+              ]
+            },
+            "labels": [
+              "Attempts to\nAccess"
+            ],
+            "id": "a7add39a-8537-456c-9f0c-5f93c60a89b0",
+            "source": {
+              "cell": "2e4e4d1c-c18f-43c7-bbbe-ae2ecce0df8e",
+              "port": "d0c553c6-86dd-4b7e-860a-4eeaecc9679a"
+            },
+            "target": {
+              "cell": "34504430-6b07-48e8-ab14-9a00bdd9cafa",
+              "port": "0d2f589f-0c87-4b9c-a1af-c36f3e0af152"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Communicates with keeper",
+              "description": "Subscription status",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "External system to external system, unable to manage from BrainFrame or BrainFrame infrastructure.",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Communicates with keeper"
+            ],
+            "id": "9c1c5065-3e76-4738-aaa8-436d0ba41cce",
+            "source": {
+              "cell": "a69ef8db-e117-4c69-b17b-edda68f5d6ad",
+              "port": "b2e4a759-4af9-4e9d-834f-0481551cd6f0"
+            },
+            "target": {
+              "cell": "057194f2-8e88-4049-bc9d-0eac37a9ab2c",
+              "port": "b2e4a759-4af9-4e9d-834f-0481551cd6f0"
+            },
+            "vertices": [
+              {
+                "x": 1180,
+                "y": 110
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Configures,\nUses,\nReports",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "External human to external system, unable to be managed by BrainFrame",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Configures,\nUses,\nReports"
+            ],
+            "id": "64d6d78e-fde6-4655-87af-78d8e70f501e",
+            "source": {
+              "cell": "a015423d-fd4a-400b-949c-37eb4c9bb1d4",
+              "port": "be6fdd29-5b55-4781-b2f8-3a63536d38a0"
+            },
+            "target": {
+              "cell": "07fd6beb-aacc-41be-b91d-f13f5969b00c",
+              "port": "8e5bdacf-0478-462d-8bc4-2064f45de766"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Subscriptions and\nSubscription Statuses",
+              "description": "Used to manage subscriptions and reconciliation processes",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "c98edc76-ea6e-41b1-a7d6-1452064b78a0"
+              ]
+            },
+            "labels": [
+              "Subscriptions and\nSubscription Statuses"
+            ],
+            "id": "f6887703-c6f5-4ac6-a452-9dc2ea14f9b9",
+            "source": {
+              "cell": "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6",
+              "port": "8dc7b63d-bcd8-4f61-b96e-dfaab4d1116f"
+            },
+            "target": {
+              "cell": "a69ef8db-e117-4c69-b17b-edda68f5d6ad",
+              "port": "97d8668b-01e7-4c38-8bdd-3cb9df2c8b51"
+            },
+            "vertices": [
+              {
+                "x": 1370,
+                "y": 320
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Notifies\nKeeper",
+              "description": "Sends notification to keeper about events related to the service: subscriptions, outages, etc",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "c98edc76-ea6e-41b1-a7d6-1452064b78a0"
+              ]
+            },
+            "labels": [
+              "Notifies\nKeeper"
+            ],
+            "id": "427ea52f-8ec6-4c3f-9c1b-612cb36a5be7",
+            "source": {
+              "cell": "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6",
+              "port": "8dc7b63d-bcd8-4f61-b96e-dfaab4d1116f"
+            },
+            "target": {
+              "cell": "c9e5e86d-7e9d-452f-aad3-55350ccb8a9d",
+              "port": "97d8668b-01e7-4c38-8bdd-3cb9df2c8b51"
+            },
+            "vertices": [
+              {
+                "x": 1240,
+                "y": 290
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Manages\nConfiguration",
+              "description": "Gives configuration information to deployment process",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "c98edc76-ea6e-41b1-a7d6-1452064b78a0"
+              ]
+            },
+            "labels": [
+              "Manages\nConfiguration"
+            ],
+            "id": "10ad4cfb-b4a1-4ef0-80af-1f5739ffb40f",
+            "source": {
+              "cell": "16d7bbc4-bfb7-4f66-814c-b663c5b1edfa",
+              "port": "d0c553c6-86dd-4b7e-860a-4eeaecc9679a"
+            },
+            "target": {
+              "cell": "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6",
+              "port": "9d61bf89-60d4-45b2-8db9-48cb883cadd1"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Manages,\nReports",
+              "description": "Used to monitor and manage the system",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "c98edc76-ea6e-41b1-a7d6-1452064b78a0"
+              ]
+            },
+            "labels": [
+              "Manages,\nReports"
+            ],
+            "id": "51118084-4ea3-4f3c-9fb9-593a1c300a0e",
+            "source": {
+              "cell": "19bd09af-9001-4c7b-b3b0-b98654d1fa0e",
+              "port": "ba5b655c-0080-46ed-8bbf-f3a6bfbfbb84"
+            },
+            "target": {
+              "cell": "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6",
+              "port": "9d61bf89-60d4-45b2-8db9-48cb883cadd1"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Uses,\nMonitors",
+              "description": "Used to sign up and review the status of the subscription, including usage monitoring",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "c98edc76-ea6e-41b1-a7d6-1452064b78a0"
+              ]
+            },
+            "labels": [
+              "Uses,\nMonitors"
+            ],
+            "id": "988c0fd5-d928-4224-97ff-4a6e64c7bb4d",
+            "source": {
+              "cell": "a015423d-fd4a-400b-949c-37eb4c9bb1d4",
+              "port": "2e1db439-f8a1-4702-828d-eea62cc8e580"
+            },
+            "target": {
+              "cell": "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6",
+              "port": "2f82da33-05fd-4f47-8e7a-ee7a0293c8cc"
+            },
+            "vertices": [
+              {
+                "x": 1160,
+                "y": 410
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Infrastructure,\nDNS,\ncertificates",
+              "description": "Used to ensure that the cloud provider configuration matches what the service is expecting.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "c98edc76-ea6e-41b1-a7d6-1452064b78a0"
+              ]
+            },
+            "labels": [
+              "Infrastructure,\nDNS,\ncertificates"
+            ],
+            "id": "2029f7ed-a9dc-4f8d-9541-206fb1aa879b",
+            "source": {
+              "cell": "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6",
+              "port": "9034acb3-882a-4bc0-a51e-2d645a29445e"
+            },
+            "target": {
+              "cell": "1684c7f9-4889-4cda-ab15-9344f6ab16d4",
+              "port": "d0c553c6-86dd-4b7e-860a-4eeaecc9679a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Uses, Renders",
+              "description": "The primary interface for a keeper: Using this, they make notes and review the state of their engram, including which peers they work with.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "64526f80-5931-4edc-8c13-522a6d7e354b"
+              ]
+            },
+            "labels": [
+              "Uses, Renders"
+            ],
+            "id": "97522276-5b34-4024-806d-40a2074b3bc5",
+            "source": {
+              "cell": "a015423d-fd4a-400b-949c-37eb4c9bb1d4",
+              "port": "be6fdd29-5b55-4781-b2f8-3a63536d38a0"
+            },
+            "target": {
+              "cell": "34504430-6b07-48e8-ab14-9a00bdd9cafa",
+              "port": "0d2f589f-0c87-4b9c-a1af-c36f3e0af152"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Uses,\nAuthenticates",
+              "description": "Used to validate that the email address is owned by a keeper, provide updates and account recovery, and the payment processor uses it to communicate with the keeper.",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "External human to external system, unable to be managed by BrainFrame processes or actors.",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Uses,\nAuthenticates"
+            ],
+            "id": "937cf500-c658-43f6-8aef-a04a17246a58",
+            "source": {
+              "cell": "a015423d-fd4a-400b-949c-37eb4c9bb1d4",
+              "port": "e340159e-c0b7-4cad-b715-888cc1a9cd6d"
+            },
+            "target": {
+              "cell": "057194f2-8e88-4049-bc9d-0eac37a9ab2c",
+              "port": "97d8668b-01e7-4c38-8bdd-3cb9df2c8b51"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Uses,\nSupport",
+              "description": "Provides communication from the hosted service to the keeper. Also enables the keeper requesting supporting from the hosted service",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "External human to external system, unable to be managed by BrainFrame processes or actors.",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Uses,\nSupport"
+            ],
+            "id": "b1948a8c-780a-410f-a30a-723ae2ab3291",
+            "source": {
+              "cell": "c9e5e86d-7e9d-452f-aad3-55350ccb8a9d",
+              "port": "97d8668b-01e7-4c38-8bdd-3cb9df2c8b51"
+            },
+            "target": {
+              "cell": "a015423d-fd4a-400b-949c-37eb4c9bb1d4",
+              "port": "e340159e-c0b7-4cad-b715-888cc1a9cd6d"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Makes Demands,\nResponds",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "External human to external system, unable to be managed by BrainFrame processes or actors.",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Makes Demands,\nResponds"
+            ],
+            "id": "03cea6c5-5bc1-4216-9c17-cfcf9118e8e2",
+            "source": {
+              "cell": "8fe711c1-ef75-4780-abee-c228c8597624",
+              "port": "be6fdd29-5b55-4781-b2f8-3a63536d38a0"
+            },
+            "target": {
+              "cell": "19bd09af-9001-4c7b-b3b0-b98654d1fa0e",
+              "port": "7359ba55-de7a-438e-896d-facf8f152a76"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Configuration\nUpdates and\nReporting",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "External human to external system, unable to be managed by BrainFrame processes or actors.",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Configuration\nUpdates and\nReporting"
+            ],
+            "id": "a047b24d-9a3a-45ba-a05a-ae4f6c8c83c4",
+            "source": {
+              "cell": "19bd09af-9001-4c7b-b3b0-b98654d1fa0e",
+              "port": "1a80c38d-1b8c-444b-8673-c3c0df737c54"
+            },
+            "target": {
+              "cell": "16d7bbc4-bfb7-4f66-814c-b663c5b1edfa",
+              "port": "b2e4a759-4af9-4e9d-834f-0481551cd6f0"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Refunds, Disputes",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "External human to external system, unable to be managed by BrainFrame processes or actors.",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Refunds, Disputes"
+            ],
+            "id": "0b9ca28f-74a1-4e3a-8044-782cfeea4f1f",
+            "source": {
+              "cell": "19bd09af-9001-4c7b-b3b0-b98654d1fa0e",
+              "port": "066f7222-74a8-411f-89b4-c32e7f9088d4"
+            },
+            "target": {
+              "cell": "a69ef8db-e117-4c69-b17b-edda68f5d6ad",
+              "port": "b9be1230-0d54-4152-a1bf-d61cd7812334"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "OIDC\nverification",
+              "description": "Allows keepers to use Google, Facebook, and others as OIDC providers to authenticate with the hosted sync service",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "c98edc76-ea6e-41b1-a7d6-1452064b78a0"
+              ]
+            },
+            "labels": [
+              "OIDC\nverification"
+            ],
+            "id": "a2ff7ab7-41cd-44d0-9479-e3809c461dd1",
+            "source": {
+              "cell": "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6",
+              "port": "2f82da33-05fd-4f47-8e7a-ee7a0293c8cc"
+            },
+            "target": {
+              "cell": "057194f2-8e88-4049-bc9d-0eac37a9ab2c",
+              "port": "b9be1230-0d54-4152-a1bf-d61cd7812334"
+            },
+            "vertices": [
+              {
+                "x": 1160,
+                "y": 270
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Payment Information\nand Verification",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "External human to external system, unable to be managed by BrainFrame processes or actors.",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Payment Information\nand Verification"
+            ],
+            "id": "f4520df8-d648-4c2c-94d8-70594f4ad4de",
+            "source": {
+              "cell": "a015423d-fd4a-400b-949c-37eb4c9bb1d4",
+              "port": "2e1db439-f8a1-4702-828d-eea62cc8e580"
+            },
+            "target": {
+              "cell": "a69ef8db-e117-4c69-b17b-edda68f5d6ad",
+              "port": "97d8668b-01e7-4c38-8bdd-3cb9df2c8b51"
+            },
+            "vertices": [
+              {
+                "x": 1230,
+                "y": 250
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Support Request,\nOwnership Confirmation",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "External human to external system, unable to be managed by BrainFrame processes or actors.",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Support Request,\nOwnership Confirmation"
+            ],
+            "id": "331eb54b-c3e8-4f77-8b65-3f5a07c6b804",
+            "source": {
+              "cell": "19bd09af-9001-4c7b-b3b0-b98654d1fa0e",
+              "port": "ba5b655c-0080-46ed-8bbf-f3a6bfbfbb84"
+            },
+            "target": {
+              "cell": "a015423d-fd4a-400b-949c-37eb4c9bb1d4",
+              "port": "2e1db439-f8a1-4702-828d-eea62cc8e580"
+            },
+            "vertices": [
+              {
+                "x": 1400,
+                "y": 260
+              }
+            ]
+          },
+          {
+            "position": {
+              "x": 1590,
+              "y": 230
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Service\nOperator"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 11,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "066f7222-74a8-411f-89b4-c32e7f9088d4"
+                },
+                {
+                  "group": "right",
+                  "id": "7359ba55-de7a-438e-896d-facf8f152a76"
+                },
+                {
+                  "group": "bottom",
+                  "id": "1a80c38d-1b8c-444b-8673-c3c0df737c54"
+                },
+                {
+                  "group": "left",
+                  "id": "ba5b655c-0080-46ed-8bbf-f3a6bfbfbb84"
+                }
+              ]
+            },
+            "id": "19bd09af-9001-4c7b-b3b0-b98654d1fa0e",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Service\nOperator",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 736.75,
+              "y": 780
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Blind\nPeer\nOperator"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 12,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b2e4a759-4af9-4e9d-834f-0481551cd6f0"
+                },
+                {
+                  "group": "right",
+                  "id": "b9be1230-0d54-4152-a1bf-d61cd7812334"
+                },
+                {
+                  "group": "bottom",
+                  "id": "97d8668b-01e7-4c38-8bdd-3cb9df2c8b51"
+                },
+                {
+                  "group": "left",
+                  "id": "d0c553c6-86dd-4b7e-860a-4eeaecc9679a"
+                }
+              ]
+            },
+            "id": "9f187299-7828-4516-b847-04040986676e",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Blind\nPeer\nOperator",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1286,
+              "y": 160
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Payment\nProcessor"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 13,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b2e4a759-4af9-4e9d-834f-0481551cd6f0"
+                },
+                {
+                  "group": "right",
+                  "id": "b9be1230-0d54-4152-a1bf-d61cd7812334"
+                },
+                {
+                  "group": "bottom",
+                  "id": "97d8668b-01e7-4c38-8bdd-3cb9df2c8b51"
+                },
+                {
+                  "group": "left",
+                  "id": "d0c553c6-86dd-4b7e-860a-4eeaecc9679a"
+                }
+              ]
+            },
+            "id": "a69ef8db-e117-4c69-b17b-edda68f5d6ad",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Payment\nProcessor",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 970,
+              "y": 160
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Keeper\nEmail\nProvider"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 14,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b2e4a759-4af9-4e9d-834f-0481551cd6f0"
+                },
+                {
+                  "group": "right",
+                  "id": "b9be1230-0d54-4152-a1bf-d61cd7812334"
+                },
+                {
+                  "group": "bottom",
+                  "id": "97d8668b-01e7-4c38-8bdd-3cb9df2c8b51"
+                },
+                {
+                  "group": "left",
+                  "id": "d0c553c6-86dd-4b7e-860a-4eeaecc9679a"
+                }
+              ]
+            },
+            "id": "057194f2-8e88-4049-bc9d-0eac37a9ab2c",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Keeper\nEmail\nProvider",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1130,
+              "y": 160
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "BrainFrame\nEmail\nProvider"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 15,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b2e4a759-4af9-4e9d-834f-0481551cd6f0"
+                },
+                {
+                  "group": "right",
+                  "id": "b9be1230-0d54-4152-a1bf-d61cd7812334"
+                },
+                {
+                  "group": "bottom",
+                  "id": "97d8668b-01e7-4c38-8bdd-3cb9df2c8b51"
+                },
+                {
+                  "group": "left",
+                  "id": "d0c553c6-86dd-4b7e-860a-4eeaecc9679a"
+                }
+              ]
+            },
+            "id": "c9e5e86d-7e9d-452f-aad3-55350ccb8a9d",
+            "data": {
+              "type": "tm.Actor",
+              "name": "BrainFrame\nEmail\nProvider",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1670,
+              "y": 600
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "CI/CD\nSystem"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 16,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b2e4a759-4af9-4e9d-834f-0481551cd6f0"
+                },
+                {
+                  "group": "right",
+                  "id": "b9be1230-0d54-4152-a1bf-d61cd7812334"
+                },
+                {
+                  "group": "bottom",
+                  "id": "97d8668b-01e7-4c38-8bdd-3cb9df2c8b51"
+                },
+                {
+                  "group": "left",
+                  "id": "d0c553c6-86dd-4b7e-860a-4eeaecc9679a"
+                }
+              ]
+            },
+            "id": "16d7bbc4-bfb7-4f66-814c-b663c5b1edfa",
+            "data": {
+              "type": "tm.Actor",
+              "name": "CI/CD\nSystem",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1460,
+              "y": 640
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Infrastructure\nProviders"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 17,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b2e4a759-4af9-4e9d-834f-0481551cd6f0"
+                },
+                {
+                  "group": "right",
+                  "id": "b9be1230-0d54-4152-a1bf-d61cd7812334"
+                },
+                {
+                  "group": "bottom",
+                  "id": "97d8668b-01e7-4c38-8bdd-3cb9df2c8b51"
+                },
+                {
+                  "group": "left",
+                  "id": "d0c553c6-86dd-4b7e-860a-4eeaecc9679a"
+                }
+              ]
+            },
+            "id": "1684c7f9-4889-4cda-ab15-9344f6ab16d4",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Infrastructure\nProviders",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 410,
+              "y": 479.9999999999999
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Removed\nPeer"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 18,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b2e4a759-4af9-4e9d-834f-0481551cd6f0"
+                },
+                {
+                  "group": "right",
+                  "id": "b9be1230-0d54-4152-a1bf-d61cd7812334"
+                },
+                {
+                  "group": "bottom",
+                  "id": "97d8668b-01e7-4c38-8bdd-3cb9df2c8b51"
+                },
+                {
+                  "group": "left",
+                  "id": "d0c553c6-86dd-4b7e-860a-4eeaecc9679a"
+                }
+              ]
+            },
+            "id": "00fe358c-8e10-4848-a153-781cb3cc58e8",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Removed\nPeer",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1017.5,
+              "y": 479.9999999999999
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Any\nNetwork\nHost"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 19,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b2e4a759-4af9-4e9d-834f-0481551cd6f0"
+                },
+                {
+                  "group": "right",
+                  "id": "b9be1230-0d54-4152-a1bf-d61cd7812334"
+                },
+                {
+                  "group": "bottom",
+                  "id": "97d8668b-01e7-4c38-8bdd-3cb9df2c8b51"
+                },
+                {
+                  "group": "left",
+                  "id": "d0c553c6-86dd-4b7e-860a-4eeaecc9679a"
+                }
+              ]
+            },
+            "id": "2e4e4d1c-c18f-43c7-bbbe-ae2ecce0df8e",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Any\nNetwork\nHost",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 580,
+              "y": 160
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Cloud\nStorage\nBucket"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 20,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b3ce6ff9-9703-40c0-8f30-627eabad9687"
+                },
+                {
+                  "group": "right",
+                  "id": "2ac9ae04-788d-4877-88e0-954d4c0bcf72"
+                },
+                {
+                  "group": "bottom",
+                  "id": "06c292ba-1299-44fa-9c21-bc3088b98745"
+                },
+                {
+                  "group": "left",
+                  "id": "8d47b5e3-2f4d-4298-bbce-0c79b59af54c"
+                }
+              ]
+            },
+            "id": "867045b8-2d74-430d-a586-4c12a10f91c4",
             "data": {
               "type": "tm.Store",
-              "name": "Engram Files",
+              "name": "Cloud\nStorage\nBucket",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -731,28 +3404,26 @@
           },
           {
             "position": {
-              "x": 577,
-              "y": 327
+              "x": 763,
+              "y": 480.00000000000006
             },
             "size": {
-              "width": 120,
+              "width": 60,
               "height": 60
             },
             "attrs": {
               "text": {
-                "text": "Edit History"
+                "text": "Member\nPeer"
               },
-              "topLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
-              },
-              "bottomLine": {
+              "body": {
+                "stroke": "#333333",
                 "strokeWidth": 1.5,
                 "strokeDasharray": null
               }
             },
             "visible": true,
-            "shape": "store",
+            "shape": "process",
+            "zIndex": 21,
             "ports": {
               "groups": {
                 "top": {
@@ -819,45 +3490,36 @@
               "items": [
                 {
                   "group": "top",
-                  "id": "77ed1492-8e3b-4ec7-82eb-ebfb496e2e50"
+                  "id": "1b190148-4dec-4f4e-aae5-dae43e9d748c"
                 },
                 {
                   "group": "right",
-                  "id": "73a1ff03-cb27-43a8-a4e0-4ae00d9e0752"
+                  "id": "b6aa2844-1ec1-4d54-adea-bb82d9d8e07b"
                 },
                 {
                   "group": "bottom",
-                  "id": "dfc84569-df9d-476f-83ff-6f63504de78b"
+                  "id": "8ff0bc76-2dbd-4bd4-909a-7699ed74f8e5"
                 },
                 {
                   "group": "left",
-                  "id": "3bf899d3-d12b-47d0-ba9d-140da029397a"
+                  "id": "7ae2a07c-8745-46f3-bf5d-c8b10ad9cebc"
                 }
               ]
             },
-            "id": "d5dcc1e9-021d-4b9c-ab3f-fcc6af8b4bb9",
-            "zIndex": 7,
+            "id": "edb22658-354c-4b3c-b11f-2e19ec0b2e29",
             "data": {
-              "type": "tm.Store",
-              "name": "Edit History",
-              "description": "",
+              "type": "tm.Process",
+              "name": "Member\nPeer",
+              "description": "Any current member, including other blind peers",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
-              "isALog": false,
-              "isEncrypted": false,
-              "isSigned": false,
-              "storesCredentials": false,
-              "storesInventory": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
               "threats": []
-            },
-            "tools": {
-              "items": [
-                "boundary",
-                "button-remove"
-              ],
-              "name": null
             }
           }
         ]
@@ -6737,7 +9399,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Operator"
+                "text": "Blind\nPeer\nOperator"
               },
               "body": {
                 "stroke": "#333333",
@@ -6833,7 +9495,7 @@
             "id": "d7f7b324-b34a-4e72-8ba5-6289742c3e96",
             "data": {
               "type": "tm.Actor",
-              "name": "Operator",
+              "name": "Blind\nPeer\nOperator",
               "description": "",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -7221,6 +9883,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 19,
             "ports": {
               "groups": {
                 "top": {
@@ -7304,7 +9967,6 @@
               ]
             },
             "id": "91b6b8a5-6c0f-4a54-8eaf-6b148e6cf376",
-            "zIndex": 19,
             "data": {
               "type": "tm.Actor",
               "name": "Removed\nPeer",
@@ -9496,13 +12158,6 @@
                 "de6b24fb-dd38-4383-bf10-1f901dd95f4f",
                 "13cac79b-db1a-4228-9ab8-828dcb5aa028"
               ]
-            },
-            "tools": {
-              "items": [
-                "boundary",
-                "button-remove"
-              ],
-              "name": null
             }
           },
           {
@@ -10778,7 +13433,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Any Internet\nHost"
+                "text": "Any\nNetwork\nHost"
               },
               "body": {
                 "stroke": "#333333",
@@ -10874,7 +13529,7 @@
             "id": "a239bc91-02bb-46c5-9f0b-098e16ede12c",
             "data": {
               "type": "tm.Actor",
-              "name": "Any Internet\nHost",
+              "name": "Any\nNetwork\nHost",
               "description": "",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -10882,6 +13537,13 @@
               "hasOpenThreats": false,
               "providesAuthentication": false,
               "threats": []
+            },
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove"
+              ],
+              "name": null
             }
           },
           {
@@ -12701,7 +15363,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Any Internet\nHost"
+                "text": "Any\nNetwork\nHost"
               },
               "body": {
                 "stroke": "#333333",
@@ -12797,7 +15459,7 @@
             "id": "a239bc91-02bb-46c5-9f0b-098e16ede12c",
             "data": {
               "type": "tm.Actor",
-              "name": "Any Internet\nHost",
+              "name": "Any\nNetwork\nHost",
               "description": "",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -13434,8 +16096,8 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "c423e2c0-d46d-4009-90df-dcacee39d664",
             "zIndex": -1,
+            "id": "c423e2c0-d46d-4009-90df-dcacee39d664",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "Exposed directly to internet *OR* contains user generated data",
@@ -15055,7 +17717,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Any Internet\nHost"
+                "text": "Any\nNetwork\nHost"
               },
               "body": {
                 "stroke": "#333333",
@@ -15151,7 +17813,7 @@
             "id": "a239bc91-02bb-46c5-9f0b-098e16ede12c",
             "data": {
               "type": "tm.Actor",
-              "name": "Any Internet\nHost",
+              "name": "Any\nNetwork\nHost",
               "description": "",
               "isTrustBoundary": false,
               "outOfScope": false,

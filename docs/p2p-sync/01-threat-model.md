@@ -393,7 +393,7 @@ flowchart LR
 | AS8 | Keepers act on warnings | Failure to act on them results in unbounded edit-history growth, quarantines of lost data, and files going out of sync |
 | AS9 | Private keys never leave their peer | Other devices/peers can impersonate one another |
 | AS10 | Each OS account belongs to one keeper | A keeper can modify another keeper's engram, and no way to differentiate keepers |
-| AS11 | Keepers keep backups outside of BrainFrame | Entire engram can be permanently lost to attacks on a device |
+| AS11 | Keepers keep backups outside of BrainFrame that BrainFrame cannot delete | Entire engram can be permanently lost to attacks on a device |
 
 ### Threats
 

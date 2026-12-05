@@ -7330,8 +7330,50 @@
         "cells": [
           {
             "position": {
-              "x": 652,
-              "y": 700
+              "x": 354.9999999999967,
+              "y": 50.00000000000409
+            },
+            "size": {
+              "width": 1180,
+              "height": 650
+            },
+            "attrs": {
+              "label": {
+                "text": "Hosted Sync Service Trusted Processes"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "a671cff8-6479-4e3f-b52b-3f3a3d3c03f3",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Hosted Sync Service Trusted Processes",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "136d1da1-6fc6-4fec-ab0d-eda215eeee2d",
+                "0a2478af-dda0-409a-840c-af8bd35fc337",
+                "50b0b6d4-8120-4e39-a970-aafe60096a8a",
+                "62f31815-29af-4510-ba66-605a7e62df6b"
+              ],
+              "containedElements": [
+                "f201f332-d57a-481e-af80-a00ab3ed40f8",
+                "849fce51-8d46-4ae1-bfd3-5c48e1192237",
+                "0bce4f8a-e79b-437d-b1b3-872de71a2538",
+                "3792bc23-532b-4716-8713-7723d59ecedc",
+                "321ba8a1-4922-42f4-a92e-a093992ceb45",
+                "2882e772-7c7b-4ef5-a5d9-272d9697c79e",
+                "06d3a404-224a-4803-abbb-67d90c20c300",
+                "fc9a2ab8-d2c2-400a-80d3-9d4722fc1cd4"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 962,
+              "y": 760
             },
             "size": {
               "width": 60,
@@ -7450,8 +7492,8 @@
           },
           {
             "position": {
-              "x": 397.5,
-              "y": 312
+              "x": 205,
+              "y": 310
             },
             "size": {
               "width": 70,
@@ -7599,7 +7641,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "a671cff8-6479-4e3f-b52b-3f3a3d3c03f3"
+              ]
             },
             "labels": [
               "Network Ingress logging"
@@ -7613,7 +7657,12 @@
               "cell": "0bce4f8a-e79b-437d-b1b3-872de71a2538",
               "port": "fb17f48f-2d94-45cb-a52a-25e6d0dc8574"
             },
-            "vertices": []
+            "vertices": [
+              {
+                "x": 570,
+                "y": 710
+              }
+            ]
           },
           {
             "shape": "flow",
@@ -7646,7 +7695,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "a671cff8-6479-4e3f-b52b-3f3a3d3c03f3"
+              ]
             },
             "labels": [
               "Blind Peer logging"
@@ -7850,8 +7901,8 @@
             },
             "vertices": [
               {
-                "x": 910,
-                "y": 360
+                "x": 1040,
+                "y": 240
               }
             ]
           },
@@ -7902,8 +7953,8 @@
             },
             "vertices": [
               {
-                "x": 900,
-                "y": 553
+                "x": 1070,
+                "y": 530
               }
             ]
           },
@@ -7938,7 +7989,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "a671cff8-6479-4e3f-b52b-3f3a3d3c03f3"
+              ]
             },
             "labels": [
               "Frontend Access logging"
@@ -8001,12 +8054,12 @@
             },
             "vertices": [
               {
-                "x": 910,
-                "y": 440
+                "x": 1100,
+                "y": 330
               },
               {
-                "x": 820,
-                "y": 480
+                "x": 960,
+                "y": 460
               }
             ]
           },
@@ -8057,8 +8110,8 @@
             },
             "vertices": [
               {
-                "x": 950,
-                "y": 490
+                "x": 1130,
+                "y": 430
               }
             ]
           },
@@ -8109,7 +8162,7 @@
             },
             "vertices": [
               {
-                "x": 290,
+                "x": 590,
                 "y": 538
               }
             ]
@@ -8145,7 +8198,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "a671cff8-6479-4e3f-b52b-3f3a3d3c03f3"
+              ]
             },
             "labels": [
               "Webhook\nLogging"
@@ -8255,15 +8310,15 @@
             },
             "vertices": [
               {
-                "x": 270,
+                "x": 570,
                 "y": 620
               }
             ]
           },
           {
             "position": {
-              "x": 850,
-              "y": 628
+              "x": 1120,
+              "y": 570
             },
             "size": {
               "width": 60,
@@ -8382,8 +8437,8 @@
           },
           {
             "position": {
-              "x": 1080,
-              "y": 220
+              "x": 1130,
+              "y": 107.00000000000006
             },
             "size": {
               "width": 60,
@@ -8502,7 +8557,7 @@
           },
           {
             "position": {
-              "x": 372.5,
+              "x": 672.5,
               "y": 538
             },
             "size": {
@@ -8626,8 +8681,8 @@
           },
           {
             "position": {
-              "x": 402.5,
-              "y": 700
+              "x": 210,
+              "y": 760
             },
             "size": {
               "width": 60,
@@ -8746,8 +8801,8 @@
           },
           {
             "position": {
-              "x": 1090,
-              "y": 508
+              "x": 1190,
+              "y": 448
             },
             "size": {
               "width": 100,
@@ -8866,7 +8921,7 @@
           },
           {
             "position": {
-              "x": 154,
+              "x": 454,
               "y": 538
             },
             "size": {
@@ -8986,8 +9041,8 @@
           },
           {
             "position": {
-              "x": 712,
-              "y": 372
+              "x": 892,
+              "y": 300
             },
             "size": {
               "width": 100,
@@ -9106,8 +9161,8 @@
           },
           {
             "position": {
-              "x": 550,
-              "y": 110.00000000000003
+              "x": 205,
+              "y": 87
             },
             "size": {
               "width": 80,
@@ -9125,6 +9180,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 26,
             "ports": {
               "groups": {
                 "top": {
@@ -9208,7 +9264,6 @@
               ]
             },
             "id": "2f6f2081-6ada-4ae8-9d67-48a019447f0b",
-            "zIndex": 26,
             "data": {
               "type": "tm.Process",
               "name": "Payment\nProcessor\nWebhook",
@@ -9226,7 +9281,7 @@
           },
           {
             "position": {
-              "x": 752,
+              "x": 702,
               "y": 97.00000000000006
             },
             "size": {
@@ -9245,6 +9300,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 27,
             "ports": {
               "groups": {
                 "top": {
@@ -9328,7 +9384,6 @@
               ]
             },
             "id": "06d3a404-224a-4803-abbb-67d90c20c300",
-            "zIndex": 27,
             "data": {
               "type": "tm.Process",
               "name": "Reconciliation",
@@ -9343,6 +9398,54 @@
               "privilegeLevel": "",
               "threats": []
             }
+          },
+          {
+            "position": {
+              "x": 1324,
+              "y": 107
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "id": "fc9a2ab8-d2c2-400a-80d3-9d4722fc1cd4",
+            "zIndex": 28,
+            "data": {
+              "type": "tm.Text",
+              "name": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs.",
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 117.5,
+              "y": 463
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Everything outside the boundary will still\nbe BrainFrame processes, but as they are\nexposed to the world *or* hold user created\ndata, they are considered unsafe and need\nextra protections."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "id": "3b34658f-695a-4a89-b25b-aea56ac7dc6a",
+            "zIndex": 29,
+            "data": {
+              "type": "tm.Text",
+              "name": "Everything outside the boundary will still\nbe BrainFrame processes, but as they are\nexposed to the world *or* hold user created\ndata, they are considered unsafe and need\nextra protections.",
+              "hasOpenThreats": false
+            }
           }
         ]
       },
@@ -9354,6 +9457,95 @@
         "thumbnail": "./public/content/images/thumbnail.stride.jpg",
         "version": "2.6.2",
         "cells": [
+          {
+            "position": {
+              "x": 1129.9999999999986,
+              "y": 110.00000000000165
+            },
+            "size": {
+              "width": 470,
+              "height": 590
+            },
+            "attrs": {
+              "label": {
+                "text": "Hosted Sync Service Trusted Processes"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "7a376ab7-d1b8-4e5f-a595-7dd526bf68a8",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Hosted Sync Service Trusted Processes",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "098ff4a8-36e0-4f88-ae7e-30d42fb7f1b9",
+                "afc9487a-d612-4eca-93dd-0a479daea5d4",
+                "698c55b0-e0c6-40f3-89c2-c6f394c85ca0",
+                "9cb89b68-c2bf-48ff-8dc5-286497347ec5",
+                "9e8c9ff3-882a-425b-9b9f-87f15aa8c339"
+              ],
+              "containedElements": [
+                "e102e061-006c-41cf-bf16-a00ac57e8bdf",
+                "75d04a7d-7ec6-4331-82e1-da304223e589",
+                "9dbb6842-f559-4227-8688-f978a9775984",
+                "b694367d-a263-4867-a5af-aaab3c624d73",
+                "de6b24fb-dd38-4383-bf10-1f901dd95f4f",
+                "13cac79b-db1a-4228-9ab8-828dcb5aa028"
+              ]
+            },
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove"
+              ],
+              "name": null
+            }
+          },
+          {
+            "position": {
+              "x": 880,
+              "y": 315.00000000000165
+            },
+            "size": {
+              "width": 200,
+              "height": 180
+            },
+            "attrs": {
+              "label": {
+                "text": "Exposed directly to internet\n*OR*\ncontains user generated data"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "db3c437a-4a0e-4b43-ad19-c0f142da0f70",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Exposed directly to internet\n*OR*\ncontains user generated data",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "6cd74d05-6c2e-4f19-88c9-5eadb55b6a3f",
+                "22606d2a-99f5-478d-9dd6-a8390e8f9b46",
+                "098ff4a8-36e0-4f88-ae7e-30d42fb7f1b9",
+                "afc9487a-d612-4eca-93dd-0a479daea5d4",
+                "698c55b0-e0c6-40f3-89c2-c6f394c85ca0",
+                "ce25db4a-6c7c-4dc9-ab1c-4ad16dfe7786",
+                "b87f81a5-9f05-49df-bfae-29329209be15",
+                "a0b998a9-bcd1-4a2b-83b5-028042bf28ec",
+                "9cb89b68-c2bf-48ff-8dc5-286497347ec5",
+                "9e8c9ff3-882a-425b-9b9f-87f15aa8c339"
+              ],
+              "containedElements": [
+                "9bb78697-6f30-4b0e-b732-b98e4440a1ca"
+              ]
+            }
+          },
           {
             "position": {
               "x": 400,
@@ -9793,7 +9985,9 @@
               "isPublicNetwork": true,
               "protocol": "https",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "db3c437a-4a0e-4b43-ad19-c0f142da0f70"
+              ]
             },
             "labels": [
               "Verify OIDC"
@@ -9840,7 +10034,9 @@
               "isPublicNetwork": true,
               "protocol": "https",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "db3c437a-4a0e-4b43-ad19-c0f142da0f70"
+              ]
             },
             "labels": [
               "Attempts to access"
@@ -9860,53 +10056,6 @@
                 "y": 500
               }
             ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": "block"
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Reads/Writes",
-              "description": "Keepers access exclusively their own data, allowing password resets, MFA changes, and initiating account recovery",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": true,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "Reads/Writes"
-            ],
-            "id": "9e8c9ff3-882a-425b-9b9f-87f15aa8c339",
-            "source": {
-              "cell": "9bb78697-6f30-4b0e-b732-b98e4440a1ca",
-              "port": "e14c1ca4-1783-411f-a650-a0134e72561f"
-            },
-            "target": {
-              "cell": "75d04a7d-7ec6-4331-82e1-da304223e589",
-              "port": "7e66b481-a54c-4fc4-a91b-ee5fe16d9ee9"
-            },
-            "vertices": []
           },
           {
             "shape": "flow",
@@ -9939,7 +10088,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "7a376ab7-d1b8-4e5f-a595-7dd526bf68a8",
+                "db3c437a-4a0e-4b43-ad19-c0f142da0f70"
+              ]
             },
             "labels": [
               "Reads"
@@ -9986,7 +10138,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "7a376ab7-d1b8-4e5f-a595-7dd526bf68a8",
+                "db3c437a-4a0e-4b43-ad19-c0f142da0f70"
+              ]
             },
             "labels": [
               "Reads\nSecrets"
@@ -10033,7 +10188,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "7a376ab7-d1b8-4e5f-a595-7dd526bf68a8",
+                "db3c437a-4a0e-4b43-ad19-c0f142da0f70"
+              ]
             },
             "labels": [
               "Registers engram, invitation"
@@ -10080,7 +10238,9 @@
               "isPublicNetwork": true,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "db3c437a-4a0e-4b43-ad19-c0f142da0f70"
+              ]
             },
             "labels": [
               "Verification and\nRecovery Email \nRequests"
@@ -10184,7 +10344,9 @@
               "isPublicNetwork": true,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "db3c437a-4a0e-4b43-ad19-c0f142da0f70"
+              ]
             },
             "labels": [
               "Usage reports, confirmations"
@@ -10236,7 +10398,9 @@
               "isPublicNetwork": true,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "db3c437a-4a0e-4b43-ad19-c0f142da0f70"
+              ]
             },
             "labels": [
               "Interaction requests"
@@ -10288,7 +10452,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "7a376ab7-d1b8-4e5f-a595-7dd526bf68a8",
+                "db3c437a-4a0e-4b43-ad19-c0f142da0f70"
+              ]
             },
             "labels": [
               "Provides Keeper\nSubscription Info"
@@ -10310,9 +10477,59 @@
             ]
           },
           {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Writes",
+              "description": "Keepers access exclusively their own data, allowing password resets, MFA changes, and initiating account recovery",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "7a376ab7-d1b8-4e5f-a595-7dd526bf68a8",
+                "db3c437a-4a0e-4b43-ad19-c0f142da0f70"
+              ]
+            },
+            "labels": [
+              "Reads/Writes"
+            ],
+            "id": "9e8c9ff3-882a-425b-9b9f-87f15aa8c339",
+            "source": {
+              "cell": "9bb78697-6f30-4b0e-b732-b98e4440a1ca",
+              "port": "e14c1ca4-1783-411f-a650-a0134e72561f"
+            },
+            "target": {
+              "cell": "75d04a7d-7ec6-4331-82e1-da304223e589",
+              "port": "b4a3faae-2d59-4771-a842-cc737cf09b91"
+            },
+            "vertices": []
+          },
+          {
             "position": {
-              "x": 1022.5,
-              "y": 528
+              "x": 1190,
+              "y": 610
             },
             "size": {
               "width": 120,
@@ -11067,17 +11284,48 @@
             },
             "attrs": {
               "text": {
-                "text": "Every process inside the hosted service trust\nboundary interacts with the service logs store.\nThat resulted in an unreadable diagram, so it\nhas been removed from this diagram. See\n\"Hosted Sync Service - Logging and\nMonitoring\" for the details for it."
+                "text": "Logging is drawn separately. Arrows from\nthe processes here to Service Logs are in\n\"Hosted Sync Service - Logging & Monitoring\"."
               }
             },
             "visible": true,
             "shape": "td-text-block",
-            "id": "de6b24fb-dd38-4383-bf10-1f901dd95f4f",
             "zIndex": 24,
+            "id": "de6b24fb-dd38-4383-bf10-1f901dd95f4f",
             "data": {
               "type": "tm.Text",
-              "name": "Every process inside the hosted service trust\nboundary interacts with the service logs store.\nThat resulted in an unreadable diagram, so it\nhas been removed from this diagram. See\n\"Hosted Sync Service - Logging and\nMonitoring\" for the details for it.",
+              "name": "Logging is drawn separately. Arrows from\nthe processes here to Service Logs are in\n\"Hosted Sync Service - Logging & Monitoring\".",
               "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 1406.25,
+              "y": 620
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 25,
+            "id": "13cac79b-db1a-4228-9ab8-828dcb5aa028",
+            "data": {
+              "type": "tm.Text",
+              "name": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs.",
+              "hasOpenThreats": false
+            },
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove"
+              ],
+              "name": null
             }
           }
         ]
@@ -11092,8 +11340,87 @@
         "cells": [
           {
             "position": {
-              "x": 400,
-              "y": 382
+              "x": 951.9999999999998,
+              "y": 337.0000000000023
+            },
+            "size": {
+              "width": 910,
+              "height": 480
+            },
+            "attrs": {
+              "label": {
+                "text": "Hosted Sync Service Trusted Processes"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "fbfb4a2c-a945-4907-a47c-eda60b88e9c4",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Hosted Sync Service Trusted Processes",
+              "description": "protected by ACLs and firewalls, not exposed directly to internet",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "c3faa027-e2d5-493d-af94-3ba8565eb697",
+                "ae76201a-e44b-419f-82e8-c5517a8ee9cd",
+                "cafd41f0-0037-4f5a-bb53-25e324c9edbd",
+                "f7823fc3-5b00-435b-bdf6-7f1c732b90ba",
+                "d49e94c9-37a1-464c-8805-50f36691ed06"
+              ],
+              "containedElements": [
+                "e102e061-006c-41cf-bf16-a00ac57e8bdf",
+                "3792bc23-532b-4716-8713-7723d59ecedc",
+                "9dbb6842-f559-4227-8688-f978a9775984",
+                "ccc97ecb-7322-438c-a466-2ee3c6bb6ae6",
+                "2df8681c-465c-4c78-be10-b4d6ba056275"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 625,
+              "y": 178.00000000000077
+            },
+            "size": {
+              "width": 710,
+              "height": 130
+            },
+            "attrs": {
+              "label": {
+                "text": "Exposed directly to internet *OR* contains user generated data"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "0eedfe82-7857-4bb8-9fe3-9226f850707b",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Exposed directly to internet *OR* contains user generated data",
+              "description": "Still has firewalls and ACLs, but less trusted",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "c3faa027-e2d5-493d-af94-3ba8565eb697",
+                "c0cf3711-f31e-400b-b0d7-4e2202d81540",
+                "9e4cbcb0-29af-4713-88c3-e317ffa4eda4",
+                "f7823fc3-5b00-435b-bdf6-7f1c732b90ba",
+                "c1f645e2-f839-466c-9073-4f79f60c5271",
+                "d49e94c9-37a1-464c-8805-50f36691ed06",
+                "51cd6d77-e901-42b7-a4ba-fe9756180bb6"
+              ],
+              "containedElements": [
+                "9bb78697-6f30-4b0e-b732-b98e4440a1ca",
+                "591ff539-f155-4acb-9e69-19724e04cdc6"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 270,
+              "y": 50
             },
             "size": {
               "width": 112.5,
@@ -11326,8 +11653,8 @@
           },
           {
             "position": {
-              "x": 690,
-              "y": 472
+              "x": 670,
+              "y": 215
             },
             "size": {
               "width": 70,
@@ -11446,8 +11773,8 @@
           },
           {
             "position": {
-              "x": 970,
-              "y": 542
+              "x": 980,
+              "y": 710
             },
             "size": {
               "width": 120,
@@ -11599,7 +11926,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "fbfb4a2c-a945-4907-a47c-eda60b88e9c4",
+                "0eedfe82-7857-4bb8-9fe3-9226f850707b"
+              ]
             },
             "labels": [
               "Saves\nSubscription"
@@ -11651,7 +11981,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "fbfb4a2c-a945-4907-a47c-eda60b88e9c4"
+              ]
             },
             "labels": [
               "Requests\nSubscriptions\n(Bulk)"
@@ -11703,7 +12035,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "fbfb4a2c-a945-4907-a47c-eda60b88e9c4"
+              ]
             },
             "labels": [
               "Bulk\nSubscription"
@@ -11744,110 +12078,6 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "Updates\nSubscriptions",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "Updates\nSubscriptions"
-            ],
-            "id": "fb68b9c1-4bc4-45ea-b20e-78a61de25a8c",
-            "source": {
-              "cell": "ccc97ecb-7322-438c-a466-2ee3c6bb6ae6",
-              "port": "8b137e12-3cc3-4632-b50e-7424d0ac8971"
-            },
-            "target": {
-              "cell": "e102e061-006c-41cf-bf16-a00ac57e8bdf",
-              "port": "63a04713-8f42-4bda-98a2-87bc2eddf109"
-            },
-            "vertices": [
-              {
-                "x": 1410,
-                "y": 542
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": "4 3"
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Requests Payment\nInformation",
-              "description": "",
-              "outOfScope": true,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "Foreign systems, uncontrolled by BrainFrame",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "Requests Payment\nInformation"
-            ],
-            "id": "77887bf5-2845-4768-92a3-da11f3bd7a60",
-            "source": {
-              "cell": "496e0f41-41e6-4545-8e85-81ed3d2306fb",
-              "port": "350555eb-13e7-4bfb-a82f-765a998569ba"
-            },
-            "target": {
-              "cell": "28969fa9-f61b-4ac8-a703-9b2f828e97f8",
-              "port": "b7b513df-c33b-4923-a794-bd7513e2dec5"
-            },
-            "vertices": [
-              {
-                "x": 730,
-                "y": 310
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
               "name": "Checkout session URL",
               "description": "",
               "outOfScope": false,
@@ -11859,7 +12089,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "0eedfe82-7857-4bb8-9fe3-9226f850707b"
+              ]
             },
             "labels": [
               "Checkout session URL"
@@ -11876,59 +12108,7 @@
             "vertices": [
               {
                 "x": 970,
-                "y": 390
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": "4 3"
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Submits Payment\nInformation",
-              "description": "",
-              "outOfScope": true,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "Foreign systems, out of control of BrainFrame",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "Submits Payment\nInformation"
-            ],
-            "id": "523f48d7-2e80-4072-b86e-005f05460a6d",
-            "source": {
-              "cell": "28969fa9-f61b-4ac8-a703-9b2f828e97f8",
-              "port": "b7b513df-c33b-4923-a794-bd7513e2dec5"
-            },
-            "target": {
-              "cell": "496e0f41-41e6-4545-8e85-81ed3d2306fb",
-              "port": "350555eb-13e7-4bfb-a82f-765a998569ba"
-            },
-            "vertices": [
-              {
-                "x": 860,
-                "y": 300
+                "y": 250
               }
             ]
           },
@@ -11963,7 +12143,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "0eedfe82-7857-4bb8-9fe3-9226f850707b"
+              ]
             },
             "labels": [
               "Subscription events:\ncreated, renewed,\nfailed, changed,\ncancelled, refunded"
@@ -12010,7 +12192,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "fbfb4a2c-a945-4907-a47c-eda60b88e9c4",
+                "0eedfe82-7857-4bb8-9fe3-9226f850707b"
+              ]
             },
             "labels": [
               "Secrets"
@@ -12057,7 +12242,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "0eedfe82-7857-4bb8-9fe3-9226f850707b"
+              ]
             },
             "labels": [
               "Create checkout,\nchange or cancel\nsubscription"
@@ -12073,8 +12260,8 @@
             },
             "vertices": [
               {
-                "x": 1020,
-                "y": 280
+                "x": 970,
+                "y": 150
               }
             ]
           },
@@ -12123,7 +12310,12 @@
               "cell": "ccc97ecb-7322-438c-a466-2ee3c6bb6ae6",
               "port": "e551c8e2-5a9c-458c-ac1a-829d149f0d61"
             },
-            "vertices": []
+            "vertices": [
+              {
+                "x": 1590,
+                "y": 450
+              }
+            ]
           },
           {
             "shape": "flow",
@@ -12172,12 +12364,12 @@
             },
             "vertices": [
               {
-                "x": 1280,
-                "y": 490
+                "x": 1270,
+                "y": 640
               },
               {
-                "x": 1500,
-                "y": 390
+                "x": 1460,
+                "y": 600
               }
             ]
           },
@@ -12201,8 +12393,8 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "New subscription,\nplan changes",
-              "description": "New subscription, begin provisioning",
+              "name": "Updates\nSubscriptions",
+              "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
@@ -12215,21 +12407,21 @@
               "trustBoundaryIds": []
             },
             "labels": [
-              "New subscription,\nplan changes"
+              "Updates\nSubscriptions"
             ],
-            "id": "d49e94c9-37a1-464c-8805-50f36691ed06",
+            "id": "fb68b9c1-4bc4-45ea-b20e-78a61de25a8c",
             "source": {
-              "cell": "591ff539-f155-4acb-9e69-19724e04cdc6",
-              "port": "20c294b6-2b68-43c7-86fa-1ae19a72b3cd"
+              "cell": "ccc97ecb-7322-438c-a466-2ee3c6bb6ae6",
+              "port": "8b137e12-3cc3-4632-b50e-7424d0ac8971"
             },
             "target": {
-              "cell": "3792bc23-532b-4716-8713-7723d59ecedc",
-              "port": "58226640-5cf0-42ee-ada3-5b4133169f6c"
+              "cell": "e102e061-006c-41cf-bf16-a00ac57e8bdf",
+              "port": "541c3038-e695-4cd9-8d24-0b31d0eb8f1d"
             },
             "vertices": [
               {
-                "x": 1310,
-                "y": 310
+                "x": 1420,
+                "y": 660
               }
             ]
           },
@@ -12272,7 +12464,7 @@
             "id": "41f84903-1bfe-40d0-8798-8e6691428160",
             "source": {
               "cell": "ccc97ecb-7322-438c-a466-2ee3c6bb6ae6",
-              "port": "8b137e12-3cc3-4632-b50e-7424d0ac8971"
+              "port": "e551c8e2-5a9c-458c-ac1a-829d149f0d61"
             },
             "target": {
               "cell": "3792bc23-532b-4716-8713-7723d59ecedc",
@@ -12280,8 +12472,167 @@
             },
             "vertices": [
               {
-                "x": 1620,
-                "y": 300
+                "x": 1530,
+                "y": 507
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "New subscription,\nplan changes",
+              "description": "New subscription, begin provisioning",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "fbfb4a2c-a945-4907-a47c-eda60b88e9c4",
+                "0eedfe82-7857-4bb8-9fe3-9226f850707b"
+              ]
+            },
+            "labels": [
+              "New subscription,\nplan changes"
+            ],
+            "id": "d49e94c9-37a1-464c-8805-50f36691ed06",
+            "source": {
+              "cell": "591ff539-f155-4acb-9e69-19724e04cdc6",
+              "port": "8b137e12-3cc3-4632-b50e-7424d0ac8971"
+            },
+            "target": {
+              "cell": "3792bc23-532b-4716-8713-7723d59ecedc",
+              "port": "58226640-5cf0-42ee-ada3-5b4133169f6c"
+            },
+            "vertices": [
+              {
+                "x": 1280,
+                "y": 390
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Submits Payment\nInformation",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "Foreign systems, out of control of BrainFrame",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Submits Payment\nInformation"
+            ],
+            "id": "523f48d7-2e80-4072-b86e-005f05460a6d",
+            "source": {
+              "cell": "28969fa9-f61b-4ac8-a703-9b2f828e97f8",
+              "port": "7f957122-f276-417a-a579-5bdbe614f859"
+            },
+            "target": {
+              "cell": "496e0f41-41e6-4545-8e85-81ed3d2306fb",
+              "port": "350555eb-13e7-4bfb-a82f-765a998569ba"
+            },
+            "vertices": [
+              {
+                "x": 800,
+                "y": 60
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Requests Payment\nInformation",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "Foreign systems, uncontrolled by BrainFrame",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Requests Payment\nInformation"
+            ],
+            "id": "77887bf5-2845-4768-92a3-da11f3bd7a60",
+            "source": {
+              "cell": "496e0f41-41e6-4545-8e85-81ed3d2306fb",
+              "port": "350555eb-13e7-4bfb-a82f-765a998569ba"
+            },
+            "target": {
+              "cell": "28969fa9-f61b-4ac8-a703-9b2f828e97f8",
+              "port": "7f957122-f276-417a-a579-5bdbe614f859"
+            },
+            "vertices": [
+              {
+                "x": 750,
+                "y": 130
               }
             ]
           },
@@ -12316,7 +12667,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "0eedfe82-7857-4bb8-9fe3-9226f850707b"
+              ]
             },
             "labels": [
               "Attempts to access"
@@ -12324,7 +12677,7 @@
             "id": "51cd6d77-e901-42b7-a4ba-fe9756180bb6",
             "source": {
               "cell": "a239bc91-02bb-46c5-9f0b-098e16ede12c",
-              "port": "c0491ebf-d54e-43c5-9a8d-e98820126cf3"
+              "port": "d37a62b7-5f8d-4dec-b44d-cc639befda64"
             },
             "target": {
               "cell": "591ff539-f155-4acb-9e69-19724e04cdc6",
@@ -12332,15 +12685,15 @@
             },
             "vertices": [
               {
-                "x": 1060,
-                "y": 390
+                "x": 870,
+                "y": 337
               }
             ]
           },
           {
             "position": {
-              "x": 512.5,
-              "y": 700
+              "x": 332.5,
+              "y": 337.0000000000023
             },
             "size": {
               "width": 112.5,
@@ -12456,8 +12809,8 @@
           },
           {
             "position": {
-              "x": 1380,
-              "y": 290
+              "x": 1340,
+              "y": 462
             },
             "size": {
               "width": 100,
@@ -12576,8 +12929,8 @@
           },
           {
             "position": {
-              "x": 1350,
-              "y": 210
+              "x": 1410,
+              "y": 382
             },
             "size": {
               "width": 120,
@@ -12724,8 +13077,8 @@
           },
           {
             "position": {
-              "x": 1811,
-              "y": 482
+              "x": 1840,
+              "y": 190
             },
             "size": {
               "width": 112.5,
@@ -12733,7 +13086,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Every process inside the hosted service trust\nboundary interacts with the service logs store.\nThat resulted in an unreadable diagram, so it\nhas been removed from this diagram. See\n\"Hosted Sync Service - Logging and\nMonitoring\" for the details for it."
+                "text": "Logging is drawn separately. Arrows from\nthe processes here to Service Logs are in\n\"Hosted Sync Service - Logging & Monitoring\"."
               }
             },
             "visible": true,
@@ -12742,7 +13095,7 @@
             "id": "ad4f3ca9-e1b2-49ab-8d6a-17f430cbe312",
             "data": {
               "type": "tm.Text",
-              "name": "Every process inside the hosted service trust\nboundary interacts with the service logs store.\nThat resulted in an unreadable diagram, so it\nhas been removed from this diagram. See\n\"Hosted Sync Service - Logging and\nMonitoring\" for the details for it.",
+              "name": "Logging is drawn separately. Arrows from\nthe processes here to Service Logs are in\n\"Hosted Sync Service - Logging & Monitoring\".",
               "hasOpenThreats": false
             }
           },
@@ -12868,8 +13221,8 @@
           },
           {
             "position": {
-              "x": 1724.5,
-              "y": 210
+              "x": 1701,
+              "y": 530
             },
             "size": {
               "width": 110,
@@ -12985,6 +13338,30 @@
               "privilegeLevel": "",
               "threats": []
             }
+          },
+          {
+            "position": {
+              "x": 1173.5,
+              "y": 552
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 29,
+            "id": "2df8681c-465c-4c78-be10-b4d6ba056275",
+            "data": {
+              "type": "tm.Text",
+              "name": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs.",
+              "hasOpenThreats": false
+            }
           }
         ]
       },
@@ -12998,8 +13375,96 @@
         "cells": [
           {
             "position": {
-              "x": 406.25,
-              "y": 920
+              "x": 612.9999999999945,
+              "y": 302.0000000000141
+            },
+            "size": {
+              "width": 1460,
+              "height": 550
+            },
+            "attrs": {
+              "label": {
+                "text": "Hosted Sync Service Trusted Processes"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "1469b6ea-7003-471c-8389-dba6d9e00c72",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Hosted Sync Service Trusted Processes",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "811d2074-1eeb-4908-9c71-dfd2c4e02ab3",
+                "6a86d27d-ec68-4744-8f09-531eda1429cf",
+                "fde99a8c-3033-4dd6-a04a-463341ef61c5",
+                "3ac35019-a1d2-43c1-9061-ead428067fba",
+                "4f66ac2a-d999-4de8-821c-74b990d5ded5",
+                "c18ebbbc-6182-464a-b45a-e570ea068ff1"
+              ],
+              "containedElements": [
+                "e102e061-006c-41cf-bf16-a00ac57e8bdf",
+                "f201f332-d57a-481e-af80-a00ab3ed40f8",
+                "75d04a7d-7ec6-4331-82e1-da304223e589",
+                "3792bc23-532b-4716-8713-7723d59ecedc",
+                "9dbb6842-f559-4227-8688-f978a9775984",
+                "b694367d-a263-4867-a5af-aaab3c624d73",
+                "ad4f3ca9-e1b2-49ab-8d6a-17f430cbe312",
+                "9715cd41-e7ee-4db2-af29-b20d92f90184",
+                "e0a3d0b7-9918-4416-a5e0-ead42be044f8"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 769,
+              "y": 960.0000000000043
+            },
+            "size": {
+              "width": 1050,
+              "height": 280
+            },
+            "attrs": {
+              "label": {
+                "text": "Exposed directly to internet *OR* contains user generated data"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "c423e2c0-d46d-4009-90df-dcacee39d664",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Exposed directly to internet *OR* contains user generated data",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "7f0bed34-7d36-46b5-bbc6-05ce3d23645d",
+                "811d2074-1eeb-4908-9c71-dfd2c4e02ab3",
+                "6a86d27d-ec68-4744-8f09-531eda1429cf",
+                "fde99a8c-3033-4dd6-a04a-463341ef61c5",
+                "3ac35019-a1d2-43c1-9061-ead428067fba",
+                "4f66ac2a-d999-4de8-821c-74b990d5ded5",
+                "66dbdf55-353f-4759-bc4d-76cc04fba0e5",
+                "c18ebbbc-6182-464a-b45a-e570ea068ff1"
+              ],
+              "containedElements": [
+                "3cc6c12f-b9df-46d0-8ab0-2f5ae4cc56c1",
+                "50d21631-792e-40be-aebc-24e9917f69b8",
+                "66f4ac4c-41c8-4aea-b28b-6aae814cea2c",
+                "f33f63dd-4641-41da-aeaf-8d15fa94c257",
+                "71b12a1b-aaa5-4beb-99c9-88b649da1aed"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 396.25,
+              "y": 1000
             },
             "size": {
               "width": 100,
@@ -13391,7 +13856,9 @@
               "isPublicNetwork": true,
               "protocol": "brainframe over https",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "c423e2c0-d46d-4009-90df-dcacee39d664"
+              ]
             },
             "labels": [
               "Attempts to access"
@@ -13485,7 +13952,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "1469b6ea-7003-471c-8389-dba6d9e00c72",
+                "c423e2c0-d46d-4009-90df-dcacee39d664"
+              ]
             },
             "labels": [
               "Reads disk usage"
@@ -13532,7 +14002,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "1469b6ea-7003-471c-8389-dba6d9e00c72",
+                "c423e2c0-d46d-4009-90df-dcacee39d664"
+              ]
             },
             "labels": [
               "Reads TLS private key"
@@ -13579,7 +14052,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "1469b6ea-7003-471c-8389-dba6d9e00c72",
+                "c423e2c0-d46d-4009-90df-dcacee39d664"
+              ]
             },
             "labels": [
               "Peer ID, public key, status"
@@ -13631,7 +14107,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "1469b6ea-7003-471c-8389-dba6d9e00c72",
+                "c423e2c0-d46d-4009-90df-dcacee39d664"
+              ]
             },
             "labels": [
               "Sends network statistics"
@@ -13683,7 +14162,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "1469b6ea-7003-471c-8389-dba6d9e00c72",
+                "c423e2c0-d46d-4009-90df-dcacee39d664"
+              ]
             },
             "labels": [
               "storage\ncredentials,\nkey\npairs"
@@ -13702,17 +14184,7 @@
                 "x": 1100,
                 "y": 940
               }
-            ],
-            "tools": {
-              "items": [
-                "boundary",
-                "button-remove",
-                "vertices",
-                "source-arrowhead",
-                "target-arrowhead"
-              ],
-              "name": null
-            }
+            ]
           },
           {
             "shape": "flow",
@@ -13792,7 +14264,9 @@
               "isPublicNetwork": true,
               "protocol": "brainframe over https",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "c423e2c0-d46d-4009-90df-dcacee39d664"
+              ]
             },
             "labels": [
               "Send/receive"
@@ -14037,7 +14511,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "1469b6ea-7003-471c-8389-dba6d9e00c72",
+                "c423e2c0-d46d-4009-90df-dcacee39d664"
+              ]
             },
             "labels": [
               "Provisions with invitation,\nsets the keeper's quota state,\ntears down"
@@ -14446,7 +14923,7 @@
           {
             "position": {
               "x": 1530,
-              "y": 1020
+              "y": 1010
             },
             "size": {
               "width": 120,
@@ -14569,8 +15046,8 @@
           },
           {
             "position": {
-              "x": 577.5,
-              "y": 768
+              "x": 390,
+              "y": 818
             },
             "size": {
               "width": 112.5,
@@ -14686,8 +15163,8 @@
           },
           {
             "position": {
-              "x": 782.5,
-              "y": 930
+              "x": 802.5,
+              "y": 1010
             },
             "size": {
               "width": 60,
@@ -15207,7 +15684,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Every process inside the hosted service trust\nboundary interacts with the service logs store.\nThat resulted in an unreadable diagram, so it\nhas been removed from this diagram. See\n\"Hosted Sync Service - Logging and\nMonitoring\" for the details for it."
+                "text": "Logging is drawn separately. Arrows from\nthe processes here to Service Logs are in\n\"Hosted Sync Service - Logging & Monitoring\"."
               }
             },
             "visible": true,
@@ -15216,14 +15693,14 @@
             "id": "ad4f3ca9-e1b2-49ab-8d6a-17f430cbe312",
             "data": {
               "type": "tm.Text",
-              "name": "Every process inside the hosted service trust\nboundary interacts with the service logs store.\nThat resulted in an unreadable diagram, so it\nhas been removed from this diagram. See\n\"Hosted Sync Service - Logging and\nMonitoring\" for the details for it.",
+              "name": "Logging is drawn separately. Arrows from\nthe processes here to Service Logs are in\n\"Hosted Sync Service - Logging & Monitoring\".",
               "hasOpenThreats": false
             }
           },
           {
             "position": {
-              "x": 1730,
-              "y": 920
+              "x": 1504.5,
+              "y": 1130
             },
             "size": {
               "width": 112.5,
@@ -15391,6 +15868,30 @@
               "name": "This is the service's own\nimplementation of a\nBlind Peer, not a copy\nof the Blind Peer diagram.\nIts flows are analyzed here.",
               "hasOpenThreats": false
             }
+          },
+          {
+            "position": {
+              "x": 740,
+              "y": 380
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 36,
+            "id": "e0a3d0b7-9918-4416-a5e0-ead42be044f8",
+            "data": {
+              "type": "tm.Text",
+              "name": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs.",
+              "hasOpenThreats": false
+            }
           }
         ]
       },
@@ -15402,6 +15903,79 @@
         "thumbnail": "./public/content/images/thumbnail.stride.jpg",
         "version": "2.6.2",
         "cells": [
+          {
+            "position": {
+              "x": 986.9999999999982,
+              "y": 297.000000000005
+            },
+            "size": {
+              "width": 1080,
+              "height": 580
+            },
+            "attrs": {
+              "label": {
+                "text": "Hosted Sync Service Trusted Processes"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "a8a79d60-2f0e-48ca-9e9b-1f2d3c639595",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Hosted Sync Service Trusted Processes",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "1fdd6103-e47c-4f4c-b1d9-3dc1c9dd77fc",
+                "150d33af-a3e5-415f-8f79-b5d856667cba",
+                "4489d6a7-4bf0-4c6b-a75e-07b345d4b601"
+              ],
+              "containedElements": [
+                "e102e061-006c-41cf-bf16-a00ac57e8bdf",
+                "849fce51-8d46-4ae1-bfd3-5c48e1192237",
+                "75d04a7d-7ec6-4331-82e1-da304223e589",
+                "3792bc23-532b-4716-8713-7723d59ecedc",
+                "b694367d-a263-4867-a5af-aaab3c624d73",
+                "ad4f3ca9-e1b2-49ab-8d6a-17f430cbe312",
+                "9715cd41-e7ee-4db2-af29-b20d92f90184",
+                "93793665-206a-48ad-85b9-ca286eba911e"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 1340,
+              "y": 920.0000000000007
+            },
+            "size": {
+              "width": 420,
+              "height": 150
+            },
+            "attrs": {
+              "label": {
+                "text": "Exposed directly to internet *OR* contains user generated data"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "12a96e52-b29a-49ea-a268-6455bcf154e1",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Exposed directly to internet *OR* contains user generated data",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "150d33af-a3e5-415f-8f79-b5d856667cba"
+              ],
+              "containedElements": [
+                "50d21631-792e-40be-aebc-24e9917f69b8"
+              ]
+            }
+          },
           {
             "position": {
               "x": 660,
@@ -16025,7 +16599,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "a8a79d60-2f0e-48ca-9e9b-1f2d3c639595"
+              ]
             },
             "labels": [
               "Logs in, operates service"
@@ -16129,7 +16705,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "a8a79d60-2f0e-48ca-9e9b-1f2d3c639595",
+                "12a96e52-b29a-49ea-a268-6455bcf154e1"
+              ]
             },
             "labels": [
               "Retrieves\nPeer Data"
@@ -16515,7 +17094,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "a8a79d60-2f0e-48ca-9e9b-1f2d3c639595"
+              ]
             },
             "labels": [
               "Reads logs, statistics,\nalerts, keeper and\npeer data\n(legal exports)"
@@ -16928,8 +17509,8 @@
           },
           {
             "position": {
-              "x": 1477.5,
-              "y": 770
+              "x": 1490,
+              "y": 970
             },
             "size": {
               "width": 120,
@@ -17329,7 +17910,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Every process inside the hosted service trust\nboundary interacts with the service logs store.\nThat resulted in an unreadable diagram, so it\nhas been removed from this diagram. See\n\"Hosted Sync Service - Logging and\nMonitoring\" for the details for it."
+                "text": "Logging is drawn separately. Arrows from\nthe processes here to Service Logs are in\n\"Hosted Sync Service - Logging & Monitoring\"."
               }
             },
             "visible": true,
@@ -17338,7 +17919,7 @@
             "id": "ad4f3ca9-e1b2-49ab-8d6a-17f430cbe312",
             "data": {
               "type": "tm.Text",
-              "name": "Every process inside the hosted service trust\nboundary interacts with the service logs store.\nThat resulted in an unreadable diagram, so it\nhas been removed from this diagram. See\n\"Hosted Sync Service - Logging and\nMonitoring\" for the details for it.",
+              "name": "Logging is drawn separately. Arrows from\nthe processes here to Service Logs are in\n\"Hosted Sync Service - Logging & Monitoring\".",
               "hasOpenThreats": false
             }
           },
@@ -17465,6 +18046,30 @@
               "storesInventory": false,
               "threats": []
             }
+          },
+          {
+            "position": {
+              "x": 1180,
+              "y": 760
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 31,
+            "id": "93793665-206a-48ad-85b9-ca286eba911e",
+            "data": {
+              "type": "tm.Text",
+              "name": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs.",
+              "hasOpenThreats": false
+            }
           }
         ]
       },
@@ -17478,8 +18083,47 @@
         "cells": [
           {
             "position": {
-              "x": 1810,
-              "y": 300
+              "x": 849.9999999999989,
+              "y": 300.00000000000136
+            },
+            "size": {
+              "width": 530,
+              "height": 520
+            },
+            "attrs": {
+              "label": {
+                "text": "Hosted Sync Service Trusted Processes"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "4b9b6444-06ec-431d-bc0c-53bd8c524441",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Hosted Sync Service Trusted Processes",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "f5ec559f-1b7c-4179-b381-773ee03c645a",
+                "abe12012-100b-42de-846f-752f4742aa41",
+                "bacb715e-e2f0-412f-900b-079b1486fc3b"
+              ],
+              "containedElements": [
+                "9dbb6842-f559-4227-8688-f978a9775984",
+                "9715cd41-e7ee-4db2-af29-b20d92f90184",
+                "9b25c8e3-e4bd-4ab8-abe4-71b558ec7d22",
+                "534ad53a-ce38-4cda-9c7a-ad1438c2b74c",
+                "ee53876e-b0df-4636-a40b-5bc00db6c28d",
+                "fd7277ae-77b3-4416-87c5-b4c36b33cc59"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 1480,
+              "y": 330
             },
             "size": {
               "width": 112.5,
@@ -17754,53 +18398,6 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "Reads/Writes",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": true,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "Reads/Writes"
-            ],
-            "id": "3983e79b-aa4e-4291-86bd-fd58aba64221",
-            "source": {
-              "cell": "9b25c8e3-e4bd-4ab8-abe4-71b558ec7d22",
-              "port": "64472358-f7ed-413a-841d-c4480ca99484"
-            },
-            "target": {
-              "cell": "534ad53a-ce38-4cda-9c7a-ad1438c2b74c",
-              "port": "d3709981-6381-4a0d-b38b-63de05f80cdd"
-            },
-            "vertices": []
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": "block"
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
               "name": "Infrastructure, DNS, certificates",
               "description": "Deployment creates infrastructure, DNS records and certificates; the providers return their state and any errors.",
               "outOfScope": false,
@@ -17812,7 +18409,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "4b9b6444-06ec-431d-bc0c-53bd8c524441"
+              ]
             },
             "labels": [
               "Infrastructure, DNS, certificates"
@@ -17859,7 +18458,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "4b9b6444-06ec-431d-bc0c-53bd8c524441"
+              ]
             },
             "labels": [
               "Job logs"
@@ -17906,7 +18507,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "4b9b6444-06ec-431d-bc0c-53bd8c524441"
+              ]
             },
             "labels": [
               "Secrets,\ncode,\nconfiguration"
@@ -17922,15 +18525,62 @@
             },
             "vertices": [
               {
-                "x": 2000,
-                "y": 580
+                "x": 1620,
+                "y": 610
               }
             ]
           },
           {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Writes",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Reads/Writes"
+            ],
+            "id": "3983e79b-aa4e-4291-86bd-fd58aba64221",
+            "source": {
+              "cell": "9b25c8e3-e4bd-4ab8-abe4-71b558ec7d22",
+              "port": "7ef248f8-fd0a-4b5f-865b-ab751d7bca06"
+            },
+            "target": {
+              "cell": "534ad53a-ce38-4cda-9c7a-ad1438c2b74c",
+              "port": "51f30232-1609-42c6-96a6-a49072e97201"
+            },
+            "vertices": []
+          },
+          {
             "position": {
-              "x": 1374.5,
-              "y": 417
+              "x": 890,
+              "y": 350
             },
             "size": {
               "width": 120,
@@ -18053,32 +18703,8 @@
           },
           {
             "position": {
-              "x": 1752.5,
-              "y": 432
-            },
-            "size": {
-              "width": 112.5,
-              "height": 60
-            },
-            "attrs": {
-              "text": {
-                "text": "Every process inside the hosted service trust\nboundary interacts with the service logs store.\nThat resulted in an unreadable diagram, so it\nhas been removed from this diagram. See\n\"Hosted Sync Service - Logging and\nMonitoring\" for the details for it."
-              }
-            },
-            "visible": true,
-            "shape": "td-text-block",
-            "zIndex": 26,
-            "id": "ad4f3ca9-e1b2-49ab-8d6a-17f430cbe312",
-            "data": {
-              "type": "tm.Text",
-              "name": "Every process inside the hosted service trust\nboundary interacts with the service logs store.\nThat resulted in an unreadable diagram, so it\nhas been removed from this diagram. See\n\"Hosted Sync Service - Logging and\nMonitoring\" for the details for it.",
-              "hasOpenThreats": false
-            }
-          },
-          {
-            "position": {
-              "x": 1420,
-              "y": 608
+              "x": 920,
+              "y": 638
             },
             "size": {
               "width": 120,
@@ -18201,8 +18827,8 @@
           },
           {
             "position": {
-              "x": 1752.5,
-              "y": 603
+              "x": 1252.5,
+              "y": 633
             },
             "size": {
               "width": 90,
@@ -18321,8 +18947,8 @@
           },
           {
             "position": {
-              "x": 2079,
-              "y": 442
+              "x": 1699,
+              "y": 472
             },
             "size": {
               "width": 112.5,
@@ -18427,7 +19053,7 @@
             "data": {
               "type": "tm.Actor",
               "name": "CI/CD System",
-              "description": "ForgeJo actions runners or GitHub actions runners",
+              "description": "ForgeJo actions runners or GitHub actions runners. In either case, the runners will be self-hosted inside the trusted zone.",
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -18438,8 +19064,8 @@
           },
           {
             "position": {
-              "x": 2042,
-              "y": 608
+              "x": 900,
+              "y": 500
             },
             "size": {
               "width": 120,
@@ -18562,8 +19188,8 @@
           },
           {
             "position": {
-              "x": 1640,
-              "y": 690
+              "x": 1140,
+              "y": 720
             },
             "size": {
               "width": 112.5,
@@ -18586,8 +19212,8 @@
           },
           {
             "position": {
-              "x": 2046,
-              "y": 750
+              "x": 1666,
+              "y": 780
             },
             "size": {
               "width": 112.5,
@@ -18699,6 +19325,30 @@
               "hasOpenThreats": false,
               "providesAuthentication": false,
               "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1190,
+              "y": 370
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 37,
+            "id": "fd7277ae-77b3-4416-87c5-b4c36b33cc59",
+            "data": {
+              "type": "tm.Text",
+              "name": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs.",
+              "hasOpenThreats": false
             }
           }
         ]

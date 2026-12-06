@@ -10733,12 +10733,12 @@
         "cells": [
           {
             "position": {
-              "x": 354.9999999999967,
-              "y": 50.00000000000409
+              "x": 354.99999999999693,
+              "y": 150.0000000000033
             },
             "size": {
               "width": 1180,
-              "height": 650
+              "height": 550
             },
             "attrs": {
               "label": {
@@ -10759,7 +10759,8 @@
                 "136d1da1-6fc6-4fec-ab0d-eda215eeee2d",
                 "0a2478af-dda0-409a-840c-af8bd35fc337",
                 "50b0b6d4-8120-4e39-a970-aafe60096a8a",
-                "62f31815-29af-4510-ba66-605a7e62df6b"
+                "62f31815-29af-4510-ba66-605a7e62df6b",
+                "13aa6e99-3a9e-497c-8035-867b1355ca34"
               ],
               "containedElements": [
                 "f201f332-d57a-481e-af80-a00ab3ed40f8",
@@ -11355,8 +11356,8 @@
             },
             "vertices": [
               {
-                "x": 990,
-                "y": 250
+                "x": 930,
+                "y": 300
               },
               {
                 "x": 870,
@@ -11663,8 +11664,8 @@
             },
             "vertices": [
               {
-                "x": 970,
-                "y": 157
+                "x": 890,
+                "y": 250
               }
             ]
           },
@@ -11815,6 +11816,55 @@
             "vertices": []
           },
           {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Sends alerts",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "a671cff8-6479-4e3f-b52b-3f3a3d3c03f3"
+              ]
+            },
+            "labels": [
+              "Sends alerts"
+            ],
+            "id": "13aa6e99-3a9e-497c-8035-867b1355ca34",
+            "source": {
+              "cell": "2882e772-7c7b-4ef5-a5d9-272d9697c79e",
+              "port": "d75836f2-2878-40c0-af29-91ff4f3c2084"
+            },
+            "target": {
+              "cell": "bebdd26a-b8a1-4be3-9ce6-c3f72a7b96d9",
+              "port": "e02d74e8-68a7-4768-a0fc-4b7eb6534c1e"
+            },
+            "vertices": []
+          },
+          {
             "position": {
               "x": 1140,
               "y": 450
@@ -11936,8 +11986,8 @@
           },
           {
             "position": {
-              "x": 1057,
-              "y": 97
+              "x": 980,
+              "y": 167
             },
             "size": {
               "width": 60,
@@ -12540,8 +12590,8 @@
           },
           {
             "position": {
-              "x": 832,
-              "y": 220
+              "x": 760,
+              "y": 270
             },
             "size": {
               "width": 100,
@@ -12780,8 +12830,8 @@
           },
           {
             "position": {
-              "x": 702,
-              "y": 97.00000000000006
+              "x": 562.5,
+              "y": 200
             },
             "size": {
               "width": 110,
@@ -12900,8 +12950,8 @@
           },
           {
             "position": {
-              "x": 1324,
-              "y": 107
+              "x": 1294,
+              "y": 200
             },
             "size": {
               "width": 112.5,
@@ -13183,6 +13233,123 @@
               "handlesGoodsOrServices": false,
               "isWebApplication": false,
               "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 792.5,
+              "y": 27
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "External\nAlerting"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "33dee4d0-d661-4a52-9610-99ac31b7f611"
+                },
+                {
+                  "group": "right",
+                  "id": "c87880b2-39b2-4ded-a9b0-8a2242263b33"
+                },
+                {
+                  "group": "bottom",
+                  "id": "e02d74e8-68a7-4768-a0fc-4b7eb6534c1e"
+                },
+                {
+                  "group": "left",
+                  "id": "0c7174cd-fb15-4810-a4c3-f2d3c1c85b87"
+                }
+              ]
+            },
+            "id": "bebdd26a-b8a1-4be3-9ce6-c3f72a7b96d9",
+            "zIndex": 32,
+            "data": {
+              "type": "tm.Actor",
+              "name": "External\nAlerting",
+              "description": "System like PagerDuty, exact system undefined",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
               "threats": []
             }
           }

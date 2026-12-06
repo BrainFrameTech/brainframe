@@ -708,6 +708,7 @@ flowchart LR
   n11(("Web Frontend"))
   n12(("Network Ingress"))
   n13(("Payment Processor Webhook"))
+  n14["External Alerting"]
   n12 -->|"Network Ingress logging"| n3
   n10 -->|"Blind Peer logging"| n3
   n1 -->|"Usage logging"| n3
@@ -724,6 +725,7 @@ flowchart LR
   n4 -->|"Provisioning logging"| n3
   n9 -->|"Backup/Restore Logging"| n3
   n8 -->|"Backup/Restore Logging"| n3
+  n6 -->|"Sends alerts"| n14
 ```
 
 Notes on this diagram:
@@ -827,6 +829,7 @@ Dotted arrows are out of scope. Each labelled group is a trust boundary.
 | ADV10 | Network attacker, off-path | Connect to peers ; flood them ; answer discovery as a fake peer | Get past signature checks |
 | ADV11 | Lower-privileged app on the same device | Try to use BrainFrame to escalate privileges | Read the keeper's files (if the OS is sound) |
 | ADV12 | Legal system | Require data held by a peer, especially the service; read all exposed metadata | Decrypt the data without decryption keys |
+| ADV13 | Cloud Providers | Can access underlying systems, providing direct access to everything: Process memory, data stores, firewall rules, encryption keys, etc on hosted sync service | Read private encryption keys of remote peers, which denies them the ability to decrypt peer engram data |
 
 ### Assumptions
 

@@ -24,7 +24,8 @@ ORDER = ['BrainFrame Sync', 'Standalone Peer', 'Blind Peer',
          'Hosted Sync Service - Peer Hosting',
          'Hosted Sync Service - Service Operator',
          'Hosted Sync Service - Infrastructure',
-         'Hosted Sync Service - Logging & Monitoring']
+         'Hosted Sync Service - Logging & Monitoring',
+         'Hosted Sync Service - Backup and Restore']
 m = json.load(open(model_path))
 G = {g['title']: g for g in m['detail']['diagrams']}
 out = ['<!-- dfd-mermaid:start -->',

@@ -71,6 +71,17 @@ H, L, P and B entry, and accepts its words in either field.
 
 In this order, after the entries above.
 
+Completeness gaps from the 2026-12-05 review, to settle before R4. Each is a
+question; "no change" with a reason in the diagram's notes is a valid answer.
+
+- [ ] **R9. Operator paging.** Alerts reach the Service Operator only through
+  the Admin Console. If alerts also go out by email or SMS, Monitoring &
+  Alerting needs an outbound arrow to that provider.
+- [ ] **R10. Direct bucket access (low priority).** On the Blind Peer diagram,
+  the Blind Peer Operator reaches Peer Storage only through the Blind Peer
+  process. The bucket owner or cloud provider can reach it directly. Likely
+  covered by ADV8 and STRIDE on the stores; skip, or add an arrow.
+
 - [ ] **R4.** STRIDE: go over every element and arrow for Spoofing, Tampering,
   Repudiation, Information disclosure, Denial of service and Elevation of
   privilege, recording each threat in Threat Dragon.

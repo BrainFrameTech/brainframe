@@ -324,6 +324,9 @@ flowchart LR
   n16["Removed Peer"]
   n17["Any Network Host"]
   n18[("Cloud Storage Bucket")]
+  n19[("Hosted Service External Cloud Backup")]
+  n20[("Blind Peer N External Cloud Backup")]
+  n21["Lower Privileged Application"]
   n1 <-->|"Backup/Restore"| n18
   n1 <-->|"Cross Machine Sync"| n7
   n10 <-->|"Operates"| n2
@@ -353,6 +356,9 @@ flowchart LR
   n9 <-.->|"Support Request, Ownership Confirmation"| n6
   n14 <-->|"Manages Configuration"| n5
   n16 -->|"Records (Rejected)"| n5
+  n5 <-->|"Infrastructure Backup/Restore"| n19
+  n20 <-->|"Keeper Data Backup/Restore"| n5
+  n21 -->|"Attempts to access"| n1
 ```
 
 Notes on this diagram:
@@ -383,6 +389,7 @@ flowchart LR
   n14(("Joining Peer"))
   n15["Removed Peer"]
   n16["Any Network Host"]
+  n17["Lower Privileged Application"]
   n1 -->|"Rendered Documents"| n2
   n2 -->|"File Scan"| n1
   n11 -->|"From other machines"| n2
@@ -418,6 +425,7 @@ flowchart LR
   n1 -->|"Discovery, Broadcast"| n16
   n10 -->|"Edits, Commands, Pairing"| n1
   n13 -->|"Records In"| n1
+  n17 -->|"Attempts to access"| n1
 ```
 
 #### Blind Peer
@@ -568,6 +576,7 @@ flowchart LR
   n12(("Member Peer N"))
   n13["Any Network Host"]
   n14["Removed Peer"]
+  n15(("Joining Peer"))
   n13 -->|"Attempts to access"| n11
   n9 <-->|"Read/write"| n10
   n10 -->|"Reads disk usage"| n2
@@ -586,6 +595,8 @@ flowchart LR
   n2 -->|"Usage records writing"| n6
   n6 -->|"Per-engram Usage"| n4
   n14 -->|"Records (Rejected)"| n11
+  n15 -->|"Invitation Acceptance"| n11
+  n11 -->|"Missing Records"| n15
 ```
 
 Notes on this diagram:
@@ -690,25 +701,29 @@ flowchart LR
     n5(("Retention"))
     n6(("Monitoring & Alerting"))
     n7(("Reconciliation"))
+    n8(("Hosted Sync Infra Backup and Restore"))
+    n9(("Blind Peer Backup and Restore"))
   end
-  n8(("Blind Peer N"))
-  n9(("Web Frontend"))
-  n10(("Network Ingress"))
-  n11(("Payment Processor Webhook"))
-  n10 -->|"Network Ingress logging"| n3
-  n8 -->|"Blind Peer logging"| n3
+  n10(("Blind Peer N"))
+  n11(("Web Frontend"))
+  n12(("Network Ingress"))
+  n13(("Payment Processor Webhook"))
+  n12 -->|"Network Ingress logging"| n3
+  n10 -->|"Blind Peer logging"| n3
   n1 -->|"Usage logging"| n3
   n5 -->|"Deletes"| n3
   n3 -->|"Reads"| n6
-  n6 -->|"Sends alerts"| n2
-  n4 -->|"Provisioning logging"| n3
-  n9 -->|"Frontend Access logging"| n3
+  n11 -->|"Frontend Access logging"| n3
   n2 -->|"Admin Access logging"| n3
   n3 -->|"Reading service logs"| n2
   n5 -->|"Retention Auditing"| n3
-  n11 -->|"Webhook Logging"| n3
+  n13 -->|"Webhook Logging"| n3
   n7 -->|"Reconciliation Logging"| n3
   n3 -->|"Expired Entries"| n5
+  n6 -->|"Sends alerts"| n2
+  n4 -->|"Provisioning logging"| n3
+  n9 -->|"Backup/Restore Logging"| n3
+  n8 -->|"Backup/Restore Logging"| n3
 ```
 
 Notes on this diagram:
@@ -718,6 +733,63 @@ Notes on this diagram:
 - Everything outside the boundary will still be BrainFrame processes, but as
   they are exposed to the world *or* hold user created data, they are considered
   unsafe and need extra protections.
+
+#### Hosted Sync Service: Backup and Restore
+
+```mermaid
+flowchart LR
+  subgraph n0["Hosted Sync Service Trusted Processes"]
+    n1[("Billing and Matching")]
+    n2[("Accounts")]
+    n3[("Infrastructure Secret Store")]
+    n4[("Usage records")]
+    n5[("Peer Secret Store")]
+    n6[("Service Logs")]
+    n7(("Retention"))
+    n8[("Terraform State")]
+    n9(("Blind Peer Backup and Restore"))
+    n10(("Hosted Sync Infra Backup and Restore"))
+    n11(("Provisioning"))
+  end
+  subgraph n12["Exposed directly to internet *OR* contains user generated data"]
+    n13[("Blind Peer N Storage")]
+  end
+  n14[("Hosted Service External Cloud Backup")]
+  n15[("Blind Peer N External Cloud Backup")]
+  n16["Service Operator"]
+  n3 -->|"Reads Secrets"| n7
+  n7 <-->|"Reads, Deletes"| n14
+  n7 <-->|"Reads/Deletes"| n15
+  n11 -->|"Instructs"| n7
+  n10 <-->|"Reads/Writes"| n14
+  n9 <-->|"Reads/Writes"| n15
+  n3 <-->|"Reads/Writes"| n10
+  n6 <-->|"Reads/Writes"| n10
+  n1 <-->|"Reads/Writes"| n10
+  n4 <-->|"Reads/Writes"| n10
+  n2 <-->|"Reads/Writes"| n10
+  n8 <-->|"Reads/Writes"| n10
+  n5 <-->|"Reads/Writes"| n10
+  n16 <-->|"Monitors, Initiates Restore"| n10
+  n16 <-->|"Monitors, Initiates Restore"| n9
+  n5 <-->|"Reads/Writes"| n9
+  n13 <-->|"Reads/Writes"| n9
+```
+
+Notes on this diagram:
+
+- Keeper N, Member Peer N, Blind Peer N, and Blind Peer N Storage are all single
+  items in this diagram, but in the real world are simply one of many. The
+  diagram will not include duplicate entries for these items.
+- Logging is drawn separately. Arrows from the processes here to Service Logs
+  are in "Hosted Sync Service - Logging & Monitoring".
+- Everything inside the boundary will be independent processes, but definitely
+  inside the "safe" zone, protected by firewalls and ACLs.
+- Blind Peer backup is protection against the entire Hosted Sync Service being
+  destroyed, but does not replace the Keeper maintaining their own backups of
+  their data. If their ensemble gets destroyed, the local blind peer will also
+  see their data get destroyed, with no way to recover. Their own backups are
+  required to protect against that situation.
 
 Dotted arrows are out of scope. Each labelled group is a trust boundary.
 

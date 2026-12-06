@@ -50,7 +50,8 @@
                 "4d44594b-65a9-4eb6-a44d-4478b234eb84",
                 "b28da08f-d2b6-4b73-aa7f-6c1fd5696971",
                 "a7add39a-8537-456c-9f0c-5f93c60a89b0",
-                "97522276-5b34-4024-806d-40a2074b3bc5"
+                "97522276-5b34-4024-806d-40a2074b3bc5",
+                "db0b19e6-0f36-4ce5-8e7e-aecbd55ecd80"
               ],
               "containedElements": [
                 "34504430-6b07-48e8-ab14-9a00bdd9cafa",
@@ -93,7 +94,9 @@
                 "2029f7ed-a9dc-4f8d-9541-206fb1aa879b",
                 "a2ff7ab7-41cd-44d0-9479-e3809c461dd1",
                 "10ad4cfb-b4a1-4ef0-80af-1f5739ffb40f",
-                "38bc3ce0-6fc2-479a-bb92-39bf930cd02e"
+                "38bc3ce0-6fc2-479a-bb92-39bf930cd02e",
+                "ad3d984b-3bbe-46d5-b5eb-1496ff9290e7",
+                "059dd879-8b0f-4eb7-b9cb-b8f5a1e77edb"
               ],
               "containedElements": [
                 "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6"
@@ -2285,6 +2288,153 @@
             ]
           },
           {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Infrastructure\nBackup/Restore",
+              "description": "Used to backup and restore infrastructure settings.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "c98edc76-ea6e-41b1-a7d6-1452064b78a0"
+              ]
+            },
+            "labels": [
+              "Infrastructure\nBackup/Restore"
+            ],
+            "id": "ad3d984b-3bbe-46d5-b5eb-1496ff9290e7",
+            "source": {
+              "cell": "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6",
+              "port": "9034acb3-882a-4bc0-a51e-2d645a29445e"
+            },
+            "target": {
+              "cell": "d30f530d-f828-4fe7-af1b-169030471c25",
+              "port": "db1ea211-6fe6-4c2b-bca2-9713b2a35ec7"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Keeper Data\nBackup/Restore",
+              "description": "Used to backup and restore keeper engram level data. Still encrypted, so unable to recover from ensemble destruction.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "c98edc76-ea6e-41b1-a7d6-1452064b78a0"
+              ]
+            },
+            "labels": [
+              "Keeper Data\nBackup/Restore"
+            ],
+            "id": "059dd879-8b0f-4eb7-b9cb-b8f5a1e77edb",
+            "source": {
+              "cell": "b02ddeaf-bde0-41cc-9606-92be29581502",
+              "port": "db1ea211-6fe6-4c2b-bca2-9713b2a35ec7"
+            },
+            "target": {
+              "cell": "79f11baf-c976-4ed3-95a0-eb6e6bf6d8a6",
+              "port": "9034acb3-882a-4bc0-a51e-2d645a29445e"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Attempts to access",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "64526f80-5931-4edc-8c13-522a6d7e354b"
+              ]
+            },
+            "labels": [
+              "Attempts to access"
+            ],
+            "id": "db0b19e6-0f36-4ce5-8e7e-aecbd55ecd80",
+            "source": {
+              "cell": "4d659e63-d313-4865-bd07-aa445bf46018",
+              "port": "941e2629-1c50-49f9-8d9c-d2f582fae246"
+            },
+            "target": {
+              "cell": "34504430-6b07-48e8-ab14-9a00bdd9cafa",
+              "port": "46d69f49-f793-4eb3-b349-3d59e4422da0"
+            },
+            "vertices": []
+          },
+          {
             "position": {
               "x": 1590,
               "y": 230
@@ -3580,6 +3730,371 @@
               "privilegeLevel": "",
               "threats": []
             }
+          },
+          {
+            "position": {
+              "x": 1096,
+              "y": 700
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Hosted Service\nExternal Cloud\nBackup"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 22,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "db1ea211-6fe6-4c2b-bca2-9713b2a35ec7"
+                },
+                {
+                  "group": "right",
+                  "id": "d464056a-4a19-4252-b5b6-d444cad57954"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5c1e1f15-69a4-457e-af5e-2628e509f011"
+                },
+                {
+                  "group": "left",
+                  "id": "8f6b3906-1a66-4570-a6b1-fe11cab2ad15"
+                }
+              ]
+            },
+            "id": "d30f530d-f828-4fe7-af1b-169030471c25",
+            "data": {
+              "type": "tm.Store",
+              "name": "Hosted Service\nExternal Cloud\nBackup",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1282.25,
+              "y": 770
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Blind Peer N\nExternal Cloud\nBackup"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 23,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "db1ea211-6fe6-4c2b-bca2-9713b2a35ec7"
+                },
+                {
+                  "group": "right",
+                  "id": "d464056a-4a19-4252-b5b6-d444cad57954"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5c1e1f15-69a4-457e-af5e-2628e509f011"
+                },
+                {
+                  "group": "left",
+                  "id": "8f6b3906-1a66-4570-a6b1-fe11cab2ad15"
+                }
+              ]
+            },
+            "id": "b02ddeaf-bde0-41cc-9606-92be29581502",
+            "data": {
+              "type": "tm.Store",
+              "name": "Blind Peer N\nExternal Cloud\nBackup",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 383,
+              "y": 345
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Lower\nPrivileged\nApplication"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 24,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "d0abf027-16df-470a-876d-484143ac518b"
+                },
+                {
+                  "group": "right",
+                  "id": "941e2629-1c50-49f9-8d9c-d2f582fae246"
+                },
+                {
+                  "group": "bottom",
+                  "id": "622a7ee2-592e-482b-87a0-567a5cac1c73"
+                },
+                {
+                  "group": "left",
+                  "id": "6201177a-6893-4b40-a14f-fb3c72c7d3b0"
+                }
+              ]
+            },
+            "id": "4d659e63-d313-4865-bd07-aa445bf46018",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Lower\nPrivileged\nApplication",
+              "description": "An application with lower privileges tries to gain access to the application, either to go for an escalation of privilege or to poison the engram.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
           }
         ]
       },
@@ -3630,7 +4145,8 @@
                 "8a26e808-ec62-485e-8bb3-04f9392f07d1",
                 "9d49f1d7-2def-4055-bd81-95da8302972a",
                 "6ae03954-beeb-4c2b-8051-6c43b1873e6c",
-                "738fd5c5-8dd8-422b-89ff-e39c2302be39"
+                "738fd5c5-8dd8-422b-89ff-e39c2302be39",
+                "20edcf9f-1641-48e0-aa91-9f10859ac7df"
               ],
               "containedElements": [
                 "164465bc-acb2-4166-b401-10a92a0dd3a3",
@@ -6127,7 +6643,6 @@
               "cell": "164465bc-acb2-4166-b401-10a92a0dd3a3",
               "port": "2993d5f0-a445-47c7-ab9e-b0e0e16ab823"
             },
-            "vertices": [],
             "tools": {
               "items": [
                 "boundary",
@@ -6137,7 +6652,8 @@
                 "target-arrowhead"
               ],
               "name": null
-            }
+            },
+            "vertices": []
           },
           {
             "shape": "flow",
@@ -6346,6 +6862,55 @@
             "target": {
               "cell": "164465bc-acb2-4166-b401-10a92a0dd3a3",
               "port": "fae39c2f-dc87-4366-92c4-554d6de2abdf"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Attempts to access",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "26225945-ef04-4221-bcf8-6d593ccdbe29"
+              ]
+            },
+            "labels": [
+              "Attempts to access"
+            ],
+            "id": "20edcf9f-1641-48e0-aa91-9f10859ac7df",
+            "source": {
+              "cell": "cf486eb7-4fd0-4f61-9e7a-cc14a3c130f6",
+              "port": "b3e51679-8e88-4c11-9343-029b04320274"
+            },
+            "target": {
+              "cell": "164465bc-acb2-4166-b401-10a92a0dd3a3",
+              "port": "2993d5f0-a445-47c7-ab9e-b0e0e16ab823"
             },
             "vertices": []
           },
@@ -6979,6 +7544,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 16,
             "ports": {
               "groups": {
                 "top": {
@@ -7062,7 +7628,6 @@
               ]
             },
             "id": "4fe24738-8d8a-49c1-b939-e0ca1d7f8284",
-            "zIndex": 16,
             "data": {
               "type": "tm.Process",
               "name": "Member\nPeers",
@@ -7099,6 +7664,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 17,
             "ports": {
               "groups": {
                 "top": {
@@ -7182,7 +7748,6 @@
               ]
             },
             "id": "73c47f10-25d4-4964-8dd6-eb0eaede9b7a",
-            "zIndex": 17,
             "data": {
               "type": "tm.Process",
               "name": "Joining\nPeer",
@@ -7219,6 +7784,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 18,
             "ports": {
               "groups": {
                 "top": {
@@ -7302,7 +7868,6 @@
               ]
             },
             "id": "0d90195e-c25a-4357-9809-fccdfe0e9ed2",
-            "zIndex": 18,
             "data": {
               "type": "tm.Actor",
               "name": "Removed\nPeer",
@@ -7336,6 +7901,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 19,
             "ports": {
               "groups": {
                 "top": {
@@ -7419,11 +7985,127 @@
               ]
             },
             "id": "84a04a1c-98b7-4ab6-b4c2-374d8683a5f9",
-            "zIndex": 19,
             "data": {
               "type": "tm.Actor",
               "name": "Any\nNetwork\nHost",
               "description": "Anything on the LAN or the internet that is not a member",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 570,
+              "y": 652
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Lower\nPrivileged\nApplication"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b3e51679-8e88-4c11-9343-029b04320274"
+                },
+                {
+                  "group": "right",
+                  "id": "a6f46bb9-672b-4e88-a830-78b9006c3887"
+                },
+                {
+                  "group": "bottom",
+                  "id": "573099c9-6a91-471d-9366-4b7d2cb9702e"
+                },
+                {
+                  "group": "left",
+                  "id": "28b6487e-3634-4f30-b259-40d35c6c6a50"
+                }
+              ]
+            },
+            "id": "cf486eb7-4fd0-4f61-9e7a-cc14a3c130f6",
+            "zIndex": 20,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Lower\nPrivileged\nApplication",
+              "description": "An application with lower privileges tries to gain access to the application, either to go for an escalation of privilege or to poison the engram.",
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -10065,8 +10747,8 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "a671cff8-6479-4e3f-b52b-3f3a3d3c03f3",
             "zIndex": -1,
+            "id": "a671cff8-6479-4e3f-b52b-3f3a3d3c03f3",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "Hosted Sync Service Trusted Processes",
@@ -10087,7 +10769,9 @@
                 "321ba8a1-4922-42f4-a92e-a093992ceb45",
                 "2882e772-7c7b-4ef5-a5d9-272d9697c79e",
                 "06d3a404-224a-4803-abbb-67d90c20c300",
-                "fc9a2ab8-d2c2-400a-80d3-9d4722fc1cd4"
+                "fc9a2ab8-d2c2-400a-80d3-9d4722fc1cd4",
+                "cc25b741-28c0-4117-9eb1-809e1fb63ac3",
+                "1114e2c7-ff58-4776-a090-0cc7439743f7"
               ]
             }
           },
@@ -10595,110 +11279,6 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "Sends alerts",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "Sends alerts"
-            ],
-            "id": "1329f504-80b5-4d61-bf39-e10c8df84df3",
-            "source": {
-              "cell": "2882e772-7c7b-4ef5-a5d9-272d9697c79e",
-              "port": "982f3bd2-6fb0-463f-9666-222d6a311403"
-            },
-            "target": {
-              "cell": "849fce51-8d46-4ae1-bfd3-5c48e1192237",
-              "port": "b7a5998b-8f3e-4c29-ac92-d7ca62e2ed22"
-            },
-            "vertices": [
-              {
-                "x": 1040,
-                "y": 240
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Provisioning logging",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "Provisioning logging"
-            ],
-            "id": "166b4f40-8f24-4681-8e79-52c8b06ffb6d",
-            "source": {
-              "cell": "3792bc23-532b-4716-8713-7723d59ecedc",
-              "port": "58226640-5cf0-42ee-ada3-5b4133169f6c"
-            },
-            "target": {
-              "cell": "0bce4f8a-e79b-437d-b1b3-872de71a2538",
-              "port": "ec9e3b7f-0d66-4a26-aac8-e2c02ab71a26"
-            },
-            "vertices": [
-              {
-                "x": 1070,
-                "y": 530
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
               "name": "Frontend Access logging",
               "description": "write-only from the frontend",
               "outOfScope": false,
@@ -10775,12 +11355,12 @@
             },
             "vertices": [
               {
-                "x": 1100,
-                "y": 330
+                "x": 990,
+                "y": 250
               },
               {
-                "x": 960,
-                "y": 460
+                "x": 870,
+                "y": 400
               }
             ]
           },
@@ -10831,8 +11411,8 @@
             },
             "vertices": [
               {
-                "x": 1130,
-                "y": 430
+                "x": 1000,
+                "y": 380
               }
             ]
           },
@@ -11037,9 +11617,207 @@
             ]
           },
           {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Sends alerts",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Sends alerts"
+            ],
+            "id": "1329f504-80b5-4d61-bf39-e10c8df84df3",
+            "source": {
+              "cell": "2882e772-7c7b-4ef5-a5d9-272d9697c79e",
+              "port": "d75836f2-2878-40c0-af29-91ff4f3c2084"
+            },
+            "target": {
+              "cell": "849fce51-8d46-4ae1-bfd3-5c48e1192237",
+              "port": "b7a5998b-8f3e-4c29-ac92-d7ca62e2ed22"
+            },
+            "vertices": [
+              {
+                "x": 970,
+                "y": 157
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Provisioning logging",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Provisioning logging"
+            ],
+            "id": "166b4f40-8f24-4681-8e79-52c8b06ffb6d",
+            "source": {
+              "cell": "3792bc23-532b-4716-8713-7723d59ecedc",
+              "port": "b7a5998b-8f3e-4c29-ac92-d7ca62e2ed22"
+            },
+            "target": {
+              "cell": "0bce4f8a-e79b-437d-b1b3-872de71a2538",
+              "port": "ec9e3b7f-0d66-4a26-aac8-e2c02ab71a26"
+            },
+            "vertices": [
+              {
+                "x": 1020,
+                "y": 460
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Backup/Restore Logging",
+              "description": "Logs backup and restore status and statistics",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Backup/Restore Logging"
+            ],
+            "id": "708f2680-e40d-4f55-821c-95d76cac2bd6",
+            "source": {
+              "cell": "1114e2c7-ff58-4776-a090-0cc7439743f7",
+              "port": "9aa664eb-b73a-475d-88be-16909796b254"
+            },
+            "target": {
+              "cell": "0bce4f8a-e79b-437d-b1b3-872de71a2538",
+              "port": "ec9e3b7f-0d66-4a26-aac8-e2c02ab71a26"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Backup/Restore Logging",
+              "description": "Logs backup and restore status and statistics",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Backup/Restore Logging"
+            ],
+            "id": "9c3fd407-fea4-43c6-a2fa-8d1115b36216",
+            "source": {
+              "cell": "cc25b741-28c0-4117-9eb1-809e1fb63ac3",
+              "port": "981022ed-437e-4ae7-89ae-9cfd1fbdab2d"
+            },
+            "target": {
+              "cell": "0bce4f8a-e79b-437d-b1b3-872de71a2538",
+              "port": "ec9e3b7f-0d66-4a26-aac8-e2c02ab71a26"
+            },
+            "vertices": []
+          },
+          {
             "position": {
-              "x": 1120,
-              "y": 570
+              "x": 1140,
+              "y": 450
             },
             "size": {
               "width": 60,
@@ -11158,8 +11936,8 @@
           },
           {
             "position": {
-              "x": 1130,
-              "y": 107.00000000000006
+              "x": 1057,
+              "y": 97
             },
             "size": {
               "width": 60,
@@ -11522,8 +12300,8 @@
           },
           {
             "position": {
-              "x": 1190,
-              "y": 448
+              "x": 1110,
+              "y": 300
             },
             "size": {
               "width": 100,
@@ -11762,8 +12540,8 @@
           },
           {
             "position": {
-              "x": 892,
-              "y": 300
+              "x": 832,
+              "y": 220
             },
             "size": {
               "width": 100,
@@ -12136,8 +12914,8 @@
             },
             "visible": true,
             "shape": "td-text-block",
-            "id": "fc9a2ab8-d2c2-400a-80d3-9d4722fc1cd4",
             "zIndex": 28,
+            "id": "fc9a2ab8-d2c2-400a-80d3-9d4722fc1cd4",
             "data": {
               "type": "tm.Text",
               "name": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs.",
@@ -12160,12 +12938,252 @@
             },
             "visible": true,
             "shape": "td-text-block",
-            "id": "3b34658f-695a-4a89-b25b-aea56ac7dc6a",
             "zIndex": 29,
+            "id": "3b34658f-695a-4a89-b25b-aea56ac7dc6a",
             "data": {
               "type": "tm.Text",
               "name": "Everything outside the boundary will still\nbe BrainFrame processes, but as they are\nexposed to the world *or* hold user created\ndata, they are considered unsafe and need\nextra protections.",
               "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 1234,
+              "y": 498
+            },
+            "size": {
+              "width": 90,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Hosted Sync\nInfra\nBackup\nand\nRestore"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 30,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "45959bb2-f2a9-4e01-91a4-d5c4d24d30f7"
+                },
+                {
+                  "group": "right",
+                  "id": "9639f786-53d5-4f29-9c5c-76d76dd2a6b6"
+                },
+                {
+                  "group": "bottom",
+                  "id": "bd7a5190-da97-4200-be94-5d49f7a66403"
+                },
+                {
+                  "group": "left",
+                  "id": "981022ed-437e-4ae7-89ae-9cfd1fbdab2d"
+                }
+              ]
+            },
+            "id": "cc25b741-28c0-4117-9eb1-809e1fb63ac3",
+            "data": {
+              "type": "tm.Process",
+              "name": "Hosted Sync\nInfra\nBackup\nand\nRestore",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1022,
+              "y": 598
+            },
+            "size": {
+              "width": 130,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Blind Peer\nBackup\nand\nRestore"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 31,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "3c7ab77a-30e5-491a-b323-eae3738bff23"
+                },
+                {
+                  "group": "right",
+                  "id": "49eb5cef-1856-4451-9d18-5fdd4dcf2754"
+                },
+                {
+                  "group": "bottom",
+                  "id": "f7117d92-2902-459a-914d-76c7a542f072"
+                },
+                {
+                  "group": "left",
+                  "id": "9aa664eb-b73a-475d-88be-16909796b254"
+                }
+              ]
+            },
+            "id": "1114e2c7-ff58-4776-a090-0cc7439743f7",
+            "data": {
+              "type": "tm.Process",
+              "name": "Blind Peer\nBackup\nand\nRestore",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
             }
           }
         ]
@@ -16172,7 +17190,9 @@
                 "4f66ac2a-d999-4de8-821c-74b990d5ded5",
                 "66dbdf55-353f-4759-bc4d-76cc04fba0e5",
                 "c18ebbbc-6182-464a-b45a-e570ea068ff1",
-                "b6cf3055-1381-4db8-9f96-3870fd4a3a5d"
+                "b6cf3055-1381-4db8-9f96-3870fd4a3a5d",
+                "82879890-0885-4739-b07b-020ec307ea62",
+                "3be040d2-e501-4125-86d9-b4d2bed80135"
               ],
               "containedElements": [
                 "3cc6c12f-b9df-46d0-8ab0-2f5ae4cc56c1",
@@ -17448,6 +18468,109 @@
             "vertices": []
           },
           {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Invitation\nAcceptance",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "c423e2c0-d46d-4009-90df-dcacee39d664"
+              ]
+            },
+            "labels": [
+              "Invitation\nAcceptance"
+            ],
+            "id": "82879890-0885-4739-b07b-020ec307ea62",
+            "source": {
+              "cell": "78d591f9-bfec-4b7e-95b5-255097dc23c4",
+              "port": "ff19e989-0a3b-44a7-82ee-92097023a703"
+            },
+            "target": {
+              "cell": "66f4ac4c-41c8-4aea-b28b-6aae814cea2c",
+              "port": "58226640-5cf0-42ee-ada3-5b4133169f6c"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Missing\nRecords",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "c423e2c0-d46d-4009-90df-dcacee39d664"
+              ]
+            },
+            "labels": [
+              "Missing\nRecords"
+            ],
+            "id": "3be040d2-e501-4125-86d9-b4d2bed80135",
+            "source": {
+              "cell": "66f4ac4c-41c8-4aea-b28b-6aae814cea2c",
+              "port": "58226640-5cf0-42ee-ada3-5b4133169f6c"
+            },
+            "target": {
+              "cell": "78d591f9-bfec-4b7e-95b5-255097dc23c4",
+              "port": "785131de-8a69-4081-87cf-68816e1de254"
+            },
+            "vertices": [
+              {
+                "x": 620,
+                "y": 1140
+              }
+            ]
+          },
+          {
             "position": {
               "x": 1444.5,
               "y": 778
@@ -18685,6 +19808,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 37,
             "ports": {
               "groups": {
                 "top": {
@@ -18768,7 +19892,6 @@
               ]
             },
             "id": "85cafa64-47f0-4779-ab00-7630ef179679",
-            "zIndex": 37,
             "data": {
               "type": "tm.Actor",
               "name": "Removed\nPeer",
@@ -18778,6 +19901,126 @@
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 416,
+              "y": 1130
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Joining\nPeer"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "ff19e989-0a3b-44a7-82ee-92097023a703"
+                },
+                {
+                  "group": "right",
+                  "id": "785131de-8a69-4081-87cf-68816e1de254"
+                },
+                {
+                  "group": "bottom",
+                  "id": "785d150d-d12f-4da4-9aef-21dcb57ced58"
+                },
+                {
+                  "group": "left",
+                  "id": "461a08f7-108e-4810-bdf6-72e9db7af1b3"
+                }
+              ]
+            },
+            "id": "78d591f9-bfec-4b7e-95b5-255097dc23c4",
+            "zIndex": 38,
+            "data": {
+              "type": "tm.Process",
+              "name": "Joining\nPeer",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
               "threats": []
             }
           }
@@ -22240,9 +23483,2868 @@
             }
           }
         ]
+      },
+      {
+        "id": 12,
+        "title": "Hosted Sync Service - Backup and Restore",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 612.9999999999945,
+              "y": 307
+            },
+            "size": {
+              "width": 1020,
+              "height": 550
+            },
+            "attrs": {
+              "label": {
+                "text": "Hosted Sync Service Trusted Processes"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "1469b6ea-7003-471c-8389-dba6d9e00c72",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Hosted Sync Service Trusted Processes",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "fac51fd0-ea8c-4468-998a-988488d7ac6d",
+                "89f3b7e5-2c8d-4bd0-b497-2e381569c50e",
+                "c1ae652a-b602-4aba-a155-b0be7124b8a4",
+                "012180e8-897a-466f-980d-beac800b6609",
+                "1c16f2e9-da5f-42aa-9df6-2cb64649d671",
+                "b3906460-f5f9-411f-955c-2437dd787fae",
+                "38177b9f-05b8-4aa8-9a4f-4cc60c00e2b7"
+              ],
+              "containedElements": [
+                "e102e061-006c-41cf-bf16-a00ac57e8bdf",
+                "75d04a7d-7ec6-4331-82e1-da304223e589",
+                "9dbb6842-f559-4227-8688-f978a9775984",
+                "b694367d-a263-4867-a5af-aaab3c624d73",
+                "ad4f3ca9-e1b2-49ab-8d6a-17f430cbe312",
+                "9715cd41-e7ee-4db2-af29-b20d92f90184",
+                "e0a3d0b7-9918-4416-a5e0-ead42be044f8",
+                "ab4aeb52-e396-46d8-bf84-e90af18cf8a0",
+                "0ba03dd8-a2eb-4801-b3fa-8fb504fe7134",
+                "c74ec9c6-95bc-423c-945d-1b96910a78c3",
+                "c677e90d-8d45-4799-9ffc-e87744adf48c",
+                "53ee409e-ba78-4f36-93ad-1152535bdfd2",
+                "5599ba23-7393-41cb-a6e8-7eb0041310eb"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 932.9999999999945,
+              "y": 910.0000000000036
+            },
+            "size": {
+              "width": 700,
+              "height": 280
+            },
+            "attrs": {
+              "label": {
+                "text": "Exposed directly to internet *OR* contains user generated data"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "c423e2c0-d46d-4009-90df-dcacee39d664",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Exposed directly to internet *OR* contains user generated data",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "38177b9f-05b8-4aa8-9a4f-4cc60c00e2b7"
+              ],
+              "containedElements": [
+                "50d21631-792e-40be-aebc-24e9917f69b8"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 1140,
+              "y": 475
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Billing and\nMatching"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 10,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "63a04713-8f42-4bda-98a2-87bc2eddf109"
+                },
+                {
+                  "group": "right",
+                  "id": "541c3038-e695-4cd9-8d24-0b31d0eb8f1d"
+                },
+                {
+                  "group": "bottom",
+                  "id": "681e59ad-c2c4-4167-abab-88a05f9f73c8"
+                },
+                {
+                  "group": "left",
+                  "id": "ed2d49a9-be63-4791-9df6-da8044e8b90f"
+                }
+              ]
+            },
+            "id": "e102e061-006c-41cf-bf16-a00ac57e8bdf",
+            "data": {
+              "type": "tm.Store",
+              "name": "Billing and\nMatching",
+              "description": "This store contains the information to match paid up accounts with the engrams (and therefore blind peers) being held on behalf of a keeper. Unused invitations grant membership, so treat them as secrets. Plan limits, disk and network, belong to the keeper's account; all their engrams share them.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads Secrets",
+              "description": "Used to read secrets and API keys to allow deletion of old data from external cloud backup stores",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Reads Secrets"
+            ],
+            "id": "f6573321-8534-499c-bae6-a517d1e33cf0",
+            "source": {
+              "cell": "9dbb6842-f559-4227-8688-f978a9775984",
+              "port": "ec9e3b7f-0d66-4a26-aac8-e2c02ab71a26"
+            },
+            "target": {
+              "cell": "0ba03dd8-a2eb-4801-b3fa-8fb504fe7134",
+              "port": "f1ebd734-f3cd-44a2-bda1-3dfd05389b09"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads, Deletes",
+              "description": "Reads amounts and characteristics to be deleted, logs results. Performs deletions based on age, so oldest get deleted first.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "1469b6ea-7003-471c-8389-dba6d9e00c72"
+              ]
+            },
+            "labels": [
+              "Reads, Deletes"
+            ],
+            "id": "fac51fd0-ea8c-4468-998a-988488d7ac6d",
+            "source": {
+              "cell": "0ba03dd8-a2eb-4801-b3fa-8fb504fe7134",
+              "port": "39b0ff02-2c35-47fa-bd61-d747ab01b10c"
+            },
+            "target": {
+              "cell": "a993306e-013b-4dc5-844a-61ea008ac5ab",
+              "port": "a895552a-c141-4eef-9b45-c6d3c709533f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Deletes",
+              "description": "Reads amounts and characteristics to be deleted, logs results. Performs deletions based on age, so oldest get deleted first.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "1469b6ea-7003-471c-8389-dba6d9e00c72"
+              ]
+            },
+            "labels": [
+              "Reads/Deletes"
+            ],
+            "id": "89f3b7e5-2c8d-4bd0-b497-2e381569c50e",
+            "source": {
+              "cell": "0ba03dd8-a2eb-4801-b3fa-8fb504fe7134",
+              "port": "39b0ff02-2c35-47fa-bd61-d747ab01b10c"
+            },
+            "target": {
+              "cell": "711ef149-84e6-4a9f-9759-38f5486bca0f",
+              "port": "a895552a-c141-4eef-9b45-c6d3c709533f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Instructs",
+              "description": "Provisioning can determine it is time to delete all of a keeper's stored data. It instructs retention to do so, since only the retention process has the ability to delete backups of data. ",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Instructs"
+            ],
+            "id": "ecfeff83-8cfa-467c-95ce-980676246b00",
+            "source": {
+              "cell": "5599ba23-7393-41cb-a6e8-7eb0041310eb",
+              "port": "9333f9cf-a7c4-42a4-a1ab-c8e5acf957ae"
+            },
+            "target": {
+              "cell": "0ba03dd8-a2eb-4801-b3fa-8fb504fe7134",
+              "port": "d06b4924-b357-4900-bc51-37f0805518ec"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Writes",
+              "description": "Sends exact byte copies of the data from the stores to the backups, *or* sends the exact byte copies from the backups to the relevant stores. Uses the appropriate tools where required (for instance: pg_restore for a postgresql restore)",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "1469b6ea-7003-471c-8389-dba6d9e00c72"
+              ]
+            },
+            "labels": [
+              "Reads/Writes"
+            ],
+            "id": "c1ae652a-b602-4aba-a155-b0be7124b8a4",
+            "source": {
+              "cell": "53ee409e-ba78-4f36-93ad-1152535bdfd2",
+              "port": "e1a2a4a3-4fc1-4eb1-b52f-a2a36b3a0bca"
+            },
+            "target": {
+              "cell": "a993306e-013b-4dc5-844a-61ea008ac5ab",
+              "port": "078e3b4b-a539-4c35-ac11-b328bf566ac2"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Writes",
+              "description": "Sends exact byte copies of the data from the stores to the backups, *or* sends the exact byte copies from the backups to the relevant stores. Uses the appropriate tools where required (for instance: pg_restore for a postgresql restore)",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "1469b6ea-7003-471c-8389-dba6d9e00c72"
+              ]
+            },
+            "labels": [
+              "Reads/Writes"
+            ],
+            "id": "012180e8-897a-466f-980d-beac800b6609",
+            "source": {
+              "cell": "c677e90d-8d45-4799-9ffc-e87744adf48c",
+              "port": "e1a2a4a3-4fc1-4eb1-b52f-a2a36b3a0bca"
+            },
+            "target": {
+              "cell": "711ef149-84e6-4a9f-9759-38f5486bca0f",
+              "port": "078e3b4b-a539-4c35-ac11-b328bf566ac2"
+            },
+            "vertices": [
+              {
+                "x": 1760,
+                "y": 950
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Writes",
+              "description": "Reads from the store, writes to the backup destination, byte for byte copies of the appropriate backup format (pg_dump for postgresql, object copies if iceberg, etc). During restore, reads from the backup location and writes to the original. Uses the appropriate tool for restore (eg: pg_restore for postgresql).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Reads/Writes"
+            ],
+            "id": "8f3b5d44-670f-4b27-b89f-436fb620a82f",
+            "source": {
+              "cell": "9dbb6842-f559-4227-8688-f978a9775984",
+              "port": "ec9e3b7f-0d66-4a26-aac8-e2c02ab71a26"
+            },
+            "target": {
+              "cell": "53ee409e-ba78-4f36-93ad-1152535bdfd2",
+              "port": "29bad07c-13f8-4930-b0a4-5bafc2d911a8"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Writes",
+              "description": "Reads from the store, writes to the backup destination, byte for byte copies of the appropriate backup format (pg_dump for postgresql, object copies if iceberg, etc). During restore, reads from the backup location and writes to the original. Uses the appropriate tool for restore (eg: pg_restore for postgresql).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Reads/Writes"
+            ],
+            "id": "9822196d-6f40-4884-a43a-e7c2c9029107",
+            "source": {
+              "cell": "ab4aeb52-e396-46d8-bf84-e90af18cf8a0",
+              "port": "a9c2b705-92fa-44e7-8533-998475280479"
+            },
+            "target": {
+              "cell": "53ee409e-ba78-4f36-93ad-1152535bdfd2",
+              "port": "29bad07c-13f8-4930-b0a4-5bafc2d911a8"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Writes",
+              "description": "Reads from the store, writes to the backup destination, byte for byte copies of the appropriate backup format (pg_dump for postgresql, object copies if iceberg, etc). During restore, reads from the backup location and writes to the original. Uses the appropriate tool for restore (eg: pg_restore for postgresql).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Reads/Writes"
+            ],
+            "id": "b85c9843-aba5-4ed2-a3f4-74fd3170044e",
+            "source": {
+              "cell": "e102e061-006c-41cf-bf16-a00ac57e8bdf",
+              "port": "541c3038-e695-4cd9-8d24-0b31d0eb8f1d"
+            },
+            "target": {
+              "cell": "53ee409e-ba78-4f36-93ad-1152535bdfd2",
+              "port": "29bad07c-13f8-4930-b0a4-5bafc2d911a8"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Writes",
+              "description": "Reads from the store, writes to the backup destination, byte for byte copies of the appropriate backup format (pg_dump for postgresql, object copies if iceberg, etc). During restore, reads from the backup location and writes to the original. Uses the appropriate tool for restore (eg: pg_restore for postgresql).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Reads/Writes"
+            ],
+            "id": "2ba23822-01c3-4d90-a819-d7a52d018880",
+            "source": {
+              "cell": "b694367d-a263-4867-a5af-aaab3c624d73",
+              "port": "1d2c108c-6c6d-4350-9277-ff077de67330"
+            },
+            "target": {
+              "cell": "53ee409e-ba78-4f36-93ad-1152535bdfd2",
+              "port": "29bad07c-13f8-4930-b0a4-5bafc2d911a8"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Writes",
+              "description": "Reads from the store, writes to the backup destination, byte for byte copies of the appropriate backup format (pg_dump for postgresql, object copies if iceberg, etc). During restore, reads from the backup location and writes to the original. Uses the appropriate tool for restore (eg: pg_restore for postgresql).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Reads/Writes"
+            ],
+            "id": "c15f1723-ac1e-449c-a2b9-c84a25664251",
+            "source": {
+              "cell": "75d04a7d-7ec6-4331-82e1-da304223e589",
+              "port": "ec9e3b7f-0d66-4a26-aac8-e2c02ab71a26"
+            },
+            "target": {
+              "cell": "53ee409e-ba78-4f36-93ad-1152535bdfd2",
+              "port": "29bad07c-13f8-4930-b0a4-5bafc2d911a8"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Writes",
+              "description": "Reads from the store, writes to the backup destination, byte for byte copies of the appropriate backup format (pg_dump for postgresql, object copies if iceberg, etc). During restore, reads from the backup location and writes to the original. Uses the appropriate tool for restore (eg: pg_restore for postgresql).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Reads/Writes"
+            ],
+            "id": "b5f0b353-b4b6-42d7-97e4-70c210182eb7",
+            "source": {
+              "cell": "c74ec9c6-95bc-423c-945d-1b96910a78c3",
+              "port": "a9c2b705-92fa-44e7-8533-998475280479"
+            },
+            "target": {
+              "cell": "53ee409e-ba78-4f36-93ad-1152535bdfd2",
+              "port": "29bad07c-13f8-4930-b0a4-5bafc2d911a8"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Writes",
+              "description": "Reads from the store, writes to the backup destination, byte for byte copies of the appropriate backup format (pg_dump for postgresql, object copies if iceberg, etc). During restore, reads from the backup location and writes to the original. Uses the appropriate tool for restore (eg: pg_restore for postgresql).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Reads/Writes"
+            ],
+            "id": "83841404-f835-49ca-82bb-30248ce83273",
+            "source": {
+              "cell": "9715cd41-e7ee-4db2-af29-b20d92f90184",
+              "port": "16cc891e-e7f5-4e49-a7ba-164e5ae07092"
+            },
+            "target": {
+              "cell": "53ee409e-ba78-4f36-93ad-1152535bdfd2",
+              "port": "29bad07c-13f8-4930-b0a4-5bafc2d911a8"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Monitors,\nInitiates Restore",
+              "description": "Service operator monitors backup status, and initiates the restore process when needed",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "1469b6ea-7003-471c-8389-dba6d9e00c72"
+              ]
+            },
+            "labels": [
+              "Monitors,\nInitiates Restore"
+            ],
+            "id": "1c16f2e9-da5f-42aa-9df6-2cb64649d671",
+            "source": {
+              "cell": "859f7562-7e46-4ed7-9c5b-ab092643edd2",
+              "port": "f86c49d2-f06f-4b69-8637-f7fa9640f5df"
+            },
+            "target": {
+              "cell": "53ee409e-ba78-4f36-93ad-1152535bdfd2",
+              "port": "96568835-769f-4945-a568-c5f209feaa3b"
+            },
+            "vertices": [
+              {
+                "x": 1610,
+                "y": 730
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Monitors,\nInitiates Restore",
+              "description": "Service operator monitors backup status, and initiates the restore process when needed",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "1469b6ea-7003-471c-8389-dba6d9e00c72"
+              ]
+            },
+            "labels": [
+              "Monitors,\nInitiates Restore"
+            ],
+            "id": "b3906460-f5f9-411f-955c-2437dd787fae",
+            "source": {
+              "cell": "859f7562-7e46-4ed7-9c5b-ab092643edd2",
+              "port": "e304dabb-dd9f-4c88-bdf5-f9283315d023"
+            },
+            "target": {
+              "cell": "c677e90d-8d45-4799-9ffc-e87744adf48c",
+              "port": "e1a2a4a3-4fc1-4eb1-b52f-a2a36b3a0bca"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Writes",
+              "description": "Reads from the store, writes to the backup destination, byte for byte copies of the appropriate backup format (pg_dump for postgresql, object copies if iceberg, etc). During restore, reads from the backup location and writes to the original. Uses the appropriate tool for restore (eg: pg_restore for postgresql).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Reads/Writes"
+            ],
+            "id": "5dcb7c6e-5c4d-451c-abff-99eeb0453558",
+            "source": {
+              "cell": "9715cd41-e7ee-4db2-af29-b20d92f90184",
+              "port": "16cc891e-e7f5-4e49-a7ba-164e5ae07092"
+            },
+            "target": {
+              "cell": "c677e90d-8d45-4799-9ffc-e87744adf48c",
+              "port": "29bad07c-13f8-4930-b0a4-5bafc2d911a8"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads/Writes",
+              "description": "Reads from the store, writes to the backup destination, byte for byte copies of the appropriate backup format (pg_dump for postgresql, object copies if iceberg, etc). During restore, reads from the backup location and writes to the original. Uses the appropriate tool for restore (eg: pg_restore for postgresql).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "1469b6ea-7003-471c-8389-dba6d9e00c72",
+                "c423e2c0-d46d-4009-90df-dcacee39d664"
+              ]
+            },
+            "labels": [
+              "Reads/Writes"
+            ],
+            "id": "38177b9f-05b8-4aa8-9a4f-4cc60c00e2b7",
+            "source": {
+              "cell": "50d21631-792e-40be-aebc-24e9917f69b8",
+              "port": "7e66b481-a54c-4fc4-a91b-ee5fe16d9ee9"
+            },
+            "target": {
+              "cell": "c677e90d-8d45-4799-9ffc-e87744adf48c",
+              "port": "96568835-769f-4945-a568-c5f209feaa3b"
+            },
+            "vertices": [],
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead"
+              ],
+              "name": null
+            }
+          },
+          {
+            "position": {
+              "x": 1140,
+              "y": 620
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Accounts"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 13,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "7e66b481-a54c-4fc4-a91b-ee5fe16d9ee9"
+                },
+                {
+                  "group": "right",
+                  "id": "ec9e3b7f-0d66-4a26-aac8-e2c02ab71a26"
+                },
+                {
+                  "group": "bottom",
+                  "id": "fb17f48f-2d94-45cb-a52a-25e6d0dc8574"
+                },
+                {
+                  "group": "left",
+                  "id": "b4a3faae-2d59-4771-a842-cc737cf09b91"
+                }
+              ]
+            },
+            "id": "75d04a7d-7ec6-4331-82e1-da304223e589",
+            "data": {
+              "type": "tm.Store",
+              "name": "Accounts",
+              "description": "email address, password hash, MFA, ties billing and matching to a keeper (and thus, transitively, to individual engrams). Includes operator accounts, with an admin role.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1470,
+              "y": 980
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Blind Peer N\nStorage"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 15,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "7e66b481-a54c-4fc4-a91b-ee5fe16d9ee9"
+                },
+                {
+                  "group": "right",
+                  "id": "ec9e3b7f-0d66-4a26-aac8-e2c02ab71a26"
+                },
+                {
+                  "group": "bottom",
+                  "id": "fb17f48f-2d94-45cb-a52a-25e6d0dc8574"
+                },
+                {
+                  "group": "left",
+                  "id": "b4a3faae-2d59-4771-a842-cc737cf09b91"
+                }
+              ]
+            },
+            "id": "50d21631-792e-40be-aebc-24e9917f69b8",
+            "data": {
+              "type": "tm.Store",
+              "name": "Blind Peer N\nStorage",
+              "description": "The Blind Peer diagram's storage boundary, collapsed to one store",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1140,
+              "y": 322
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Infrastructure\nSecret Store"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 20,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "7e66b481-a54c-4fc4-a91b-ee5fe16d9ee9"
+                },
+                {
+                  "group": "right",
+                  "id": "ec9e3b7f-0d66-4a26-aac8-e2c02ab71a26"
+                },
+                {
+                  "group": "bottom",
+                  "id": "fb17f48f-2d94-45cb-a52a-25e6d0dc8574"
+                },
+                {
+                  "group": "left",
+                  "id": "b4a3faae-2d59-4771-a842-cc737cf09b91"
+                }
+              ]
+            },
+            "id": "9dbb6842-f559-4227-8688-f978a9775984",
+            "data": {
+              "type": "tm.Store",
+              "name": "Infrastructure\nSecret Store",
+              "description": "Dangerous for exposure: These secrets will include payment processor API keys. In addition, webhook signing secret, OIDC client secret, email provider key, and website's private TLS key land here. Other (as yet undefined) secrets may also go here. Risks of exposure here will see customers get marked as cancelled and data deleted because of it, as well as complete disablement of the website and other infrastructure. Could result in blind peers becoming inoperable, though that is less likely.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1140,
+              "y": 552
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Usage records"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 21,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a4211859-4b9a-40d1-9845-48bf64d9012e"
+                },
+                {
+                  "group": "right",
+                  "id": "1d2c108c-6c6d-4350-9277-ff077de67330"
+                },
+                {
+                  "group": "bottom",
+                  "id": "30d511ce-1a01-4062-a171-ce3f61f285fc"
+                },
+                {
+                  "group": "left",
+                  "id": "20b2cb20-d48c-420e-9d38-363173d688e0"
+                }
+              ]
+            },
+            "id": "b694367d-a263-4867-a5af-aaab3c624d73",
+            "data": {
+              "type": "tm.Store",
+              "name": "Usage records",
+              "description": "time based usage logging for a given engram: disk storage and network transfer in/out",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 350,
+              "y": 580
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Keeper N, Member Peer N, Blind Peer N,\nand Blind Peer N Storage are all single items\nin this diagram, but in the real world are simply\none of many. The diagram will not include\nduplicate entries for these items."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 23,
+            "id": "fa8b3640-f469-4c3e-834e-0b5908502ae8",
+            "data": {
+              "type": "tm.Text",
+              "name": "Keeper N, Member Peer N, Blind Peer N,\nand Blind Peer N Storage are all single items\nin this diagram, but in the real world are simply\none of many. The diagram will not include\nduplicate entries for these items.",
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 737.5,
+              "y": 650
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Logging is drawn separately. Arrows from\nthe processes here to Service Logs are in\n\"Hosted Sync Service - Logging & Monitoring\"."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 26,
+            "id": "ad4f3ca9-e1b2-49ab-8d6a-17f430cbe312",
+            "data": {
+              "type": "tm.Text",
+              "name": "Logging is drawn separately. Arrows from\nthe processes here to Service Logs are in\n\"Hosted Sync Service - Logging & Monitoring\".",
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 1140,
+              "y": 768
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Peer Secret\nStore"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 30,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f86ed107-f658-4b8f-82ab-3e8bb846e6d2"
+                },
+                {
+                  "group": "right",
+                  "id": "16cc891e-e7f5-4e49-a7ba-164e5ae07092"
+                },
+                {
+                  "group": "bottom",
+                  "id": "05913b87-0566-48f8-a7e5-beeb1a67fd43"
+                },
+                {
+                  "group": "left",
+                  "id": "2db4841c-11c9-4b15-a17f-114d875510de"
+                }
+              ]
+            },
+            "id": "9715cd41-e7ee-4db2-af29-b20d92f90184",
+            "data": {
+              "type": "tm.Store",
+              "name": "Peer Secret\nStore",
+              "description": "Biggest risk to customers here. This store contains TLS secret keys, and cloud storage keys (allowing a single command to mass-delete *everything*). High risk here, focus time. Also holds the per-engram blind peer key pairs.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 720,
+              "y": 362
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 36,
+            "id": "e0a3d0b7-9918-4416-a5e0-ead42be044f8",
+            "data": {
+              "type": "tm.Text",
+              "name": "Everything inside the boundary will be\nindependent processes, but definitely\ninside the \"safe\" zone, protected by\nfirewalls and ACLs.",
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 1140,
+              "y": 400
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Service\nLogs"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 37,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0696bad3-2614-42aa-9a90-72b8d12b3824"
+                },
+                {
+                  "group": "right",
+                  "id": "a9c2b705-92fa-44e7-8533-998475280479"
+                },
+                {
+                  "group": "bottom",
+                  "id": "9cdc5d95-4e24-48cf-ab3b-7fce8051f4ea"
+                },
+                {
+                  "group": "left",
+                  "id": "4543a801-1e76-4ae2-96bb-a6a686ede8ef"
+                }
+              ]
+            },
+            "id": "ab4aeb52-e396-46d8-bf84-e90af18cf8a0",
+            "data": {
+              "type": "tm.Store",
+              "name": "Service\nLogs",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1530,
+              "y": 330
+            },
+            "size": {
+              "width": 90,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Retention"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 38,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "600b1325-1d99-4308-989f-b74749297d3d"
+                },
+                {
+                  "group": "right",
+                  "id": "39b0ff02-2c35-47fa-bd61-d747ab01b10c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "d06b4924-b357-4900-bc51-37f0805518ec"
+                },
+                {
+                  "group": "left",
+                  "id": "f1ebd734-f3cd-44a2-bda1-3dfd05389b09"
+                }
+              ]
+            },
+            "id": "0ba03dd8-a2eb-4801-b3fa-8fb504fe7134",
+            "data": {
+              "type": "tm.Process",
+              "name": "Retention",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1140,
+              "y": 690
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Terraform\nState"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 39,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0696bad3-2614-42aa-9a90-72b8d12b3824"
+                },
+                {
+                  "group": "right",
+                  "id": "a9c2b705-92fa-44e7-8533-998475280479"
+                },
+                {
+                  "group": "bottom",
+                  "id": "9cdc5d95-4e24-48cf-ab3b-7fce8051f4ea"
+                },
+                {
+                  "group": "left",
+                  "id": "4543a801-1e76-4ae2-96bb-a6a686ede8ef"
+                }
+              ]
+            },
+            "id": "c74ec9c6-95bc-423c-945d-1b96910a78c3",
+            "data": {
+              "type": "tm.Store",
+              "name": "Terraform\nState",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1852,
+              "y": 535
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Hosted Service\nExternal Cloud\nBackup"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 41,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a895552a-c141-4eef-9b45-c6d3c709533f"
+                },
+                {
+                  "group": "right",
+                  "id": "ff5c0467-e65c-436f-80db-a529af5514de"
+                },
+                {
+                  "group": "bottom",
+                  "id": "1254315b-1c0a-43ed-83e9-1cd76d40ee96"
+                },
+                {
+                  "group": "left",
+                  "id": "078e3b4b-a539-4c35-ac11-b328bf566ac2"
+                }
+              ]
+            },
+            "id": "a993306e-013b-4dc5-844a-61ea008ac5ab",
+            "data": {
+              "type": "tm.Store",
+              "name": "Hosted Service\nExternal Cloud\nBackup",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1872,
+              "y": 990
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Blind Peer N\nExternal Cloud\nBackup"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 42,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a895552a-c141-4eef-9b45-c6d3c709533f"
+                },
+                {
+                  "group": "right",
+                  "id": "ff5c0467-e65c-436f-80db-a529af5514de"
+                },
+                {
+                  "group": "bottom",
+                  "id": "1254315b-1c0a-43ed-83e9-1cd76d40ee96"
+                },
+                {
+                  "group": "left",
+                  "id": "078e3b4b-a539-4c35-ac11-b328bf566ac2"
+                }
+              ]
+            },
+            "id": "711ef149-84e6-4a9f-9759-38f5486bca0f",
+            "data": {
+              "type": "tm.Store",
+              "name": "Blind Peer N\nExternal Cloud\nBackup",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1475,
+              "y": 738
+            },
+            "size": {
+              "width": 110,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Blind Peer\nBackup\nand\nRestore"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 43,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "df365581-00f6-4274-a954-1b18e2b8ca38"
+                },
+                {
+                  "group": "right",
+                  "id": "e1a2a4a3-4fc1-4eb1-b52f-a2a36b3a0bca"
+                },
+                {
+                  "group": "bottom",
+                  "id": "96568835-769f-4945-a568-c5f209feaa3b"
+                },
+                {
+                  "group": "left",
+                  "id": "29bad07c-13f8-4930-b0a4-5bafc2d911a8"
+                }
+              ]
+            },
+            "id": "c677e90d-8d45-4799-9ffc-e87744adf48c",
+            "data": {
+              "type": "tm.Process",
+              "name": "Blind Peer\nBackup\nand\nRestore",
+              "description": "Responsible for reading the peer data inside the \"user data\" zone and getting that information dumped to the offsite backup location.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1465,
+              "y": 580
+            },
+            "size": {
+              "width": 120,
+              "height": 120
+            },
+            "attrs": {
+              "text": {
+                "text": "Hosted Sync\nInfra\nBackup\nand\nRestore"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 44,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "df365581-00f6-4274-a954-1b18e2b8ca38"
+                },
+                {
+                  "group": "right",
+                  "id": "e1a2a4a3-4fc1-4eb1-b52f-a2a36b3a0bca"
+                },
+                {
+                  "group": "bottom",
+                  "id": "96568835-769f-4945-a568-c5f209feaa3b"
+                },
+                {
+                  "group": "left",
+                  "id": "29bad07c-13f8-4930-b0a4-5bafc2d911a8"
+                }
+              ]
+            },
+            "id": "53ee409e-ba78-4f36-93ad-1152535bdfd2",
+            "data": {
+              "type": "tm.Process",
+              "name": "Hosted Sync\nInfra\nBackup\nand\nRestore",
+              "description": "Responsible for reading the stores inside the hosted sync service and getting their information dumped to the offsite backup location.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 2140,
+              "y": 768
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Blind Peer backup is protection against the\nentire Hosted Sync Service being destroyed,\nbut does not replace the Keeper maintaining\ntheir own backups of their data. If their\nensemble gets destroyed, the local blind peer\nwill also see their data get destroyed, with no\nway to recover. Their own backups are\nrequired to protect against that situation."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 45,
+            "id": "54f75f71-9ca4-4f0f-92b9-08a0e93e4100",
+            "data": {
+              "type": "tm.Text",
+              "name": "Blind Peer backup is protection against the\nentire Hosted Sync Service being destroyed,\nbut does not replace the Keeper maintaining\ntheir own backups of their data. If their\nensemble gets destroyed, the local blind peer\nwill also see their data get destroyed, with no\nway to recover. Their own backups are\nrequired to protect against that situation.",
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 1739.5,
+              "y": 768
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Service\nOperator"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 46,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f86c49d2-f06f-4b69-8637-f7fa9640f5df"
+                },
+                {
+                  "group": "right",
+                  "id": "ee870920-c820-4109-bea2-b24b566496fd"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6d355a31-af60-40cd-9f77-637f61eefe91"
+                },
+                {
+                  "group": "left",
+                  "id": "e304dabb-dd9f-4c88-bdf5-f9283315d023"
+                }
+              ]
+            },
+            "id": "859f7562-7e46-4ed7-9c5b-ab092643edd2",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Service\nOperator",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1330,
+              "y": 385
+            },
+            "size": {
+              "width": 120,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Provisioning"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 47,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "bb5eb076-095c-411c-b312-8f49e58b7fec"
+                },
+                {
+                  "group": "right",
+                  "id": "9333f9cf-a7c4-42a4-a1ab-c8e5acf957ae"
+                },
+                {
+                  "group": "bottom",
+                  "id": "4ff8ab06-d3ec-4cf0-a3b9-48761b3cecc3"
+                },
+                {
+                  "group": "left",
+                  "id": "be86b1f8-0e5e-4fd9-b026-9d8bc23787b4"
+                }
+              ]
+            },
+            "id": "5599ba23-7393-41cb-a6e8-7eb0041310eb",
+            "data": {
+              "type": "tm.Process",
+              "name": "Provisioning",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          }
+        ]
       }
     ],
-    "diagramTop": 11,
+    "diagramTop": 13,
     "reviewer": "",
     "threatTop": 0
   }

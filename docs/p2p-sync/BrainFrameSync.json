@@ -51,7 +51,8 @@
                 "b28da08f-d2b6-4b73-aa7f-6c1fd5696971",
                 "a7add39a-8537-456c-9f0c-5f93c60a89b0",
                 "97522276-5b34-4024-806d-40a2074b3bc5",
-                "db0b19e6-0f36-4ce5-8e7e-aecbd55ecd80"
+                "db0b19e6-0f36-4ce5-8e7e-aecbd55ecd80",
+                "0a67e88e-3bee-48f4-8c52-364320304ddd"
               ],
               "containedElements": [
                 "34504430-6b07-48e8-ab14-9a00bdd9cafa",
@@ -2435,6 +2436,65 @@
             "vertices": []
           },
           {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Arbitrary\nReads/Writes",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "64526f80-5931-4edc-8c13-522a6d7e354b"
+              ]
+            },
+            "labels": [
+              "Arbitrary\nReads/Writes"
+            ],
+            "id": "0a67e88e-3bee-48f4-8c52-364320304ddd",
+            "source": {
+              "cell": "d4907a31-bb42-4f19-b6e2-5de25caf2de8",
+              "port": "998945e4-553d-4cf1-ae2e-a65d28819d06"
+            },
+            "target": {
+              "cell": "34504430-6b07-48e8-ab14-9a00bdd9cafa",
+              "port": "46d69f49-f793-4eb3-b349-3d59e4422da0"
+            },
+            "vertices": [],
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead"
+              ],
+              "name": null
+            }
+          },
+          {
             "position": {
               "x": 1590,
               "y": 230
@@ -4095,6 +4155,123 @@
               "providesAuthentication": false,
               "threats": []
             }
+          },
+          {
+            "position": {
+              "x": 383,
+              "y": 260
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Other\nApplications"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "60dde3b4-3b9f-4d87-9c27-9487985e8beb"
+                },
+                {
+                  "group": "right",
+                  "id": "998945e4-553d-4cf1-ae2e-a65d28819d06"
+                },
+                {
+                  "group": "bottom",
+                  "id": "0774f138-12ae-4146-82d0-9fc52743c48b"
+                },
+                {
+                  "group": "left",
+                  "id": "7385de98-f2b1-4cac-ac78-f727eb84e9fb"
+                }
+              ]
+            },
+            "id": "d4907a31-bb42-4f19-b6e2-5de25caf2de8",
+            "zIndex": 25,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Other\nApplications",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
           }
         ]
       },
@@ -4146,7 +4323,8 @@
                 "9d49f1d7-2def-4055-bd81-95da8302972a",
                 "6ae03954-beeb-4c2b-8051-6c43b1873e6c",
                 "738fd5c5-8dd8-422b-89ff-e39c2302be39",
-                "20edcf9f-1641-48e0-aa91-9f10859ac7df"
+                "20edcf9f-1641-48e0-aa91-9f10859ac7df",
+                "425ad943-2c98-44cb-99d8-d60e90f0a5b2"
               ],
               "containedElements": [
                 "164465bc-acb2-4166-b401-10a92a0dd3a3",
@@ -6434,7 +6612,7 @@
             },
             "vertices": [
               {
-                "x": 540,
+                "x": 520,
                 "y": 210
               }
             ]
@@ -6642,16 +6820,6 @@
             "target": {
               "cell": "164465bc-acb2-4166-b401-10a92a0dd3a3",
               "port": "2993d5f0-a445-47c7-ab9e-b0e0e16ab823"
-            },
-            "tools": {
-              "items": [
-                "boundary",
-                "button-remove",
-                "vertices",
-                "source-arrowhead",
-                "target-arrowhead"
-              ],
-              "name": null
             },
             "vertices": []
           },
@@ -6863,7 +7031,12 @@
               "cell": "164465bc-acb2-4166-b401-10a92a0dd3a3",
               "port": "fae39c2f-dc87-4366-92c4-554d6de2abdf"
             },
-            "vertices": []
+            "vertices": [
+              {
+                "x": 600,
+                "y": 210
+              }
+            ]
           },
           {
             "shape": "flow",
@@ -6913,6 +7086,65 @@
               "port": "2993d5f0-a445-47c7-ab9e-b0e0e16ab823"
             },
             "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Arbitrary\nReads/Writes",
+              "description": "Another application can read and write *anything* when running as the keeper's account, including material that might be illegal in some jurisdictions. Most relevant for malware, which is out of scope for defense, but must be tracked by the time the hosted sync service comes into existence.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "26225945-ef04-4221-bcf8-6d593ccdbe29"
+              ]
+            },
+            "labels": [
+              "Arbitrary\nReads/Writes"
+            ],
+            "id": "425ad943-2c98-44cb-99d8-d60e90f0a5b2",
+            "source": {
+              "cell": "fae5b8a1-27de-4e8f-8515-960733ab9f5d",
+              "port": "60573271-29de-4132-b518-3f714b09f218"
+            },
+            "target": {
+              "cell": "b644ff36-3bb5-4137-b166-4fd1f3cf94d8",
+              "port": "39cd2cba-f736-43e7-9e5f-0f4c9bdff00d"
+            },
+            "vertices": [],
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead"
+              ],
+              "name": null
+            }
           },
           {
             "position": {
@@ -7525,8 +7757,8 @@
           },
           {
             "position": {
-              "x": 570,
-              "y": 50
+              "x": 510,
+              "y": 33
             },
             "size": {
               "width": 60,
@@ -8112,6 +8344,147 @@
               "hasOpenThreats": false,
               "providesAuthentication": false,
               "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 872,
+              "y": 33
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Other\nApplications"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "00470e14-353d-4ab8-8125-5b86f931697e"
+                },
+                {
+                  "group": "right",
+                  "id": "85c8211c-f7c3-49ad-b0b7-56d4623670f2"
+                },
+                {
+                  "group": "bottom",
+                  "id": "60573271-29de-4132-b518-3f714b09f218"
+                },
+                {
+                  "group": "left",
+                  "id": "6108aedc-dd62-4db3-93a1-81680b5da3b5"
+                }
+              ]
+            },
+            "id": "fae5b8a1-27de-4e8f-8515-960733ab9f5d",
+            "zIndex": 21,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Other\nApplications",
+              "description": "Other processes running on the keeper's device, under the keeper's account, with full access to the engram. Text editors, picture editors, even malware will have the access to modify the data.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 690,
+              "y": 20
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "\"Other Applications\" can read and write\n*everything* in *all* the stores in this\ndiagram. Only one arrow is drawn, but\nthe threat is against all."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "id": "9053dc96-4d3c-441b-a005-acad9c020d1b",
+            "zIndex": 22,
+            "data": {
+              "type": "tm.Text",
+              "name": "\"Other Applications\" can read and write\n*everything* in *all* the stores in this\ndiagram. Only one arrow is drawn, but\nthe threat is against all.",
+              "hasOpenThreats": false
             }
           }
         ],

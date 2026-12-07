@@ -5093,8 +5093,8 @@
                 "text": "Keeper"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -5191,9 +5191,36 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "providesAuthentication": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "6bf797c3-f93e-4c7d-b554-06b727c6f06d",
+                  "title": "Thief pairs their own device as the keeper",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "ADV4 pretends to be Keeper to Peer, through \"Edits, Commands, Pairing\", by confirming pairing with a device of their own, causing ongoing access to the engram (A1-A9) after the stolen device is removed.",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                },
+                {
+                  "id": "aa857bc6-d66a-4c42-b865-324ffdbc392d",
+                  "title": "Malware's edits are signed as the keeper's",
+                  "status": "NotApplicable",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Other Applications pretends to be Keeper to Peer, through \"Arbitrary Reads/Writes\" and \"File Scan\", by writing data directly to Engram Files used by Peer, causing it to be signed as the Keeper's edit and spread through \"Records Out\" to every member, carrying malicious and possibly illegal content (A1, N80).",
+                  "mitigation": "Accepted risk: see NG3. Keepers are expected to run their own malware protection. Revisit before the hosted service launches (N80).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                }
+              ]
             }
           },
           {
@@ -26886,6 +26913,6 @@
     ],
     "diagramTop": 13,
     "reviewer": "",
-    "threatTop": 1
+    "threatTop": 3
   }
 }

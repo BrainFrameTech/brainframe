@@ -810,6 +810,14 @@ Dotted arrows are out of scope. Each labelled group is a trust boundary.
 | A7 | Membership Identity | (Required for the service, optional without) Who is participating in the ensemble |
 | A8 | Timing Information | CRDT edit histories include Hybrid Logical Clocks that can reveal which peer was working on a document, along with how much and how long |
 | A9 | Intra-Engram Links | How different notes are connected by the keeper |
+| A10 | Keeper and operator account data | Used by hosted sync service to determine permitted actions |
+| A11 | Login and session secrets | Used by hosted sync service to authenticate current sessions of keepers and operators |
+| A12 | Subscription records | Links real identity to individual engrams on hosted sync service |
+| A13 | Invitations and pairing records | Grants ensemble membership to other peers (and therefore other devices and/or keepers) |
+| A14 | Storage credentials outside the hosted sync service | Grants access to encrypted data from peers. Data stored in cloud storage the peer does not control |
+| A15 | Network identity (IP address, device name, peer id) | Ties use of an engram back to the device (and therefore the owner of the device) |
+| A16 | Usage records | From hosted sync service, ties frequency and quantity of usage to specific peers. Allows traffic analysis |
+| A17 | Service secrets | Private keys (TLS, per-engram blind peer key pairs), cloud storage keys able to delete all hosted data, and API keys for payments, email and login. Terraform state holds plain-text copies of all of them. |
 
 ## What can go wrong
 

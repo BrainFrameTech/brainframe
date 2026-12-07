@@ -90,6 +90,52 @@ wrong, and what must hold. No contradictions were found in the sweep of
 
 ### Decisions still to make
 
+- [ ] **N79. An honest keeper as an unwitting malware carrier.** An outside
+  attacker gets a keeper to add a file with an exploit in it, such as a PDF.
+  Sync delivers it, validly signed, to every peer of every keeper in the
+  ensemble. From there, an exploit in a viewer can spread to other engrams on
+  those machines. Scope (01:280) covers only the hostile keeper ("ADV6 means
+  that a hostile keeper finding a zero-day…"), and 06's "crafted malicious
+  connections or payloads" covers only attacks on the parser. This case also
+  contradicts Scope's "anything that is brought in from the network is being
+  defended by the synchronization layer working properly": the sync layer works
+  properly and delivers the payload anyway. Needs:
+  - a new adversary, such as "Malicious content sender": can get a keeper to
+    add a file, but cannot sign records, join, or reach a peer;
+  - a threat on Standalone Peer's "Records In" → "Rendered Documents" path;
+  - a decision to defend or accept. Any mitigations go to 06 or 07.
+- [ ] **N80. Illegal content in an ensemble and on the service.** The content
+  arrives either through N79's malware, which downloads it onto an honest
+  keeper's machine, or because a hostile keeper (ADV6) adds it deliberately.
+  Either way it reaches every peer, including the service, which holds it as
+  ciphertext it cannot inspect. Edit history before the next snapshot,
+  removed peers' copies, and "BrainFrame does not guarantee the ability to
+  remove the engrams from devices" all keep it around. The diagrams already
+  have a takedown path: Legal System ↔ Service Operator, Admin Console
+  "Peer/Engram Deletion", and Provisioning → Retention for the backups. Needs:
+  - a threat entry for each route: an innocent keeper holding planted
+    content, and a hostile keeper's deliberate abuse;
+  - a defend-or-accept decision that does not weaken "Everything should be
+    fully encrypted";
+  - the service's response to a legal notice: how fast it acts, what it
+    deletes, and what it keeps as evidence. This needs legal advice before
+    the service launches.
+
+  US federal law, 18 U.S.C. § 2258A, sets the shape of that response.
+  Counsel should confirm the details before launch:
+  - No duty to scan: the statute says outright that providers need not
+    monitor content, so end-to-end encryption does not conflict with it.
+  - A duty to report on actual knowledge: once the service knows, through a
+    legal notice or a keeper's report, it reports to NCMEC's CyberTipline.
+  - A duty to preserve: reported material is kept for one year (the REPORT
+    Act, 2024). This collides with deleting an engram and its backups at
+    once, so the takedown path needs a "preserve, then delete" step: a
+    preservation hold that Retention honours.
+  - Section 230 does not apply to federal criminal law, so the service cannot
+    rely on it here.
+
+  Likely LINDDUN Non-compliance as well as STRIDE.
+
 ### Mixed open questions
 
 Each of these asks both *whether* to defend and *how*. In 01, name the threat

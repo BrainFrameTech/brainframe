@@ -7999,7 +7999,7 @@
           },
           {
             "position": {
-              "x": 570,
+              "x": 640,
               "y": 652
             },
             "size": {
@@ -8018,6 +8018,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 20,
             "ports": {
               "groups": {
                 "top": {
@@ -8101,7 +8102,6 @@
               ]
             },
             "id": "cf486eb7-4fd0-4f61-9e7a-cc14a3c130f6",
-            "zIndex": 20,
             "data": {
               "type": "tm.Actor",
               "name": "Lower\nPrivileged\nApplication",
@@ -26513,6 +26513,6 @@
     ],
     "diagramTop": 13,
     "reviewer": "",
-    "threatTop": 0
+    "threatTop": 1
   }
 }

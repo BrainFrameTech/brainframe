@@ -90,20 +90,6 @@ wrong, and what must hold. No contradictions were found in the sweep of
 
 ### Decisions still to make
 
-- [ ] **N79. An honest keeper as an unwitting malware carrier.** An outside
-  attacker gets a keeper to add a file with an exploit in it, such as a PDF.
-  Sync delivers it, validly signed, to every peer of every keeper in the
-  ensemble. From there, an exploit in a viewer can spread to other engrams on
-  those machines. Scope (01:280) covers only the hostile keeper ("ADV6 means
-  that a hostile keeper finding a zero-day…"), and 06's "crafted malicious
-  connections or payloads" covers only attacks on the parser. This case also
-  contradicts Scope's "anything that is brought in from the network is being
-  defended by the synchronization layer working properly": the sync layer works
-  properly and delivers the payload anyway. Needs:
-  - a new adversary, such as "Malicious content sender": can get a keeper to
-    add a file, but cannot sign records, join, or reach a peer;
-  - a threat on Standalone Peer's "Records In" → "Rendered Documents" path;
-  - a decision to defend or accept. Any mitigations go to 06 or 07.
 - [ ] **N80. Illegal content in an ensemble and on the service.** The content
   arrives either through N79's malware, which downloads it onto an honest
   keeper's machine, or because a hostile keeper (ADV6) adds it deliberately.

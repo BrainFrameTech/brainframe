@@ -271,11 +271,13 @@ In particular, it does not cover the following portions of the system:
 - The viewers for the different file types
 - Application updates
 - The operating system
+- Any malware defense
 
-All of these components are essential for the proper functioning of BrainFrame,
-but they are outside the scope of this document. The assumption is made that
-anything that is brought in from the network is being defended by the
-synchronization layer working properly.
+All of these components are essential for the proper functioning and security of
+BrainFrame, but they are outside the scope of this document. The assumption is
+made that anything that is brought in from the network is being defended by the
+synchronization layer working properly (to prevent buffer overruns, use after
+free, and any other network based attacks).
 
 Fully defending the markdown editor or file viewers is the sort of job that
 entire companies are built around, as the process of detecting malware is (by
@@ -327,6 +329,7 @@ flowchart LR
   n19[("Hosted Service External Cloud Backup")]
   n20[("Blind Peer N External Cloud Backup")]
   n21["Lower Privileged Application"]
+  n22["Other Applications"]
   n1 <-->|"Backup/Restore"| n18
   n1 <-->|"Cross Machine Sync"| n7
   n10 <-->|"Operates"| n2
@@ -359,6 +362,7 @@ flowchart LR
   n5 <-->|"Infrastructure Backup/Restore"| n19
   n20 <-->|"Keeper Data Backup/Restore"| n5
   n21 -->|"Attempts to access"| n1
+  n22 <-->|"Arbitrary Reads/Writes"| n1
 ```
 
 Notes on this diagram:
@@ -390,6 +394,7 @@ flowchart LR
   n15["Removed Peer"]
   n16["Any Network Host"]
   n17["Lower Privileged Application"]
+  n18["Other Applications"]
   n1 -->|"Rendered Documents"| n2
   n2 -->|"File Scan"| n1
   n11 -->|"From other machines"| n2
@@ -426,7 +431,13 @@ flowchart LR
   n10 -->|"Edits, Commands, Pairing"| n1
   n13 -->|"Records In"| n1
   n17 -->|"Attempts to access"| n1
+  n18 <-->|"Arbitrary Reads/Writes"| n2
 ```
+
+Notes on this diagram:
+
+- "Other Applications" can read and write *everything* in *all* the stores in
+  this diagram. Only one arrow is drawn, but the threat is against all.
 
 #### Blind Peer
 
@@ -875,6 +886,7 @@ A summary table, then one subsection per threat with the details.
 | --- | --- | --- |
 | NG1 | Do not protect against file-sync tools | Keepers may use this as a backup mechanism |
 | NG2 | Do not protect the whole device and OS from attacks | This is impractical, and likely to conflict with keeper desires for how they manage their security |
+| NG3 | Do not provide defense against malware | The keeper is expected to use other tools to defend against malware, such as MalwareBytes or Microsoft Defender or other tools |
 
 ## Open questions
 

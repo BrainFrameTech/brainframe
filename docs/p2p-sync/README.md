@@ -15,7 +15,7 @@ one before it.
 | 3 | [any-sync fit](03-any-sync-fit.md) | Does any-sync meet the threat model's goals? | placeholder |
 | 4 | [Syncthing protocol](04-syncthing-protocol.md) | How does Syncthing actually work? | placeholder — only if 3 says no |
 | 5 | [Syncthing fit](05-syncthing-fit.md) | Does Syncthing meet the threat model's goals? | placeholder — only if 3 says no |
-| 6 | [BrainFrame sync protocol](06-brainframe-protocol.md) | What exactly goes over the wire? | placeholder |
+| 6 | [BrainFrame sync protocol](06-brainframe-protocol.md) | What exactly goes over the wire? | draft — material moved from 1, not yet reviewed |
 | 7 | [Sync design](07-sync-design.md) | How is it built inside BrainFrame? | placeholder |
 
 Documents 2 and 4 are **descriptions**: what the protocol does, in its own

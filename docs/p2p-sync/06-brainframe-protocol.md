@@ -1,6 +1,7 @@
 # BrainFrame sync protocol
 
-- **Status:** placeholder — not started
+- **Status:** draft — material moved from the threat model, not yet
+  reviewed
 - **Part of:** the [P2P sync sequence](README.md), document 6 of 7
 
 ## What this document will answer

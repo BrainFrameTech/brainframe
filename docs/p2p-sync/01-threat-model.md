@@ -414,10 +414,8 @@ flowchart LR
   n8 -->|"Reads"| n1
   n1 -->|"Writes"| n9
   n9 -->|"Reads"| n1
-  n9 -->|"Reads"| n7
   n3 -->|"Reads"| n11
   n11 -->|"Writes"| n3
-  n8 -->|"Reads"| n7
   n7 -->|"Writes"| n3
   n3 -->|"Reads"| n7
   n1 -->|"Writes"| n5
@@ -432,6 +430,8 @@ flowchart LR
   n13 -->|"Records In"| n1
   n17 -->|"Attempts to access"| n1
   n18 <-->|"Arbitrary Reads/Writes"| n2
+  n8 -->|"Reads"| n7
+  n9 -->|"Reads"| n7
 ```
 
 Notes on this diagram:
@@ -866,6 +866,7 @@ Dotted arrows are out of scope. Each labelled group is a trust boundary.
 | AS9 | Private keys never leave their peer | Other devices/peers can impersonate one another |
 | AS10 | Each OS account belongs to one keeper | A keeper can modify another keeper's engram, and no way to differentiate keepers |
 | AS11 | Keepers keep backups outside of BrainFrame that BrainFrame cannot delete | Entire engram can be permanently lost to attacks on a device |
+| AS12 | Keepers protect the cloud backup account | Engram data becomes accessible to an attacker |
 
 ### Threats
 
@@ -878,6 +879,66 @@ A summary table, then one subsection per threat with the details.
 | --- | --- | --- | --- | --- |
 | T2 | Spoofing | A1–A9 | ADV4 | Thief pairs their own device as the keeper |
 | T3 | Spoofing | A1 | Other Applications | Malware's edits are signed as the keeper's |
+| T4 | Spoofing | A1 | ADV1 | File-sync account takeover signs edits as the keeper's |
+| T5 | Spoofing | A1–A9 | ADV4 | Thief signs edits with the stolen device's keys |
+| T6 | Spoofing | A1–A9 | Other Applications | Malware steals the peer's private key |
+| T7 | Spoofing | A13 | ADV10 | Fake discovery answer poses as this peer to a joining peer |
+| T8 | Spoofing | A1–A9, A14 | ADV1 | Taken-over cloud account reads or deletes backups |
+| T9 | Spoofing | A1, A7 | ADV7 | Removed peer backdates edits |
+| T10 | Spoofing | A1 | ADV7 | Removed peer reaches a peer that has not seen its removal |
+| T11 | Spoofing | A1–A7 | ADV10 | Off-path attacker presents a member's peer ID |
+| T12 | Spoofing | A1–A9, A7, A13 | ADV9 | Man in the middle during joining |
+| T13 | Spoofing | A1–A9, A7, A13 | ADV1 | Hijacked email or chat swaps the joining fingerprint |
+| T14 | Spoofing | A7 | — | Withdrawn invitee joins through a peer that missed the withdrawal |
+| T15 | Denial of service | A18 | ADV7 | Removed peer floods the quarantine zone |
+| T16 | Denial of service | — | ADV10 | Connection flood exhausts the peer |
+| T17 | Tampering | A1 | ADV1 | Tampered cloud backup restored as the keeper's edits |
+| T18 | Information disclosure | A15 | — | Discovery broadcast reveals device name and peer ID |
+| T19 | Tampering | A1–A3, A9 | ADV5 | Malicious member encrypts the whole engram |
+| T20 | Information disclosure | A1–A9 | Other Applications | Malware reads the encryption keys |
+| T21 | Tampering | A1–A9 | Other Applications | Malware replaces the encryption keys |
+| T22 | Information disclosure | A14, A1–A9 | Other Applications | Malware reads the cloud credentials |
+| T23 | Tampering | A1–A9 | Other Applications | Malware changes the cloud configuration |
+| T24 | Denial of service | — | Other Applications | Oversized or malformed local stores stop the peer |
+| T25 | Elevation of privilege | — | ADV5 | Crafted records exploit the record parser |
+| T26 | Denial of service | A1–A9 | ADV5 | Edits too costly to apply stop every peer |
+| T27 | Elevation of privilege | A1–A9, A14 | — | Exploit pasted into a note spreads to every member |
+| T28 | Tampering | A1 | ADV6 | Keeper distributes illegal content |
+| T29 | Repudiation | — | ADV6 | Keeper denies adding content |
+| T30 | Denial of service | A1, A7 | ADV9 | On-path attacker delays or drops records |
+| T31 | Tampering | A1, A7 | ADV9 | On-path attacker modifies records |
+| T32 | Tampering | A7, A13 | ADV9, ADV10 | Replay of old signed records |
+| T33 | Information disclosure | A7, A8, A15 | ADV9 | Traffic analysis of records |
+| T34 | Tampering | A2, A1 | ADV5 | Skewed clock wins every tie-break |
+| T35 | Information disclosure | A1–A9 | ADV1 | Cloud backups are readable in the bucket |
+| T36 | Information disclosure | A5 | — | --trace-scan writes note names to logs |
+| T37 | Tampering | A7 | — | Restored backup brings back old membership or keys |
+| T38 | Denial of service | A1–A9 | ADV5 | Flood of valid notes fills the disk |
+| T39 | Elevation of privilege | A1, A18 | ADV7 | Keeper tricked into accepting quarantined edits |
+| T40 | Information disclosure | A7, A13, A15 | — | Seen pairing code reveals ensemble details |
+| T41 | Denial of service | — | ADV10 | Fake discovery answers exhaust the peer |
+| T42 | Elevation of privilege | — | ADV5 | Path traversal writes outside the engram |
+| T43 | Information disclosure | — | — | File Scan follows a symlinked directory out of the engram |
+| T44 | Denial of service | — | Other Applications | Note grows between size check and read |
+| T45 | Spoofing | A7, A1–A9 | ADV4 | Thief removes every other peer |
+| T46 | Spoofing | A1–A9, A14 | ADV4 | Thief redirects the cloud backups |
+| T47 | Information disclosure | A1–A9 | ADV4 | Stolen device's cloud credentials open every past backup |
+| T48 | Information disclosure | A1–A9, A14 | ADV11 | Key and credential files readable by other accounts |
+| T49 | Tampering | A7, A1 | — | Torn writes corrupt membership or edit history |
+| T50 | Spoofing | A1, A7 | — | Cloned peer: two devices with one peer ID |
+| T51 | Spoofing | A7 | — | Peer chooses a misleading device name |
+| T52 | Elevation of privilege | A7, A18 | ADV10, ADV7 | Prompt fatigue |
+| T53 | Tampering | A1, A18 | ADV7 | Quarantine view differs from what accepting applies |
+| T54 | Repudiation | A18 | — | Accepting quarantined edits loses their authorship |
+| T55 | Tampering | A1 | — | Re-anchoring diverges between peers |
+| T56 | Tampering | A1–A9 | ADV5 | Cloud Backup copies a destroyed engram over good backups |
+| T57 | Denial of service | A1–A9 | — | Cloud backups stop silently |
+| T58 | Denial of service | A1–A9 | — | Only one peer backs up |
+| T59 | Repudiation | A7, A18 | ADV4 | Keeper actions are not logged |
+| T60 | Information disclosure | A7, A13, A15 | Any Network Host | Peer reveals information before authenticating a connection |
+| T61 | Tampering | A1, A7 | ADV5, ADV9 | Protocol downgrade |
+| T62 | Elevation of privilege | A1–A9, A13 | — | Crafted QR code or invitation exploits the parser |
+| T63 | Information disclosure | A5, A13 | — | Lock-screen notifications reveal names or codes |
 
 #### T2: Thief pairs their own device as the keeper
 
@@ -905,6 +966,828 @@ Out" to every member, carrying malicious and possibly illegal content (A1, N80).
 Mitigation: Accepted risk: see NG3. Keepers are expected to run their own
 malware protection. Revisit before the hosted service launches (N80).
 
+#### T4: File-sync account takeover signs edits as the keeper's
+
+- Element: Keeper, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: High
+- Status: Not applicable
+
+ADV1 pretends to be Keeper to Peer, through "From Other Machines" and "File
+Scan", by writing files into the Keeper's cloud-synced engram folder, causing
+them to be signed as the Keeper's own edits and spread through "Records Out" to
+every member (A1, N80).
+
+Mitigation: Accepted risk: see NG1.
+
+#### T5: Thief signs edits with the stolen device's keys
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: High
+- Status: Open
+
+ADV4 pretends to be Peer to Member Peers, through "Records Out", by using the
+stolen device's own keys, causing malicious edits to be accepted and new edits
+to be read until the keeper removes the device (A1–A9).
+
+Mitigation: Partly mitigated: removal stops it (06, Removed peers), but the
+window before removal remains.
+
+#### T6: Malware steals the peer's private key
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: High
+- Status: Not applicable
+
+Other Applications pretends to be Peer to Member Peers, through "Records Out",
+by reading the Peer's private key from Encryption Keys and signing records with
+it from another machine, causing forged edits and membership changes that
+continue after the keeper's device is cleaned (A1–A9).
+
+Mitigation: Accepted risk: see NG3. Breaks AS9.
+
+#### T7: Fake discovery answer poses as this peer to a joining peer
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: Medium
+- Status: Mitigated
+
+ADV10 pretends to be Peer to Joining Peer, through "Discovery, Broadcast", by
+answering discovery with this peer's peer ID and device name, causing the
+joining peer to connect to the attacker instead (A13).
+
+Mitigation: The invitation is bound to key fingerprints exchanged between the
+keepers (06, joining), and AS4.
+
+#### T8: Taken-over cloud account reads or deletes backups
+
+- Element: Cloud Backup, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: High
+- Status: Open
+
+ADV1 pretends to be Cloud Backup to Cloud Storage Bucket, through "Writes" and
+"Reads", by using the keeper's taken-over cloud account, or credentials read
+from Cloud credentials by Other Applications, causing the backed-up engram to be
+read or the backups deleted (A1–A9, A14).
+
+#### T9: Removed peer backdates edits
+
+- Element: Member Peers, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: Low
+- Status: Mitigated
+
+ADV7 pretends to be a Member Peer to Peer, through "Records", by signing edit
+records with its old key and backdating them to before its removal, causing
+illegitimate edits to be accepted (A1, A7).
+
+Mitigation: Edits from a removed peer are accepted only if their edit ID and
+content hash are in the removal record (06, Removed peers), and timestamps are
+never trusted (01, Clocks cannot be trusted).
+
+#### T10: Removed peer reaches a peer that has not seen its removal
+
+- Element: Member Peers, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: Medium
+- Status: Mitigated
+
+ADV7 pretends to be a Member Peer to a Peer that has not yet received the
+removal record, through "Records", by connecting to it while it is detached,
+causing new edits to be accepted there and passed on later (A1). A peer restored
+from an old backup is one way to become that peer.
+
+Mitigation: Every peer rejects edits outside the removal record's set once it
+arrives (06, Removed peers).
+
+#### T11: Off-path attacker presents a member's peer ID
+
+- Element: Member Peers, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: Low
+- Status: Mitigated
+
+ADV10 pretends to be a Member Peer to Peer, through "Connection Attempts" and
+"Records In", by presenting a member's peer ID, causing forged records to be
+accepted (A1–A7).
+
+Mitigation: Every record is signed, and ADV10 cannot pass signature checks
+(AS2).
+
+#### T12: Man in the middle during joining
+
+- Element: Joining Peer, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: High
+- Status: Mitigated
+
+ADV9 pretends to be Joining Peer to Peer, and Peer to Joining Peer, through
+"Invitation Acceptance", by putting its own key in place of each side's during
+joining, causing its device to be admitted and given decryption keys (A1–A9, A7,
+A13).
+
+Mitigation: The invitation carries the key fingerprints the keepers exchanged
+directly (06, joining), and AS4.
+
+#### T13: Hijacked email or chat swaps the joining fingerprint
+
+- Element: Joining Peer, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: High
+- Status: Open
+
+ADV1 pretends to be Joining Peer to the admitting Keeper, through "Edits,
+Commands, Pairing" and then "Invitation Acceptance", by sending its own peer ID
+and fingerprint through the joining keeper's taken-over email or chat account,
+causing the attacker's device to be invited and admitted (A1–A9, A7, A13).
+
+Mitigation: AS4 only helps if keepers compare codes over a channel the attacker
+does not control.
+
+#### T14: Withdrawn invitee joins through a peer that missed the withdrawal
+
+- Element: Joining Peer, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: Medium
+- Status: Mitigated
+
+A peer whose invitation was withdrawn pretends to be an invited Joining Peer to
+a Peer that has not yet received the withdrawal, through "Invitation
+Acceptance", by accepting the old invitation, causing it to be admitted there
+(A7).
+
+Mitigation: Every peer rejects its records once the withdrawal arrives (06,
+joining).
+
+#### T15: Removed peer floods the quarantine zone
+
+- Element: Quarantine Zone, on the Standalone Peer diagram
+- Type: Denial of service
+- Severity: Medium
+- Status: Open
+
+ADV7 fills Quarantine Zone on a UI writing peer, through "Records" relayed by a
+member that has not yet received the removal, by sending many records outside
+the removal record's set, causing the disk to fill and a quarantine too large
+for the keeper to review (A18).
+
+Mitigation: 06 "Removed peers" quarantines these edits but sets no limit on how
+many.
+
+#### T16: Connection flood exhausts the peer
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Denial of service
+- Severity: Medium
+- Status: Open
+
+ADV10 exhausts Peer, through "Connection Attempts", by opening many connections
+that each force envelope parsing and signature checks, causing sync to stop and,
+on the 448 MB Pi, the app to be killed.
+
+Mitigation: No connection limits are documented.
+
+#### T17: Tampered cloud backup restored as the keeper's edits
+
+- Element: Cloud Storage Bucket, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: High
+- Status: Open
+
+ADV1 tampers with Cloud Storage Bucket, through the keeper's taken-over cloud
+account, by replacing backed-up files, causing Cloud Backup "Writes" to restore
+them into Engram Files, where File Scan signs them as the keeper's edits and
+sends them to every member (A1).
+
+Mitigation: Nothing checks a restored file against what was backed up.
+
+#### T18: Discovery broadcast reveals device name and peer ID
+
+- Element: Discovery, Broadcast, on the Standalone Peer diagram
+- Type: Information disclosure
+- Severity: Low
+- Status: Open
+
+Anyone on the local network reads the device name and peer ID, through
+"Discovery, Broadcast", by listening to mDNS, causing the device, and so its
+owner, to be tied to BrainFrame use (A15).
+
+Mitigation: 01 "What about metadata on a local network?".
+
+#### T19: Malicious member encrypts the whole engram
+
+- Element: Records In, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: High
+- Status: Open
+
+ADV5 tampers with the engram, through "Records In", by making valid, signed
+edits that replace every note with ciphertext, causing the engram to be
+destroyed on every member (A1–A3, A9).
+
+Mitigation: 01 "How to define a harmful edit?". Recovery depends on AS11
+(backups outside BrainFrame).
+
+#### T20: Malware reads the encryption keys
+
+- Element: Encryption Keys, on the Standalone Peer diagram
+- Type: Information disclosure
+- Severity: High
+- Status: Not applicable
+
+Other Applications reads the private and symmetric keys, causing every engram
+the peer belongs to to be readable, and the peer to be impersonated from another
+machine (A1–A9).
+
+Mitigation: Accepted risk: see NG3. Breaks AS9.
+
+#### T21: Malware replaces the encryption keys
+
+- Element: Encryption Keys, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: High
+- Status: Not applicable
+
+Other Applications replaces the peer's keys with ones the attacker knows,
+causing future edits to be readable by the attacker, or the peer to be rejected
+by every member (A1–A9).
+
+Mitigation: Accepted risk: see NG3.
+
+#### T22: Malware reads the cloud credentials
+
+- Element: Cloud credentials, on the Standalone Peer diagram
+- Type: Information disclosure
+- Severity: High
+- Status: Not applicable
+
+Other Applications reads the cloud credentials, causing the backups to be
+readable and deletable from anywhere (A14, A1–A9).
+
+Mitigation: Accepted risk: see NG3.
+
+#### T23: Malware changes the cloud configuration
+
+- Element: Cloud configuration, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: High
+- Status: Not applicable
+
+Other Applications changes the bucket name or retention policy, causing backups
+to go to the attacker or be deleted early (A1–A9).
+
+Mitigation: Accepted risk: see NG3.
+
+#### T24: Oversized or malformed local stores stop the peer
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Denial of service
+- Severity: High
+- Status: Open
+
+Other Applications, or a file-sync conflict copy, writes oversized or malformed
+data into app-data or .brainframe, through "Reads", causing the Peer to crash or
+fail to start, worst on the Pi.
+
+Mitigation: The malicious case is accepted under NG3, but the accidental case is
+not: .brainframe is synced by file-sync tools, so the Peer has to treat its own
+stores as untrusted input. Open: 01 "Peers must defend against pathological edit
+history" covers edits received, not stores read at startup.
+
+#### T25: Crafted records exploit the record parser
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Elevation of privilege
+- Severity: High
+- Status: Open
+
+ADV5 sends crafted records through "Records In", exploiting a bug in the record
+parser, causing code to run on every peer that receives them.
+
+Mitigation: 06 "What about crafted malicious connections or payloads?".
+
+#### T26: Edits too costly to apply stop every peer
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Denial of service
+- Severity: High
+- Status: Open
+
+ADV5 sends valid edits that are too costly to apply, through "Records In",
+causing every rendering peer to fail to start (A1–A9 unavailable).
+
+Mitigation: 01 "How to define a harmful edit?".
+
+#### T27: Exploit pasted into a note spreads to every member
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Elevation of privilege
+- Severity: High
+- Status: Not applicable
+
+Another application puts content on the clipboard that exploits a bug in the
+editor, and the keeper pastes it into a note. The pasted content is saved as an
+edit and sent to every member, where the same bug runs it again when the note is
+opened, so it spreads through the ensemble (A1–A9, A14).
+
+Mitigation: Accepted risk: see NG4.
+
+#### T28: Keeper distributes illegal content
+
+- Element: Records Out, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: High
+- Status: Open
+
+ADV6 adds illegal content, through "Records Out", by storing it in the engram,
+causing every member and the hosted service to hold it (A1, N80).
+
+Mitigation: The malware half is accepted under NG4. The illegal-content half
+stays Open: NG4 decides that sync does not inspect content, not what happens
+once illegal content is found, which is N80. The service-side half belongs to
+the Peer Hosting pass.
+
+#### T29: Keeper denies adding content
+
+- Element: Keeper, on the Standalone Peer diagram
+- Type: Repudiation
+- Severity: High
+- Status: Open
+
+ADV6 denies adding the content.
+
+Mitigation: Records are signed, but a signature proves which peer made an edit,
+not which person: T3 and your ADV1 bullet are both ways an edit gets signed as
+the keeper's when they didn't make it. This matters for N80 and counsel.
+
+#### T30: On-path attacker delays or drops records
+
+- Element: Records In, on the Standalone Peer diagram
+- Type: Denial of service
+- Severity: High
+- Status: Open
+
+ADV9 delays or drops records, through "Records In", by sitting between this peer
+and its members, causing the peer to fall silently behind, and, when the dropped
+record is a removal, a removed peer to keep syncing with it (A1, A7).
+
+Mitigation: 06 "What about history attacks against blind peers?" names the same
+attack through a blind peer, with no mitigation yet.
+
+#### T31: On-path attacker modifies records
+
+- Element: Records In, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: Medium
+- Status: Mitigated
+
+ADV9 changes records in transit, through "Records In", causing forged edits or
+membership changes (A1, A7).
+
+Mitigation: Every record is signed and unsigned or altered records are rejected
+(01 "Reading peers"), relying on AS2. A rejected record then becomes the
+delay-or-drop threat (T30).
+
+#### T32: Replay of old signed records
+
+- Element: Records In, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: High
+- Status: Open
+
+ADV9 or ADV10 re-sends an old, validly signed record, through "Records In", such
+as an invitation acceptance after the invitation was withdrawn, or a membership
+record that re-adds a removed peer, causing access to be granted again (A7,
+A13).
+
+Mitigation: 01 "Attacks on a blind peer" lists replay and cross-ensemble replay,
+with no mitigation yet.
+
+#### T33: Traffic analysis of records
+
+- Element: Records In, on the Standalone Peer diagram
+- Type: Information disclosure
+- Severity: Medium
+- Status: Open
+
+ADV9 watches record sizes, timing and endpoints, causing the number of devices,
+how much and when each edits, and the document IDs to be exposed (A7, A8, A15).
+
+Mitigation: 01 "What about metadata on blind peers?".
+
+#### T34: Skewed clock wins every tie-break
+
+- Element: Records In, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: High
+- Status: Open
+
+ADV5, or a member with a badly set clock, sends edits stamped far in the future,
+through "Records In", causing its version of every binary file to win
+last-writer-wins and its text edits to sort ahead of everyone else's (A2, A1).
+
+Mitigation: 06 "What about wildly skewed clocks?".
+
+#### T35: Cloud backups are readable in the bucket
+
+- Element: Cloud Storage Bucket, on the Standalone Peer diagram
+- Type: Information disclosure
+- Severity: High
+- Status: Not applicable
+
+ADV1, or the keeper's cloud provider, reads the backup directly, causing the
+whole engram, its edit history and .brainframe to be exposed (A1–A9).
+
+Mitigation: Accepted risk: see NG5 and AS12.
+
+#### T36: --trace-scan writes note names to logs
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Information disclosure
+- Severity: Low
+- Status: Not applicable
+
+The Peer writes note names to stderr when `--trace-scan` is passed, causing file
+names to appear in logs (A5).
+
+Mitigation: Accepted risk: the flag is opt-in, and the logs stay in the keeper's
+account (AS10).
+
+#### T37: Restored backup brings back old membership or keys
+
+- Element: .brainframe, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: Medium
+- Status: Mitigated
+
+Cloud Backup "Writes" restores an old membership list or old keys, causing the
+peer to act on a stale ensemble (A7).
+
+Mitigation: The keeper is warned and offered to rejoin as a new peer (01 "Backup
+restoration"), and to remove the old peer ID (06 "Backup restoration").
+
+#### T38: Flood of valid notes fills the disk
+
+- Element: Engram Files, on the Standalone Peer diagram
+- Type: Denial of service
+- Severity: Medium
+- Status: Open
+
+ADV5 sends thousands of valid notes at the size ceiling, through "Records In",
+causing the disk to fill, worst on a Pi's SD card (A1–A9 unavailable).
+
+Mitigation: 01 "How to define useful file size limits, record size limits,
+etc?". 06 "Long Term Detached Peers" warns about growth, but limits nothing a
+member sends.
+
+#### T39: Keeper tricked into accepting quarantined edits
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Elevation of privilege
+- Severity: Medium
+- Status: Open
+
+ADV7 gets the keeper to accept quarantined edits, through "Documents, Warnings,
+Pairings" and "Edits, Commands, Pairing", causing them to be re-signed as this
+peer's and sent to every member (A1, A18).
+
+Mitigation: 06 "Removed peers" re-signs accepted edits, and AS8 covers acting on
+warnings, not judging them well.
+
+#### T40: Seen pairing code reveals ensemble details
+
+- Element: Documents, Warnings, Pairings, on the Standalone Peer diagram
+- Type: Information disclosure
+- Severity: Low
+- Status: Open
+
+Someone who sees the code or QR learns the ensemble ID, the peer IDs and where
+to connect (A7, A13, A15).
+
+#### T41: Fake discovery answers exhaust the peer
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Denial of service
+- Severity: Medium
+- Status: Open
+
+ADV10 answers discovery with many phantom peers, through "Connection Attempts",
+causing sockets, CPU and RAM to be used up trying them, worst on the Pi.
+
+Mitigation: No limits are documented. This is outgoing, unlike the connection
+flood (T16), which is incoming.
+
+#### T42: Path traversal writes outside the engram
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Elevation of privilege
+- Severity: High
+- Status: Open
+
+ADV5 sends a file record whose path holds `../`, an absolute path or a reserved
+name, through "Records In", causing the Peer to write outside the engram,
+overwriting the keeper's own files (.bashrc runs as the keeper next login).
+
+Mitigation: The same path can arrive through Cloud Backup "Writes" on a restore.
+Open: 06 handles symlinks only for files going out.
+
+#### T43: File Scan follows a symlinked directory out of the engram
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Information disclosure
+- Severity: High
+- Status: Open
+
+A symlink placed in Engram Files, by a member's record, a restore or a file-sync
+tool, points at .gnupg or similar, and "File Scan" follows it, causing those
+files to be signed and sent to every member as engram content, though they were
+never part of it.
+
+Mitigation: Partly mitigated: 06 "How to define useful file size limits…" sends
+only regular files, never symlinks. Open: a symlinked *directory* holds regular
+files, so File Scan must not follow it.
+
+#### T44: Note grows between size check and read
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Denial of service
+- Severity: Medium
+- Status: Open
+
+Other Applications, or a file-sync tool, grows a note (or swaps it for a symlink
+or pipe) between the size check and the read, through "File Scan", causing the
+Peer to read past the 128 KiB ceiling and be killed on the Pi.
+
+Mitigation: The malicious case is NG3, but an ordinary save hits the same
+window. Open: the read has to stop at the ceiling itself, not trust the earlier
+`stat`.
+
+#### T45: Thief removes every other peer
+
+- Element: Keeper, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: High
+- Status: Open
+
+ADV4 pretends to be the keeper to the Peer, through "Edits, Commands, Pairing",
+by issuing remove commands for every other peer, causing the keeper's other
+devices to be cut off and the stolen device to become the ensemble (A7, A1–A9).
+
+Mitigation: 01 lets any writing UI peer remove others; nothing slows or confirms
+a mass removal.
+
+#### T46: Thief redirects the cloud backups
+
+- Element: Keeper, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: High
+- Status: Open
+
+ADV4 pretends to be the keeper to the Peer, through "Edits, Commands, Pairing",
+by pointing Cloud configuration and Cloud credentials at the thief's own bucket,
+causing every later backup to go to the thief, even after the device is returned
+(A1–A9, A14).
+
+Mitigation: Nothing tells the keeper the backup target changed.
+
+#### T47: Stolen device's cloud credentials open every past backup
+
+- Element: Cloud Storage Bucket, on the Standalone Peer diagram
+- Type: Information disclosure
+- Severity: High
+- Status: Open
+
+ADV4 reads every past backup, using the Cloud credentials on the stolen device,
+causing the whole engram and its history to be exposed (A1–A9).
+
+Mitigation: AS12 covers part of it, if protecting the account includes rotating
+its keys after a loss. Open: whether BrainFrame prompts for that when a peer is
+removed.
+
+#### T48: Key and credential files readable by other accounts
+
+- Element: Encryption Keys, on the Standalone Peer diagram
+- Type: Information disclosure
+- Severity: High
+- Status: Open
+
+ADV11 reads the private keys, cloud credentials or edit history, because
+BrainFrame created them readable by other accounts, causing AS9 to break and the
+engram to be readable (A1–A9, A14).
+
+Mitigation: ADV11's "Cannot: read the keeper's files" holds only if BrainFrame
+sets these modes. Open: no file mode is documented. Android already keeps them
+app-private.
+
+#### T49: Torn writes corrupt membership or edit history
+
+- Element: app-data, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: Medium
+- Status: Open
+
+Power loss, worst on a Pi's SD card, leaves the membership list or edit history
+half-written, causing the Peer to fail to start or to act on a damaged
+membership list (A7, A1).
+
+Mitigation: No adversary needed. Open: no write-then-rename rule is documented.
+
+#### T50: Cloned peer: two devices with one peer ID
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: Medium
+- Status: Open
+
+The keeper, or a restore onto a new machine, copies app-data and keys, so two
+devices act as one Peer to Member Peers, through "Records Out", causing both to
+issue the same edit IDs with different content, a conflict record each time, and
+no way to tell the devices apart (A1, A7).
+
+Mitigation: Breaks AS9 without any attacker. Open: 06 "Backup restoration"
+covers an old peer coming back, not two at once.
+
+#### T51: Peer chooses a misleading device name
+
+- Element: Member Peers, on the Standalone Peer diagram
+- Type: Spoofing
+- Severity: Medium
+- Status: Open
+
+A joining or member peer pretends to be another device to the Keeper, through
+"Documents, Warnings, Pairings", by choosing its own device name, causing the
+keeper to remove the wrong peer, or to keep one they meant to remove (A7).
+
+Mitigation: Device names are self-chosen and unauthenticated.
+
+#### T52: Prompt fatigue
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Elevation of privilege
+- Severity: Medium
+- Status: Open
+
+ADV10 or ADV7 floods the Keeper with pairing requests or quarantined edits,
+through "Documents, Warnings, Pairings", causing the keeper to approve one
+without reading it, and so admit a peer or accept edits (A7, A18).
+
+Mitigation: AS4 and AS8 assume the keeper reads them. Open: no limit on prompts.
+
+#### T53: Quarantine view differs from what accepting applies
+
+- Element: Quarantine Zone, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: High
+- Status: Open
+
+ADV7 crafts quarantined edits whose readable view differs from what applying
+them does, through "Records", causing the keeper to accept content they never
+saw (A1, A18).
+
+Mitigation: The view has to be rendered from the same operations that accepting
+applies.
+
+#### T54: Accepting quarantined edits loses their authorship
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Repudiation
+- Severity: Low
+- Status: Not applicable
+
+Accepted edits are re-signed as this peer's, causing the ensemble to lose which
+removed peer wrote them (A18).
+
+Mitigation: Accepted risk: it is the only way to keep edits that should have
+been accepted.
+
+#### T55: Re-anchoring diverges between peers
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: High
+- Status: Open
+
+A removal record makes every writing peer re-anchor the same surviving edits,
+each as "a write of its own" (06), causing different peers to place the text
+differently and the notes to diverge (A1).
+
+Mitigation: Not covered by AS5: re-anchoring is BrainFrame's logic, not
+crdt_lf's. Open: re-anchoring has to be deterministic, or done once by one peer.
+
+#### T56: Cloud Backup copies a destroyed engram over good backups
+
+- Element: Cloud Storage Bucket, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: High
+- Status: Open
+
+ADV5, through valid edits, or ransomware (NG3), destroys the engram, and Cloud
+Backup "Writes" copies the damaged files over the good backups, causing the only
+recovery copy to be lost (A1–A9).
+
+Mitigation: Cloud configuration has to turn on object versioning, and restore
+has to offer older versions.
+
+#### T57: Cloud backups stop silently
+
+- Element: Cloud Backup, on the Standalone Peer diagram
+- Type: Denial of service
+- Severity: High
+- Status: Open
+
+The bucket fills or the Cloud credentials expire, causing backups to stop while
+the keeper believes they still have them, so a later loss can't be recovered
+(A1–A9).
+
+Mitigation: The failure has to reach the keeper through "Documents, Warnings,
+Pairings".
+
+#### T58: Only one peer backs up
+
+- Element: Cloud Backup, on the Standalone Peer diagram
+- Type: Denial of service
+- Severity: Medium
+- Status: Open
+
+The one peer with backups configured is lost, removed or stops, causing the
+ensemble to have no backups while the keeper's other devices show nothing wrong
+(A1–A9).
+
+Mitigation: Logging keeper actions to the ensemble (T59) is the proposed way for
+other devices to notice.
+
+#### T59: Keeper actions are not logged
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Repudiation
+- Severity: Medium
+- Status: Open
+
+A keeper, or ADV4 acting as one, removes peers, accepts quarantined edits or
+changes the backup target, and nothing records which peer did it or when,
+causing the change to go unnoticed and be impossible to trace afterwards (A7,
+A18).
+
+Mitigation: The log must carry the backup's status, never the Cloud credentials
+(A14).
+
+#### T60: Peer reveals information before authenticating a connection
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Information disclosure
+- Severity: Medium
+- Status: Open
+
+Any Network Host connects, through "Connection Attempts", and reads what the
+Peer sends before checking who it is, causing the ensemble ID, peer IDs or
+member list to be exposed (A7, A13, A15).
+
+Mitigation: Checking first also has to stay cheap, or it becomes the connection
+flood (T16).
+
+#### T61: Protocol downgrade
+
+- Element: Connection Attempts, on the Standalone Peer diagram
+- Type: Tampering
+- Severity: High
+- Status: Open
+
+ADV5, or ADV9 rewriting the offer in transit, asks for an older protocol
+version, causing the Peer to use weaker checks or cryptography (A1, A7).
+
+Mitigation: 06 sets no minimum version, and the version choice has to be covered
+by the signatures so ADV9 cannot change it.
+
+#### T62: Crafted QR code or invitation exploits the parser
+
+- Element: Peer, on the Standalone Peer diagram
+- Type: Elevation of privilege
+- Severity: Low
+- Status: Open
+
+An attacker hands the keeper a crafted QR code or invitation, through "Edits,
+Commands, Pairing", exploiting a bug in the invitation parser, causing code to
+run in the Peer (A1–A9, A13).
+
+Mitigation: Low: the keeper has to scan or paste it themselves. Open: no
+validation rule for invitations is documented.
+
+#### T63: Lock-screen notifications reveal names or codes
+
+- Element: Documents, Warnings, Pairings, on the Standalone Peer diagram
+- Type: Information disclosure
+- Severity: Low
+- Status: Open
+
+Anyone who sees the locked phone reads note names or pairing codes in a
+notification, causing them to be exposed (A5, A13).
+
+Mitigation: Notifications have to say only that something needs attention.
+
 <!-- threats:end -->
 
 ## What must hold
@@ -921,6 +1804,8 @@ malware protection. Revisit before the hosted service launches (N80).
 | NG1 | Do not protect against file-sync tools | Keepers may use this as a backup mechanism |
 | NG2 | Do not protect the whole device and OS from attacks | This is impractical, and likely to conflict with keeper desires for how they manage their security |
 | NG3 | Do not provide defense against malware | The keeper is expected to use other tools to defend against malware, such as MalwareBytes or Microsoft Defender or other tools |
+| NG4 | Do not inspect or filter the content of the edits and files the sync layer carries | Content is end-to-end encrypted and blind peers cannot read it; whether content is safe to open is the editor's and viewers' job, which are out of scope of this document |
+| NG5 | Do not encrypt cloud backups | They are the only way to recover if an ensemble is lost, and encrypted backups could become impossible to restore (machine-generated keys get lost, human memory is faulty) |
 
 ## Open questions
 

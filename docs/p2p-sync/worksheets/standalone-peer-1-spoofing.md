@@ -240,18 +240,4 @@ Threats:
 
 ## Parking Lot
 
-### Removed Peer
-
-- Attack: Flooding the quarantine zone on a UI Writing Peer
-- Attack: Denial of Service by flooding the connect and forcing key
-  verification, using CPU and RAM
-
-### Cloud Backup
-
-- Restore: an attacker who can write the bucket gets files restored into
-  Engram Files, which File Scan then signs as the keeper's (Tampering).
-
-### Peer
-
-- Discovery broadcasts the device name and peer ID to the whole network
-  (Information Disclosure, A15).
+Moved to `standalone-peer-ideas.md`.

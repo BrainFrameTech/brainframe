@@ -4353,8 +4353,8 @@
                 "text": "Peer"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -4451,12 +4451,286 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
               "isWebApplication": false,
               "privilegeLevel": "",
-              "threats": []
+              "threats": [
+                {
+                  "id": "d31374d0-05b3-46de-b436-7515fca8fc8f",
+                  "title": "Thief signs edits with the stolen device's keys",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "ADV4 pretends to be Peer to Member Peers, through \"Records Out\", by using the stolen device's own keys, causing malicious edits to be accepted and new edits to be read until the keeper removes the device (A1\u2013A9).",
+                  "mitigation": "Partly mitigated: removal stops it (06, Removed peers), but the window before removal remains.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "5ab4a559-6659-4013-8029-cb52646faff4",
+                  "title": "Malware steals the peer's private key",
+                  "status": "NotApplicable",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Other Applications pretends to be Peer to Member Peers, through \"Records Out\", by reading the Peer's private key from Encryption Keys and signing records with it from another machine, causing forged edits and membership changes that continue after the keeper's device is cleaned (A1\u2013A9).",
+                  "mitigation": "Accepted risk: see NG3. Breaks AS9.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                },
+                {
+                  "id": "3529f7b3-6c84-4f0c-a60c-31e8433e4905",
+                  "title": "Fake discovery answer poses as this peer to a joining peer",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "ADV10 pretends to be Peer to Joining Peer, through \"Discovery, Broadcast\", by answering discovery with this peer's peer ID and device name, causing the joining peer to connect to the attacker instead (A13).",
+                  "mitigation": "The invitation is bound to key fingerprints exchanged between the keepers (06, joining), and AS4.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                },
+                {
+                  "id": "48ac6398-33d5-4130-90c0-1f9dcdbbede1",
+                  "title": "Connection flood exhausts the peer",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "ADV10 exhausts Peer, through \"Connection Attempts\", by opening many connections that each force envelope parsing and signature checks, causing sync to stop and, on the 448 MB Pi, the app to be killed.",
+                  "mitigation": "No connection limits are documented.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": ""
+                },
+                {
+                  "id": "ffe12333-1c22-4635-9d53-f5fc80cc0ff1",
+                  "title": "Oversized or malformed local stores stop the peer",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "Other Applications, or a file-sync conflict copy, writes oversized or malformed data into app-data or .brainframe, through \"Reads\", causing the Peer to crash or fail to start, worst on the Pi.",
+                  "mitigation": "The malicious case is accepted under NG3, but the accidental case is not: .brainframe is synced by file-sync tools, so the Peer has to treat its own stores as untrusted input. Open: 01 \"Peers must defend against pathological edit history\" covers edits received, not stores read at startup.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 24,
+                  "score": ""
+                },
+                {
+                  "id": "d9b46ce7-f13b-4f96-b2e3-d3bd56af0946",
+                  "title": "Crafted records exploit the record parser",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "ADV5 sends crafted records through \"Records In\", exploiting a bug in the record parser, causing code to run on every peer that receives them.",
+                  "mitigation": "06 \"What about crafted malicious connections or payloads?\".",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 25,
+                  "score": ""
+                },
+                {
+                  "id": "78076000-e5ff-4b0a-8873-85ff308e5f7d",
+                  "title": "Edits too costly to apply stop every peer",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "ADV5 sends valid edits that are too costly to apply, through \"Records In\", causing every rendering peer to fail to start (A1\u2013A9 unavailable).",
+                  "mitigation": "01 \"How to define a harmful edit?\".",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 26,
+                  "score": ""
+                },
+                {
+                  "id": "0542df19-9c98-4fac-8369-c5e38c1c022d",
+                  "title": "Exploit pasted into a note spreads to every member",
+                  "status": "NotApplicable",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "Another application puts content on the clipboard that exploits a bug in the editor, and the keeper pastes it into a note. The pasted content is saved as an edit and sent to every member, where the same bug runs it again when the note is opened, so it spreads through the ensemble (A1\u2013A9, A14).",
+                  "mitigation": "Accepted risk: see NG4.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 27,
+                  "score": ""
+                },
+                {
+                  "id": "789b59a1-7cb8-4cd4-aee6-506e712d9910",
+                  "title": "--trace-scan writes note names to logs",
+                  "status": "NotApplicable",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "The Peer writes note names to stderr when `--trace-scan` is passed, causing file names to appear in logs (A5).",
+                  "mitigation": "Accepted risk: the flag is opt-in, and the logs stay in the keeper's account (AS10).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 36,
+                  "score": ""
+                },
+                {
+                  "id": "731e3f2b-288f-41a3-8c3e-61f93695676d",
+                  "title": "Keeper tricked into accepting quarantined edits",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Elevation of privilege",
+                  "description": "ADV7 gets the keeper to accept quarantined edits, through \"Documents, Warnings, Pairings\" and \"Edits, Commands, Pairing\", causing them to be re-signed as this peer's and sent to every member (A1, A18).",
+                  "mitigation": "06 \"Removed peers\" re-signs accepted edits, and AS8 covers acting on warnings, not judging them well.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 39,
+                  "score": ""
+                },
+                {
+                  "id": "cf44de1b-92c2-484a-a27d-10173ffeea8e",
+                  "title": "Fake discovery answers exhaust the peer",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "ADV10 answers discovery with many phantom peers, through \"Connection Attempts\", causing sockets, CPU and RAM to be used up trying them, worst on the Pi.",
+                  "mitigation": "No limits are documented. This is outgoing, unlike the connection flood (T16), which is incoming.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 41,
+                  "score": ""
+                },
+                {
+                  "id": "9babb72e-8fcc-4966-b63d-343044e91e65",
+                  "title": "Path traversal writes outside the engram",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "ADV5 sends a file record whose path holds `../`, an absolute path or a reserved name, through \"Records In\", causing the Peer to write outside the engram, overwriting the keeper's own files (.bashrc runs as the keeper next login).",
+                  "mitigation": "The same path can arrive through Cloud Backup \"Writes\" on a restore. Open: 06 handles symlinks only for files going out.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 42,
+                  "score": ""
+                },
+                {
+                  "id": "bff16b81-5d34-4147-a756-e055bd752125",
+                  "title": "File Scan follows a symlinked directory out of the engram",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "A symlink placed in Engram Files, by a member's record, a restore or a file-sync tool, points at .gnupg or similar, and \"File Scan\" follows it, causing those files to be signed and sent to every member as engram content, though they were never part of it.",
+                  "mitigation": "Partly mitigated: 06 \"How to define useful file size limits\u2026\" sends only regular files, never symlinks. Open: a symlinked *directory* holds regular files, so File Scan must not follow it.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 43,
+                  "score": ""
+                },
+                {
+                  "id": "c2c83bfc-a3e8-4b89-a934-eb325aeda71b",
+                  "title": "Note grows between size check and read",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Other Applications, or a file-sync tool, grows a note (or swaps it for a symlink or pipe) between the size check and the read, through \"File Scan\", causing the Peer to read past the 128 KiB ceiling and be killed on the Pi.",
+                  "mitigation": "The malicious case is NG3, but an ordinary save hits the same window. Open: the read has to stop at the ceiling itself, not trust the earlier `stat`.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 44,
+                  "score": ""
+                },
+                {
+                  "id": "043423d7-3d02-4b36-bee4-63c2ff07fe42",
+                  "title": "Cloned peer: two devices with one peer ID",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "The keeper, or a restore onto a new machine, copies app-data and keys, so two devices act as one Peer to Member Peers, through \"Records Out\", causing both to issue the same edit IDs with different content, a conflict record each time, and no way to tell the devices apart (A1, A7).",
+                  "mitigation": "Breaks AS9 without any attacker. Open: 06 \"Backup restoration\" covers an old peer coming back, not two at once.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 50,
+                  "score": ""
+                },
+                {
+                  "id": "9557b1c6-e1b6-47b1-a0a1-e32f2ec9b2d8",
+                  "title": "Prompt fatigue",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Elevation of privilege",
+                  "description": "ADV10 or ADV7 floods the Keeper with pairing requests or quarantined edits, through \"Documents, Warnings, Pairings\", causing the keeper to approve one without reading it, and so admit a peer or accept edits (A7, A18).",
+                  "mitigation": "AS4 and AS8 assume the keeper reads them. Open: no limit on prompts.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 52,
+                  "score": ""
+                },
+                {
+                  "id": "f8994ed2-cf30-4a4b-9c28-fa36170b4c68",
+                  "title": "Accepting quarantined edits loses their authorship",
+                  "status": "NotApplicable",
+                  "severity": "Low",
+                  "type": "Repudiation",
+                  "description": "Accepted edits are re-signed as this peer's, causing the ensemble to lose which removed peer wrote them (A18).",
+                  "mitigation": "Accepted risk: it is the only way to keep edits that should have been accepted.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 54,
+                  "score": ""
+                },
+                {
+                  "id": "6cf8d7ca-3c23-49da-ac19-048a7bb23388",
+                  "title": "Re-anchoring diverges between peers",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "A removal record makes every writing peer re-anchor the same surviving edits, each as \"a write of its own\" (06), causing different peers to place the text differently and the notes to diverge (A1).",
+                  "mitigation": "Not covered by AS5: re-anchoring is BrainFrame's logic, not crdt_lf's. Open: re-anchoring has to be deterministic, or done once by one peer.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 55,
+                  "score": ""
+                },
+                {
+                  "id": "a21d9d5a-4719-41b3-b7ca-5a4d140406ba",
+                  "title": "Keeper actions are not logged",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "A keeper, or ADV4 acting as one, removes peers, accepts quarantined edits or changes the backup target, and nothing records which peer did it or when, causing the change to go unnoticed and be impossible to trace afterwards (A7, A18).",
+                  "mitigation": "The log must carry the backup's status, never the Cloud credentials (A14).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 59,
+                  "score": ""
+                },
+                {
+                  "id": "31884cb1-99ce-45e1-b2a4-10fd8bb22dfb",
+                  "title": "Peer reveals information before authenticating a connection",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Any Network Host connects, through \"Connection Attempts\", and reads what the Peer sends before checking who it is, causing the ensemble ID, peer IDs or member list to be exposed (A7, A13, A15).",
+                  "mitigation": "Checking first also has to stay cheap, or it becomes the connection flood (T16).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 60,
+                  "score": ""
+                },
+                {
+                  "id": "55363ee2-cf83-404e-8557-d0769ecf5d02",
+                  "title": "Crafted QR code or invitation exploits the parser",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Elevation of privilege",
+                  "description": "An attacker hands the keeper a crafted QR code or invitation, through \"Edits, Commands, Pairing\", exploiting a bug in the invitation parser, causing code to run in the Peer (A1\u2013A9, A13).",
+                  "mitigation": "Low: the keeper has to scan or paste it themselves. Open: no validation rule for invitations is documented.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 62,
+                  "score": ""
+                }
+              ]
             }
           },
           {
@@ -4473,12 +4747,14 @@
                 "text": "Engram Files"
               },
               "topLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               },
               "bottomLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               }
             },
             "visible": true,
@@ -4574,13 +4850,27 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isALog": false,
               "isEncrypted": false,
               "isSigned": false,
               "storesCredentials": false,
               "storesInventory": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "70e5a593-0219-4fd9-a732-c9601d837097",
+                  "title": "Flood of valid notes fills the disk",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "ADV5 sends thousands of valid notes at the size ceiling, through \"Records In\", causing the disk to fill, worst on a Pi's SD card (A1\u2013A9 unavailable).",
+                  "mitigation": "01 \"How to define useful file size limits, record size limits, etc?\". 06 \"Long Term Detached Peers\" warns about growth, but limits nothing a member sends.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 38,
+                  "score": ""
+                }
+              ]
             }
           },
           {
@@ -4704,7 +4994,21 @@
               "isSigned": false,
               "storesCredentials": false,
               "storesInventory": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "b610a46e-f74e-4eff-a4a6-0e27fe7ba5eb",
+                  "title": "Restored backup brings back old membership or keys",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Cloud Backup \"Writes\" restores an old membership list or old keys, causing the peer to act on a stale ensemble (A7).",
+                  "mitigation": "The keeper is warned and offered to rejoin as a new peer (01 \"Backup restoration\"), and to remove the old peer ID (06 \"Backup restoration\").",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 37,
+                  "score": ""
+                }
+              ]
             }
           },
           {
@@ -4721,12 +5025,14 @@
                 "text": "app-data"
               },
               "topLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               },
               "bottomLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               }
             },
             "visible": true,
@@ -4822,13 +5128,27 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isALog": false,
               "isEncrypted": false,
               "isSigned": false,
               "storesCredentials": false,
               "storesInventory": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "2973f4f3-1f65-4304-8c9e-734751aea4a8",
+                  "title": "Torn writes corrupt membership or edit history",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Power loss, worst on a Pi's SD card, leaves the membership list or edit history half-written, causing the Peer to fail to start or to act on a damaged membership list (A7, A1).",
+                  "mitigation": "No adversary needed. Open: no write-then-rename rule is documented.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 49,
+                  "score": ""
+                }
+              ]
             }
           },
           {
@@ -4845,12 +5165,14 @@
                 "text": "Encryption Keys"
               },
               "topLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               },
               "bottomLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               }
             },
             "visible": true,
@@ -4946,13 +5268,53 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isALog": false,
               "isEncrypted": false,
               "isSigned": false,
               "storesCredentials": false,
               "storesInventory": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "98bcf526-2ceb-4c5e-bb9d-7188a92edd64",
+                  "title": "Malware reads the encryption keys",
+                  "status": "NotApplicable",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Other Applications reads the private and symmetric keys, causing every engram the peer belongs to to be readable, and the peer to be impersonated from another machine (A1\u2013A9).",
+                  "mitigation": "Accepted risk: see NG3. Breaks AS9.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 20,
+                  "score": ""
+                },
+                {
+                  "id": "b2343d27-b8c4-46fe-8e3d-adc9464928e1",
+                  "title": "Malware replaces the encryption keys",
+                  "status": "NotApplicable",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Other Applications replaces the peer's keys with ones the attacker knows, causing future edits to be readable by the attacker, or the peer to be rejected by every member (A1\u2013A9).",
+                  "mitigation": "Accepted risk: see NG3.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 21,
+                  "score": ""
+                },
+                {
+                  "id": "e24dc384-493c-4078-be9d-8f5a3276ee8f",
+                  "title": "Key and credential files readable by other accounts",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "ADV11 reads the private keys, cloud credentials or edit history, because BrainFrame created them readable by other accounts, causing AS9 to break and the engram to be readable (A1\u2013A9, A14).",
+                  "mitigation": "ADV11's \"Cannot: read the keeper's files\" holds only if BrainFrame sets these modes. Open: no file mode is documented. Android already keeps them app-private.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 48,
+                  "score": ""
+                }
+              ]
             }
           },
           {
@@ -4969,12 +5331,14 @@
                 "text": "Quarantine Zone"
               },
               "topLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               },
               "bottomLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               }
             },
             "visible": true,
@@ -5070,13 +5434,40 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isALog": false,
               "isEncrypted": false,
               "isSigned": false,
               "storesCredentials": false,
               "storesInventory": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "ad924e6e-f6a3-4702-b635-c38bfa020c15",
+                  "title": "Removed peer floods the quarantine zone",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "ADV7 fills Quarantine Zone on a UI writing peer, through \"Records\" relayed by a member that has not yet received the removal, by sending many records outside the removal record's set, causing the disk to fill and a quarantine too large for the keeper to review (A18).",
+                  "mitigation": "06 \"Removed peers\" quarantines these edits but sets no limit on how many.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                },
+                {
+                  "id": "f9da0836-e67f-4c59-8d24-3852ca4c946b",
+                  "title": "Quarantine view differs from what accepting applies",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "ADV7 crafts quarantined edits whose readable view differs from what applying them does, through \"Records\", causing the keeper to accept content they never saw (A1, A18).",
+                  "mitigation": "The view has to be rendered from the same operations that accepting applies.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 53,
+                  "score": ""
+                }
+              ]
             }
           },
           {
@@ -5218,6 +5609,58 @@
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 3,
+                  "score": ""
+                },
+                {
+                  "id": "44985838-f1d8-430e-92df-f1f062875b40",
+                  "title": "File-sync account takeover signs edits as the keeper's",
+                  "status": "NotApplicable",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "ADV1 pretends to be Keeper to Peer, through \"From Other Machines\" and \"File Scan\", by writing files into the Keeper's cloud-synced engram folder, causing them to be signed as the Keeper's own edits and spread through \"Records Out\" to every member (A1, N80).",
+                  "mitigation": "Accepted risk: see NG1.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "id": "7cf96e1b-e0ad-47ec-9b37-b82c81f52eef",
+                  "title": "Keeper denies adding content",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Repudiation",
+                  "description": "ADV6 denies adding the content.",
+                  "mitigation": "Records are signed, but a signature proves which peer made an edit, not which person: T3 and your ADV1 bullet are both ways an edit gets signed as the keeper's when they didn't make it. This matters for N80 and counsel.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 29,
+                  "score": ""
+                },
+                {
+                  "id": "e38ede7c-0f58-4bc6-82cb-ed2d49403684",
+                  "title": "Thief removes every other peer",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "ADV4 pretends to be the keeper to the Peer, through \"Edits, Commands, Pairing\", by issuing remove commands for every other peer, causing the keeper's other devices to be cut off and the stolen device to become the ensemble (A7, A1\u2013A9).",
+                  "mitigation": "01 lets any writing UI peer remove others; nothing slows or confirms a mass removal.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 45,
+                  "score": ""
+                },
+                {
+                  "id": "c7cfd795-0e23-44ee-bef4-d38a9ef5fded",
+                  "title": "Thief redirects the cloud backups",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "ADV4 pretends to be the keeper to the Peer, through \"Edits, Commands, Pairing\", by pointing Cloud configuration and Cloud credentials at the thief's own bucket, causing every later backup to go to the thief, even after the device is returned (A1\u2013A9, A14).",
+                  "mitigation": "Nothing tells the keeper the backup target changed.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 46,
                   "score": ""
                 }
               ]
@@ -6253,58 +6696,6 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "Reads"
-            ],
-            "id": "62288ede-6d7e-4f41-9824-602ecc1b5359",
-            "source": {
-              "cell": "09b75bcf-15aa-4450-9b92-919934a28b11",
-              "port": "1b850268-9653-4feb-9165-e371bbdafc81"
-            },
-            "target": {
-              "cell": "06ae6caf-a4fd-4071-a041-a9756aaad858",
-              "port": "472d71f7-0189-4f9d-93e9-72576520fc6f"
-            },
-            "vertices": [
-              {
-                "x": 1290,
-                "y": 420
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Reads",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
               "trustBoundaryIds": [
                 "26225945-ef04-4221-bcf8-6d593ccdbe29"
               ]
@@ -6379,58 +6770,6 @@
               {
                 "x": 1170,
                 "y": 30
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Reads",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "Reads"
-            ],
-            "id": "47f69b6f-e872-4f88-856b-42f42cb968c0",
-            "source": {
-              "cell": "10119dbc-168b-4899-8f8b-19b40631de75",
-              "port": "1b850268-9653-4feb-9165-e371bbdafc81"
-            },
-            "target": {
-              "cell": "06ae6caf-a4fd-4071-a041-a9756aaad858",
-              "port": "472d71f7-0189-4f9d-93e9-72576520fc6f"
-            },
-            "vertices": [
-              {
-                "x": 1220,
-                "y": 410
               }
             ]
           },
@@ -6594,14 +6933,15 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
                 "targetMarker": {
                   "name": "block"
                 },
                 "sourceMarker": {
                   "name": ""
                 },
-                "strokeDasharray": null
+                "strokeDasharray": null,
+                "strokeWidth": 2.5
               }
             },
             "width": 200,
@@ -6615,12 +6955,26 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "698f0992-7fc8-46cd-8f79-c5b63bf8c370",
+                  "title": "Keeper distributes illegal content",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "ADV6 adds illegal content, through \"Records Out\", by storing it in the engram, causing every member and the hosted service to hold it (A1, N80).",
+                  "mitigation": "The malware half is accepted under NG4. The illegal-content half stays Open: NG4 decides that sync does not inspect content, not what happens once illegal content is found, which is N80. The service-side half belongs to the Peer Hosting pass.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 28,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "26225945-ef04-4221-bcf8-6d593ccdbe29"
               ]
@@ -6648,14 +7002,15 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
                 "targetMarker": {
                   "name": "block"
                 },
                 "sourceMarker": {
                   "name": ""
                 },
-                "strokeDasharray": null
+                "strokeDasharray": null,
+                "strokeWidth": 2.5
               }
             },
             "width": 200,
@@ -6669,12 +7024,39 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "5436ca07-b79c-4952-9956-0f1b766c5ff3",
+                  "title": "Seen pairing code reveals ensemble details",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Someone who sees the code or QR learns the ensemble ID, the peer IDs and where to connect (A7, A13, A15).",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 40,
+                  "score": ""
+                },
+                {
+                  "id": "2c20a74c-6272-4d08-95ef-42b04f218dd7",
+                  "title": "Lock-screen notifications reveal names or codes",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Anyone who sees the locked phone reads note names or pairing codes in a notification, causing them to be exposed (A5, A13).",
+                  "mitigation": "Notifications have to say only that something needs attention.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 63,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "26225945-ef04-4221-bcf8-6d593ccdbe29"
               ]
@@ -6854,14 +7236,15 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
                 "targetMarker": {
                   "name": "block"
                 },
                 "sourceMarker": {
                   "name": ""
                 },
-                "strokeDasharray": null
+                "strokeDasharray": null,
+                "strokeWidth": 2.5
               }
             },
             "width": 200,
@@ -6875,12 +7258,26 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "d5fa50f6-980f-40ee-afb1-7d1d19fade10",
+                  "title": "Protocol downgrade",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "ADV5, or ADV9 rewriting the offer in transit, asks for an older protocol version, causing the Peer to use weaker checks or cryptography (A1, A7).",
+                  "mitigation": "06 sets no minimum version, and the version choice has to be covered by the signatures so ADV9 cannot change it.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 61,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "26225945-ef04-4221-bcf8-6d593ccdbe29"
               ]
@@ -6903,14 +7300,15 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
                 "targetMarker": {
                   "name": "block"
                 },
                 "sourceMarker": {
                   "name": ""
                 },
-                "strokeDasharray": null
+                "strokeDasharray": null,
+                "strokeWidth": 2.5
               }
             },
             "width": 200,
@@ -6924,12 +7322,26 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "c756b436-2e0c-4978-8239-6027161cd0c6",
+                  "title": "Discovery broadcast reveals device name and peer ID",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Anyone on the local network reads the device name and peer ID, through \"Discovery, Broadcast\", by listening to mDNS, causing the device, and so its owner, to be tied to BrainFrame use (A15).",
+                  "mitigation": "01 \"What about metadata on a local network?\".",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 18,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "26225945-ef04-4221-bcf8-6d593ccdbe29"
               ]
@@ -7015,14 +7427,15 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
                 "targetMarker": {
                   "name": "block"
                 },
                 "sourceMarker": {
                   "name": ""
                 },
-                "strokeDasharray": null
+                "strokeDasharray": null,
+                "strokeWidth": 2.5
               }
             },
             "width": 200,
@@ -7036,12 +7449,91 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "8917a471-0c9c-462a-9986-25c49a8791c6",
+                  "title": "Malicious member encrypts the whole engram",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "ADV5 tampers with the engram, through \"Records In\", by making valid, signed edits that replace every note with ciphertext, causing the engram to be destroyed on every member (A1\u2013A3, A9).",
+                  "mitigation": "01 \"How to define a harmful edit?\". Recovery depends on AS11 (backups outside BrainFrame).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 19,
+                  "score": ""
+                },
+                {
+                  "id": "9e97f678-736a-4881-8e32-facc50280b87",
+                  "title": "On-path attacker delays or drops records",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "ADV9 delays or drops records, through \"Records In\", by sitting between this peer and its members, causing the peer to fall silently behind, and, when the dropped record is a removal, a removed peer to keep syncing with it (A1, A7).",
+                  "mitigation": "06 \"What about history attacks against blind peers?\" names the same attack through a blind peer, with no mitigation yet.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 30,
+                  "score": ""
+                },
+                {
+                  "id": "06197297-83e7-4036-9c33-886342500019",
+                  "title": "On-path attacker modifies records",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "ADV9 changes records in transit, through \"Records In\", causing forged edits or membership changes (A1, A7).",
+                  "mitigation": "Every record is signed and unsigned or altered records are rejected (01 \"Reading peers\"), relying on AS2. A rejected record then becomes the delay-or-drop threat (T30).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 31,
+                  "score": ""
+                },
+                {
+                  "id": "633d9b9e-06c5-4d49-b1c4-9441385a0271",
+                  "title": "Replay of old signed records",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "ADV9 or ADV10 re-sends an old, validly signed record, through \"Records In\", such as an invitation acceptance after the invitation was withdrawn, or a membership record that re-adds a removed peer, causing access to be granted again (A7, A13).",
+                  "mitigation": "01 \"Attacks on a blind peer\" lists replay and cross-ensemble replay, with no mitigation yet.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 32,
+                  "score": ""
+                },
+                {
+                  "id": "95501808-0c0d-464a-a5f0-fddfa91e1fe7",
+                  "title": "Traffic analysis of records",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "ADV9 watches record sizes, timing and endpoints, causing the number of devices, how much and when each edits, and the document IDs to be exposed (A7, A8, A15).",
+                  "mitigation": "01 \"What about metadata on blind peers?\".",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 33,
+                  "score": ""
+                },
+                {
+                  "id": "68be04dd-20f6-4793-9333-5d10a78ed8e1",
+                  "title": "Skewed clock wins every tie-break",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "ADV5, or a member with a badly set clock, sends edits stamped far in the future, through \"Records In\", causing its version of every binary file to win last-writer-wins and its text edits to sort ahead of everyone else's (A2, A1).",
+                  "mitigation": "06 \"What about wildly skewed clocks?\".",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 34,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "26225945-ef04-4221-bcf8-6d593ccdbe29"
               ]
@@ -7161,7 +7653,6 @@
               "cell": "b644ff36-3bb5-4137-b166-4fd1f3cf94d8",
               "port": "39cd2cba-f736-43e7-9e5f-0f4c9bdff00d"
             },
-            "vertices": [],
             "tools": {
               "items": [
                 "boundary",
@@ -7171,7 +7662,112 @@
                 "target-arrowhead"
               ],
               "name": null
-            }
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads",
+              "description": "Does not copy the credentials to the cloud backup, only reads from here to enable copying to the cloud backup.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Reads"
+            ],
+            "id": "47f69b6f-e872-4f88-856b-42f42cb968c0",
+            "source": {
+              "cell": "10119dbc-168b-4899-8f8b-19b40631de75",
+              "port": "1b850268-9653-4feb-9165-e371bbdafc81"
+            },
+            "target": {
+              "cell": "06ae6caf-a4fd-4071-a041-a9756aaad858",
+              "port": "472d71f7-0189-4f9d-93e9-72576520fc6f"
+            },
+            "vertices": [
+              {
+                "x": 1220,
+                "y": 410
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads",
+              "description": "Does not copy the configuration to the cloud backup, only reads from here to enable copying to the cloud backup.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Reads"
+            ],
+            "id": "62288ede-6d7e-4f41-9824-602ecc1b5359",
+            "source": {
+              "cell": "09b75bcf-15aa-4450-9b92-919934a28b11",
+              "port": "1b850268-9653-4feb-9165-e371bbdafc81"
+            },
+            "target": {
+              "cell": "06ae6caf-a4fd-4071-a041-a9756aaad858",
+              "port": "472d71f7-0189-4f9d-93e9-72576520fc6f"
+            },
+            "vertices": [
+              {
+                "x": 1290,
+                "y": 420
+              }
+            ]
           },
           {
             "position": {
@@ -7304,8 +7900,8 @@
                 "text": "Cloud\nBackup"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -7402,12 +7998,52 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
               "isWebApplication": false,
               "privilegeLevel": "",
-              "threats": []
+              "threats": [
+                {
+                  "id": "2a47373e-8cb4-41b8-9be7-9b8d04d1a2ca",
+                  "title": "Taken-over cloud account reads or deletes backups",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "ADV1 pretends to be Cloud Backup to Cloud Storage Bucket, through \"Writes\" and \"Reads\", by using the keeper's taken-over cloud account, or credentials read from Cloud credentials by Other Applications, causing the backed-up engram to be read or the backups deleted (A1\u2013A9, A14).",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                },
+                {
+                  "id": "2add33a0-0c93-40b3-82c8-7d093dea0b64",
+                  "title": "Cloud backups stop silently",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "The bucket fills or the Cloud credentials expire, causing backups to stop while the keeper believes they still have them, so a later loss can't be recovered (A1\u2013A9).",
+                  "mitigation": "The failure has to reach the keeper through \"Documents, Warnings, Pairings\".",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 57,
+                  "score": ""
+                },
+                {
+                  "id": "385c7744-b267-4f13-8214-d620d34b712e",
+                  "title": "Only one peer backs up",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "The one peer with backups configured is lost, removed or stops, causing the ensemble to have no backups while the keeper's other devices show nothing wrong (A1\u2013A9).",
+                  "mitigation": "Logging keeper actions to the ensemble (T59) is the proposed way for other devices to notice.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 58,
+                  "score": ""
+                }
+              ]
             }
           },
           {
@@ -7424,12 +8060,14 @@
                 "text": "Cloud\nStorage\nBucket"
               },
               "topLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               },
               "bottomLine": {
-                "strokeWidth": 1.5,
-                "strokeDasharray": null
+                "strokeWidth": 2.5,
+                "strokeDasharray": null,
+                "stroke": "red"
               }
             },
             "visible": true,
@@ -7525,13 +8163,66 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isALog": false,
               "isEncrypted": false,
               "isSigned": false,
               "storesCredentials": false,
               "storesInventory": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "4bde50bd-f184-4a80-ad8a-6e83469f22d7",
+                  "title": "Tampered cloud backup restored as the keeper's edits",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "ADV1 tampers with Cloud Storage Bucket, through the keeper's taken-over cloud account, by replacing backed-up files, causing Cloud Backup \"Writes\" to restore them into Engram Files, where File Scan signs them as the keeper's edits and sends them to every member (A1).",
+                  "mitigation": "Nothing checks a restored file against what was backed up.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 17,
+                  "score": ""
+                },
+                {
+                  "id": "e28c129f-35b9-4549-aea5-2d71822ed42f",
+                  "title": "Cloud backups are readable in the bucket",
+                  "status": "NotApplicable",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "ADV1, or the keeper's cloud provider, reads the backup directly, causing the whole engram, its edit history and .brainframe to be exposed (A1\u2013A9).",
+                  "mitigation": "Accepted risk: see NG5 and AS12.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 35,
+                  "score": ""
+                },
+                {
+                  "id": "a604a9b6-0363-472f-9777-3aef914563ec",
+                  "title": "Stolen device's cloud credentials open every past backup",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "ADV4 reads every past backup, using the Cloud credentials on the stolen device, causing the whole engram and its history to be exposed (A1\u2013A9).",
+                  "mitigation": "AS12 covers part of it, if protecting the account includes rotating its keys after a loss. Open: whether BrainFrame prompts for that when a peer is removed.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 47,
+                  "score": ""
+                },
+                {
+                  "id": "e65cbdcf-8e22-4989-bb44-79a2ca25388c",
+                  "title": "Cloud Backup copies a destroyed engram over good backups",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "ADV5, through valid edits, or ransomware (NG3), destroys the engram, and Cloud Backup \"Writes\" copies the damaged files over the good backups, causing the only recovery copy to be lost (A1\u2013A9).",
+                  "mitigation": "Cloud configuration has to turn on object versioning, and restore has to offer older versions.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 56,
+                  "score": ""
+                }
+              ]
             }
           },
           {
@@ -7655,7 +8346,21 @@
               "isSigned": false,
               "storesCredentials": false,
               "storesInventory": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "e3f7ed22-5f0e-45c4-8efc-d6bd435b6dce",
+                  "title": "Malware changes the cloud configuration",
+                  "status": "NotApplicable",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Other Applications changes the bucket name or retention policy, causing backups to go to the attacker or be deleted early (A1\u2013A9).",
+                  "mitigation": "Accepted risk: see NG3.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 23,
+                  "score": ""
+                }
+              ]
             }
           },
           {
@@ -7779,7 +8484,21 @@
               "isSigned": false,
               "storesCredentials": false,
               "storesInventory": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "970105c3-7af7-4b45-ac6b-ef12e1a6e02a",
+                  "title": "Malware reads the cloud credentials",
+                  "status": "NotApplicable",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Other Applications reads the cloud credentials, causing the backups to be readable and deletable from anywhere (A14, A1\u2013A9).",
+                  "mitigation": "Accepted risk: see NG3.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 22,
+                  "score": ""
+                }
+              ]
             }
           },
           {
@@ -7796,8 +8515,8 @@
                 "text": "Member\nPeers"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -7894,12 +8613,65 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
               "isWebApplication": false,
               "privilegeLevel": "",
-              "threats": []
+              "threats": [
+                {
+                  "id": "e1a44407-3cc4-4a11-862d-aa4eeab7bd94",
+                  "title": "Removed peer backdates edits",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Spoofing",
+                  "description": "ADV7 pretends to be a Member Peer to Peer, through \"Records\", by signing edit records with its old key and backdating them to before its removal, causing illegitimate edits to be accepted (A1, A7).",
+                  "mitigation": "Edits from a removed peer are accepted only if their edit ID and content hash are in the removal record (06, Removed peers), and timestamps are never trusted (01, Clocks cannot be trusted).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                },
+                {
+                  "id": "1b2539c2-97c6-42d9-abd8-f1db6ae686e7",
+                  "title": "Removed peer reaches a peer that has not seen its removal",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "ADV7 pretends to be a Member Peer to a Peer that has not yet received the removal record, through \"Records\", by connecting to it while it is detached, causing new edits to be accepted there and passed on later (A1). A peer restored from an old backup is one way to become that peer.",
+                  "mitigation": "Every peer rejects edits outside the removal record's set once it arrives (06, Removed peers).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                },
+                {
+                  "id": "de7e3cc7-0c6c-4231-a65e-a19dbe97d8e8",
+                  "title": "Off-path attacker presents a member's peer ID",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Spoofing",
+                  "description": "ADV10 pretends to be a Member Peer to Peer, through \"Connection Attempts\" and \"Records In\", by presenting a member's peer ID, causing forged records to be accepted (A1\u2013A7).",
+                  "mitigation": "Every record is signed, and ADV10 cannot pass signature checks (AS2).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                },
+                {
+                  "id": "ba102514-f956-4837-8242-9e239d069ed9",
+                  "title": "Peer chooses a misleading device name",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "A joining or member peer pretends to be another device to the Keeper, through \"Documents, Warnings, Pairings\", by choosing its own device name, causing the keeper to remove the wrong peer, or to keep one they meant to remove (A7).",
+                  "mitigation": "Device names are self-chosen and unauthenticated.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 51,
+                  "score": ""
+                }
+              ]
             }
           },
           {
@@ -7916,8 +8688,8 @@
                 "text": "Joining\nPeer"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -8014,12 +8786,52 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
               "isWebApplication": false,
               "privilegeLevel": "",
-              "threats": []
+              "threats": [
+                {
+                  "id": "aee15d8f-28a5-4d75-92e6-360d024aff48",
+                  "title": "Man in the middle during joining",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "ADV9 pretends to be Joining Peer to Peer, and Peer to Joining Peer, through \"Invitation Acceptance\", by putting its own key in place of each side's during joining, causing its device to be admitted and given decryption keys (A1\u2013A9, A7, A13).",
+                  "mitigation": "The invitation carries the key fingerprints the keepers exchanged directly (06, joining), and AS4.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                },
+                {
+                  "id": "9ce1452c-6da8-4fa6-af11-fe5a7f54ced3",
+                  "title": "Hijacked email or chat swaps the joining fingerprint",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "ADV1 pretends to be Joining Peer to the admitting Keeper, through \"Edits, Commands, Pairing\" and then \"Invitation Acceptance\", by sending its own peer ID and fingerprint through the joining keeper's taken-over email or chat account, causing the attacker's device to be invited and admitted (A1\u2013A9, A7, A13).",
+                  "mitigation": "AS4 only helps if keepers compare codes over a channel the attacker does not control.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                },
+                {
+                  "id": "f1a6a3e0-82f3-46a6-8205-72b71b9639ad",
+                  "title": "Withdrawn invitee joins through a peer that missed the withdrawal",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "A peer whose invitation was withdrawn pretends to be an invited Joining Peer to a Peer that has not yet received the withdrawal, through \"Invitation Acceptance\", by accepting the old invitation, causing it to be admitted there (A7).",
+                  "mitigation": "Every peer rejects its records once the withdrawal arrives (06, joining).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                }
+              ]
             }
           },
           {
@@ -8394,6 +9206,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 21,
             "ports": {
               "groups": {
                 "top": {
@@ -8477,7 +9290,6 @@
               ]
             },
             "id": "fae5b8a1-27de-4e8f-8515-960733ab9f5d",
-            "zIndex": 21,
             "data": {
               "type": "tm.Actor",
               "name": "Other\nApplications",
@@ -8506,8 +9318,8 @@
             },
             "visible": true,
             "shape": "td-text-block",
-            "id": "9053dc96-4d3c-441b-a005-acad9c020d1b",
             "zIndex": 22,
+            "id": "9053dc96-4d3c-441b-a005-acad9c020d1b",
             "data": {
               "type": "tm.Text",
               "name": "\"Other Applications\" can read and write\n*everything* in *all* the stores in this\ndiagram. Only one arrow is drawn, but\nthe threat is against all.",
@@ -26913,6 +27725,6 @@
     ],
     "diagramTop": 13,
     "reviewer": "",
-    "threatTop": 3
+    "threatTop": 63
   }
 }

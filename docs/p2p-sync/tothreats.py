@@ -44,7 +44,8 @@ for t, element, diagram in threats:
 
 def assets(desc):
     found = re.findall(r'\bA\d+(?:\s*[-–]\s*A\d+)?\b', desc)
-    return ', '.join(dict.fromkeys(re.sub(r'\s*[-–]\s*', '–', a) for a in found))
+    return ', '.join(dict.fromkeys(re.sub(r'\s*[-–]\s*', '–', a)
+                                   for a in found)) or '—'
 
 
 def adversary(desc):
@@ -52,9 +53,9 @@ def adversary(desc):
     if found:
         return ', '.join(dict.fromkeys(found))
     for a in sorted(actors, key=len, reverse=True):
-        if desc.startswith(a + ' '):
+        if re.match(re.escape(a) + r'\b', desc):
             return a
-    return ''
+    return '—'
 
 
 STATUS = {'Open': 'Open', 'Mitigated': 'Mitigated',

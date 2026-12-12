@@ -63,9 +63,10 @@ a stolen writing peer against Tampering and Elevation of privilege.
 Entries here concern the Threat Dragon model behind 01's data-flow diagram
 section. Each entry names its diagram, the element or arrow, the text there as
 of the 2026-12-03 07:05 save, and which field to change: the **label** (shown
-on the canvas) or the **description** (shown only in the side panel). `python3
--I docs/p2p-sync/check3.py docs/p2p-sync/BrainFrameSync.json` rechecks every
-H, L, P and B entry, and accepts its words in either field.
+on the canvas) or the **description** (shown only in the side panel). `dart run
+tool/threat_model.dart check docs/p2p-sync/BrainFrameSync.json` checks the
+diagrams' structure: arrows attached at both ends, an arrow in and out of every
+process and store, a reason on every out-of-scope arrow, and no duplicates.
 
 ### Remaining diagram work
 
@@ -137,9 +138,6 @@ question; "no change" with a reason in the diagram's notes is a valid answer.
     Settle with N85.
   - The security flags (encrypted, stores credentials, public network) are
     unset everywhere. Optional; an unset flag is not evidence either way.
-  - The intro above says `check3.py` rechecks H, L, P and B entries; it no
-    longer does. It checks connected arrows, in/out presence, reasons on
-    out-of-scope flows, and duplicate flows.
   - 01's Mermaid still says "Peer ID, fingerprint"; regenerate it for "Alerts
     and Warnings".
 

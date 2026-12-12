@@ -1,0 +1,573 @@
+# Sync threat model: review notes
+
+The running list of review findings for the [sync threat
+model](01-threat-model.md) and the [protocol document](06-brainframe-protocol.md),
+kept apart from both so each holds only its own content. It is a working
+document, not part of the [sequence](README.md), and is meant to keep the work
+on track until the threat model is accepted.
+
+Every entry belongs to one document: its heading says which. Line numbers are
+written as `01:123` or `06:123` and are as of 2026-11-12; the quoted text finds
+each spot when they drift. An entry is removed once it is addressed.
+
+## Reference: trust models and methods
+
+Two separate lists, kept here for filling in the tables. They answer different
+questions: the models say who is trusted and how much, and the methods are the
+tools applied to each model.
+
+**Trust models** (who is trusted, and how much). The doc combines these; the
+names are the standard ones, not terms it has defined.
+
+- **Trusted endpoint.** Reading and writing peers on a keeper's own hardware.
+  Anyone with the keeper's account is out of scope; attacks on BrainFrame
+  itself, such as privilege escalation, are in scope. See the first bullet of
+  [Who is out of scope?](01-threat-model.md#who-is-out-of-scope).
+- **Untrusted server.** Blind peers and the service, at two strengths:
+  - *Honest-but-curious* (or semi-honest): follows the protocol, but tries to
+    learn what it can. "What about metadata on blind peers?" is written
+    against this.
+  - *Malicious*: also deletes, delays, or withholds. "What about history
+    attacks against blind peers?" is written against this.
+
+  The design goal for this model is usually called end-to-end encryption, or
+  "zero-knowledge" storage.
+- **Insider, or Byzantine.** A legitimate member that behaves arbitrarily: a
+  stolen device, a compromised writing peer, a hostile keeper. Most of
+  *Settled in review* is about this model, along with most of what moved to
+  the [protocol document](06-brainframe-protocol.md).
+- **Network attacker** (arguably a fourth, and still thin in the doc). Described
+  in RFC 3552's terms. "What about metadata on a local network?" belongs here.
+
+**Methods** (the tools, listed in the README's "How the threat model is
+built").
+
+- **The Four Questions** give the document its structure: *What are we working
+  on? What can go wrong? What are we going to do about it? Did we do a good
+  enough job?* This document answers the first two.
+- **STRIDE** is the checklist for security threats: Spoofing, Tampering,
+  Repudiation, Information disclosure, Denial of service, Elevation of
+  privilege.
+- **LINDDUN** is the checklist for privacy threats: Linking, Identifying,
+  Non-repudiation, Detecting, Data disclosure, Unawareness, Non-compliance.
+- **RFC 3552's attacker terms** describe what each adversary can do: passive or
+  active, on-path or off-path.
+
+**How they meet in the tables.** The models supply the rows of the Adversaries
+table. Running STRIDE and LINDDUN against each adversary supplies the Threats
+table: for example, the service against Information disclosure and Linking, or
+a stolen writing peer against Tampering and Elevation of privilege.
+
+## Data-flow diagrams (BrainFrameSync.json)
+
+Entries here concern the Threat Dragon model behind 01's data-flow diagram
+section. Each entry names its diagram, the element or arrow, the text there as
+of the 2026-12-03 07:05 save, and which field to change: the **label** (shown
+on the canvas) or the **description** (shown only in the side panel). `dart run
+tool/threat_model.dart check docs/p2p-sync/BrainFrameSync.json` checks the
+diagrams' structure: arrows attached at both ends, an arrow in and out of every
+process and store, a reason on every out-of-scope arrow, and no duplicates.
+
+### Remaining diagram work
+
+In this order, after the entries above.
+
+Completeness gaps from the 2026-12-05 review, to settle before R4. Each is a
+question; "no change" with a reason in the diagram's notes is a valid answer.
+
+- [ ] **R4.** STRIDE: go over every element and arrow for Spoofing, Tampering,
+  Repudiation, Information disclosure, Denial of service and Elevation of
+  privilege, recording each threat in Threat Dragon.
+- [ ] **R5.** LINDDUN: the same, for Linking, Identifying, Non-repudiation,
+  Detecting, Data disclosure, Unawareness and Non-compliance.
+- [ ] **R6. Actors for the attackers in N81.**
+  - Standalone Peer: an OS backup service, with arrows from Encryption Keys
+    and app-data; ADV14's account, with arrows to Engram Files and to the
+    Peer (or Any Network Host's description widened to include it); a cloud
+    storage provider, with an arrow to Cloud Storage Bucket.
+  - Blind Peer: a cloud storage provider, with an arrow into the Peer Storage
+    stores; host access (ADV8), with an arrow into the Blind Peer Application
+    boundary and a note like the one Other Applications has.
+
+- [ ] **R7. Hosted-service findings from the Codex review (2026-12-12).**
+  Seeds for those diagrams' ideas files; none are threats yet.
+  - Keeper Accounts: OIDC needs a stable issuer-and-subject binding, token,
+    nonce and callback checks, and explicit account linking, never merging by
+    matching email. Sessions, recovery links and MFA resets need attacks of
+    their own: credential stuffing, enumeration, session theft or fixation,
+    CSRF on deletion, stored XSS in peer names, reused recovery links, and
+    recovery weaker than MFA. Recovery must never replace an ensemble's peer
+    keys.
+  - Billing: paying for hosting is not ensemble authority; registering an
+    ensemble ID or invitation needs proof of membership, and one payer may
+    host for several keepers. Payment events can be forged, replayed,
+    duplicated or reordered (an old cancellation after a renewal).
+    Cancellation, suspension and deletion need separate states, with grace,
+    holds and a separately authorized irreversible delete.
+  - Peer Hosting: tenant scope on every read, write, cache, queue and
+    background job, tested with two tenants. Provisioning retries can create
+    two peers or revive a cancelled tenant; bind each job to a lifecycle
+    generation. Self-reported usage and pooled quotas allow undercounting,
+    double charges and one member spending the payer's pool. The over-quota
+    allowance for snapshots, agreements and removals can be used up by an
+    attacker, and a removal also needs a new key and key packages that the
+    allowance doesn't cover.
+  - Service Operator: MFA resets need proof that the requester may have one,
+    and an audit trail. Legal and abuse handling (N80) adds false reports
+    deleting an account, exports to an impersonator or the wrong tenant, and
+    a hold lost during a restore; counsel to confirm before launch.
+  - Infrastructure: the secret stores hold mass-delete cloud keys and every
+    tenant's key pair; state which process may read which secret. Self-hosted
+    CI/CD, deployment tokens and Terraform state are privileged attackers in
+    scope, not covered by "client application updates" being out of scope.
+  - Logging & Monitoring: log lines are attacker input (injection, floods,
+    secrets in URLs and dumps); audit entries need protecting from the
+    deletion authority they record.
+  - Backup and Restore: a full restore can bring back revoked passwords,
+    sessions, deleted tenants and removed memberships; restore into
+    isolation and reapply current revocations before reactivating. Recovery
+    copies must survive the credential that can delete (see N83).
+- [ ] **R8. Diagram fixes from the Codex review.**
+  - Blind Peer, process **Blind Peer**, description: says the operating
+    system is out of scope, while ADV8 (host access) is in scope. Reword to
+    say the OS isn't hardened here, but content must stay confidential after
+    host compromise.
+  - Hosted Sync Service - Billing, store **Billing and Matching**,
+    description: "Unused invitations grant membership, so treat them as
+    secrets" conflicts with pairing codes being public fingerprints (T40).
+    Settle with N85.
+  - The security flags (encrypted, stores credentials, public network) are
+    unset everywhere. Optional; an unset flag is not evidence either way.
+  - 01's Mermaid still says "Peer ID, fingerprint"; regenerate it for "Alerts
+    and Warnings".
+
+## Threat model (01)
+
+Entries here concern [01-threat-model.md](01-threat-model.md): what can go
+wrong, and what must hold. No contradictions were found in the sweep of
+2026-11-07.
+
+### Overlapping open questions
+
+### Decisions still to make
+
+- [ ] **N80. Illegal content in an ensemble and on the service.** The content
+  arrives either through N79's malware, which downloads it onto an honest
+  keeper's machine, or because a hostile keeper (ADV6) adds it deliberately.
+  Either way it reaches every peer, including the service, which holds it as
+  ciphertext it cannot inspect. Edit history before the next snapshot,
+  removed peers' copies, and "BrainFrame does not guarantee the ability to
+  remove the engrams from devices" all keep it around. The diagrams already
+  have a takedown path: Legal System ↔ Service Operator, Admin Console
+  "Peer/Engram Deletion", and Provisioning → Retention for the backups. Needs:
+  - a threat entry for each route: an innocent keeper holding planted
+    content, and a hostile keeper's deliberate abuse;
+  - a defend-or-accept decision that does not weaken "Everything should be
+    fully encrypted";
+  - the service's response to a legal notice: how fast it acts, what it
+    deletes, and what it keeps as evidence. This needs legal advice before
+    the service launches.
+
+  US federal law, 18 U.S.C. § 2258A, sets the shape of that response.
+  Counsel should confirm the details before launch:
+  - No duty to scan: the statute says outright that providers need not
+    monitor content, so end-to-end encryption does not conflict with it.
+  - A duty to report on actual knowledge: once the service knows, through a
+    legal notice or a keeper's report, it reports to NCMEC's CyberTipline.
+  - A duty to preserve: reported material is kept for one year (the REPORT
+    Act, 2024). This collides with deleting an engram and its backups at
+    once, so the takedown path needs a "preserve, then delete" step: a
+    preservation hold that Retention honours.
+  - Section 230 does not apply to federal criminal law, so the service cannot
+    rely on it here.
+
+  Likely LINDDUN Non-compliance as well as STRIDE.
+
+- [ ] **N81. Attackers the adversary table is missing.** Found 2026-12-12; the
+  threats that use them are in `worksheets/standalone-peer-ideas.md` under
+  "Missing attackers". Proposed rows:
+  - ADV4, widened: "Someone with an unlocked device" | "Read what's on it, act
+    as that writing peer until removed. Includes a thief, a borrower, a repair
+    shop, or the buyer of a device that was never removed" | Cannot unchanged.
+    The keeper may never learn that removal is needed.
+  - ADV13, widened beyond the service: "Cloud Providers" | "Access the
+    storage they host, for the service or a keeper's own cloud account; on the
+    service, also process memory, firewall rules and encryption keys; suspend
+    or close an account" | Cannot unchanged.
+  - New ADV14: "Another person's account on the same device" | "Read anything
+    the OS lets other accounts read; run their own peer on the same machine" |
+    "Read the keeper's files, unless the OS is unsound or the account is an
+    administrator".
+  - Scope decision: is an administrator account belonging to someone else
+    (a shared family laptop) out of scope, as 01 "Who is out of scope?" says
+    for "administrator access"? If so, say so beside AS10.
+
+- [ ] **N82. A draft for the Security goals table (F26, F32).** From the Codex
+  review; keep the G-ID convention when adopting any of them:
+  - Authenticated context: a record is accepted only for its authenticated
+    ensemble, document, record type and author.
+  - Role-limited authority: every record has a signer allowed to originate
+    it in its membership state; relaying grants nothing.
+  - Deterministic membership: the same membership history gives the same
+    permissions in any delivery order; unresolved forks are explicit.
+  - Qualified revocation: a peer that has learned of a removal sends nothing
+    new under keys the removed peer holds.
+  - Explicit historical access: joining or changing role exposes exactly the
+    history the policy promises (N85).
+  - Key recovery: replacing stolen keys restores future confidentiality.
+  - Validated immutable history: an accepted edit ID never changes content;
+    invalid records never reach storage or the accepted frontier.
+  - Convergence under limits: correct peers agree on accepted state; running
+    out of local resources never changes what is valid.
+  - Safe history retirement: deleted history is replaced by an authenticated,
+    durable, usable recovery state.
+  - Bounded hostile work: unauthenticated, member and tenant work stays
+    within stated CPU, memory, storage and network budgets.
+  - Filesystem confinement: remote records affect only engram content paths.
+  - Explicit incomplete state: stored, pending, applied, missing and failed
+    are distinguishable, and incomplete is never shown as complete.
+  - Independent recovery: one recovery copy survives the modeled deletion
+    or credential compromise.
+  - Tenant separation, data minimization, and auditable destructive actions,
+    for the service.
+- [ ] **N83. Is Cloud Backup the AS11 backup?** AS11: "Keepers keep backups
+  outside of BrainFrame that BrainFrame cannot delete". Cloud Backup holds
+  delete-capable credentials, so by that wording it isn't. Either say so in
+  01, or require credentials that cannot delete versions or shorten
+  retention. T56's correction in `standalone-peer-ideas.md` depends on it.
+- [ ] **N85. Decisions from the Codex review.** Each needs a sentence in 01:
+  - What a new member may read: all history since the last snapshot, deleted
+    text and old keys, or only the current notes and what follows. Includes
+    a blind peer promoted to readable (N62), which may have archived old
+    ciphertext.
+  - Whether NG1 covers the identity map. It is read from unsigned SQLite rows
+    in .brainframe, and `mergeIdentity` settles peer and clock claims with no
+    membership check. If NG1 covers it, say so; if not, the move from
+    file-sync identity hints to signed records needs defining, including how
+    the engram ULID maps to the ensemble.
+  - Whether "UI peer" is a permission or a convention. 06 "Read Only
+    Membership" records only reading, writing or blind; a writing headless
+    peer can sign the same membership record as a UI peer.
+  - Whether an invitation is a secret that grants membership or public data
+    bound to the joiner's key. The Billing and Matching store says the first,
+    T40 the second (R8).
+  - Joining an occupied folder: 06 "Bootstrapping" says BrainFrame "will make
+    safe edits where it can" and that the keeper makes "an informed choice".
+    Say what that choice allows to be uploaded. Also: a readable keeper can
+    copy everything, which only needs stating; and "A fake ensemble is a
+    fork" says "no practical value", though the fork receives the joiner's
+    later writing until they notice.
+  - Scope, agreed by Codex and Claude: a valid sync signature grants no
+    permission for local-file access, credential-bearing requests or
+    external actions; the viewer work owns that policy (NG4). No threats.
+- [ ] **N86. Converting a note to a plain file drops its history.** Accepted
+  in `docs/design/note-size-ceiling.md` (Decisions 3–4): one keeper converts,
+  other devices follow without asking, and `convertToPlainFile` calls
+  `deleteDocumentData`. 06 says history goes only after every readable peer
+  agrees to a snapshot. Accept the loss explicitly, say who may convert and
+  what happens to concurrent edits, and qualify 06's rule to match.
+- [ ] **N87. What "removed" and "for decades" promise.** Options for you, not
+  requirements:
+  - While peers are apart, a detached peer keeps sending a removed peer new
+    edits, and possibly keys, until it learns of the removal. Immediate
+    revocation during a partition is not possible. Choose the residual
+    exposure to accept, or a freshness check and its availability cost.
+    Say what the UI means by "removed", "pending" and "caught up". A member
+    who chooses to hand plaintext to a removed peer can't be stopped.
+  - 01 limits loss of access to "after every peer has performed key
+    rotation", but 06 keeps old keys and wraps new ones to each recipient's
+    public key, so a stolen private key unlocks the archive. Say what
+    "for decades" covers: stolen private keys, future cryptanalysis of the
+    key wrapping (post-quantum), and what is lost if every readable copy is.
+- [ ] **N88. Adversaries and assumptions the Codex review found.**
+  - No ADV for a compromised reading peer or a malicious blind member; only
+    ADV5 (writing) and ADV8 (host). Both can sign records.
+  - AS7 (one honest writing UI peer) doesn't mean that peer holds every edit
+    or can reach anyone.
+  - AS9 (private keys never leave their peer) is broken by T48, T50 and OS
+    backups; qualify it.
+  - Coverage: record which diagrams and elements have had a STRIDE pass, so
+    the empty ones read as not done rather than clean.
+
+### Mixed open questions
+
+Each of these asks both *whether* to defend and *how*. In 01, name the threat
+and decide whether to defend it or accept it; hand the *how* to 06 as its own
+question.
+
+- [ ] **N74.** [Attacks on a blind
+  peer](01-threat-model.md#attacks-on-a-blind-peer): for each attack listed,
+  decide defend or accept. The mitigations go to 06.
+- [ ] **N75.** [How to define a harmful
+  edit?](01-threat-model.md#how-to-define-a-harmful-edit): keep the definition
+  of harm in 01. "Provide the actual defense" goes to 06.
+- [ ] **N76.** [What about metadata on blind
+  peers?](01-threat-model.md#what-about-metadata-on-blind-peers): keep the list
+  of what is exposed and the residual risk. Padding and relaying go to 06.
+- [ ] **N77.** [What about metadata on a local
+  network?](01-threat-model.md#what-about-metadata-on-a-local-network): keep
+  what a listener learns, and whether that is accepted. How discovery works
+  goes to 06.
+- [ ] **N78.** [What about attacks after the
+  broadcast?](01-threat-model.md#what-about-attacks-after-the-broadcast): keep
+  the tracking and spoofing threats, and defend or accept each. The mitigations
+  go to 06.
+
+### Before acceptance
+
+- [ ] **F26. Empty sections.** Scope, Data-flow diagram, Assets, Threats, and
+  Security goals are still empty, and later documents check against them. The
+  removed "How to validate snapshots?" named two Threats rows worth keeping: a
+  stolen writing peer encrypting notes (ransomware) or rewriting them en masse.
+- [ ] **F32. A goal for each section that moved.** Fourteen sections now point
+  to the protocol document. Each should leave a one-line security goal (`G`)
+  in 01, stated as a property documents 3 and 5 can check a protocol against.
+  Examples, one per area:
+
+  | Moved section | Example goal |
+  | --- | --- |
+  | Read Only Membership: record fields | Every record names its signer, and peers reject unsigned ones |
+  | Edit histories: removal records | A removed peer's edits outside its removal set are never applied |
+  | Edits must form a DAG | Edits are signed and bound to the edits they build on |
+  | Removed peers: edit ID rules | A reused edit ID with new content is never applied |
+  | Snapshots require special handling | No history is discarded until every member agrees on the snapshot |
+  | Bootstrapping an ensemble | An ensemble has exactly one origin, which a joiner can verify |
+  | Joining an ensemble | A peer joins only by invitation, confirmed by both keepers |
+  | Decryption keys, Key rotation | A removed peer cannot read anything written after rotation |
+  | Long Term Detached Peers | A detached peer cannot grow history unnoticed |
+  | File synchronization tools, Backup restoration | Keepers are warned when another tool writes to the engram |
+  | Removed peers: quarantine | A removed peer's edits reach the ensemble only through a keeper |
+
+- [ ] **F34. Seven open questions remain in 01.** Two are pure threat-model
+  questions; the other five are N74–N78. Four protocol questions moved to 06.
+- [ ] **F36. Accepted risks are scattered.** Clock drag, a keeper removing
+  another, a fake ensemble, and legal access to metadata are each accepted in
+  their own section. Non-goals is the place to list them together.
+- [ ] **F44. The blind-peer metadata list mixes two needs.** The list at
+  01:529 holds what the service needs (account IDs, for billing) and what a
+  blind peer needs. Marking each item "blind peer", "service" or both answers
+  half of the question.
+- [ ] **F46. Blind peers sync with each other, but no document says so.**
+  Decided 2026-12-03 (D2), and drawn as "Member Peer" in the Blind Peer and
+  Hosted Sync Service diagrams. The README glossary's **Blind peer** entry
+  (`README:162`) now reads: "a peer that receives, stores, and passes on
+  history it cannot read. It cannot check what it carries. …" Add a sentence
+  there, such as: "Blind peers sync with any member, including other blind
+  peers, for example a NAS blind peer and the hosted service."
+
+- [ ] **F47. Data lifetimes and recipients.** From the Codex review; extends
+  F44 and the parked LINDDUN work. For each item of data: its purpose, who
+  receives it (service, blind peer, other members, network, backup, email or
+  alert providers), how long it's kept, and how it's deleted. Keeping
+  membership forever and restoring backups can keep identifying data after
+  an account is deleted.
+
+### Housekeeping
+
+- [ ] **F45.** Scope (01:265): "built as a blind peer". The service runs blind
+  peers (README:195); it isn't one.
+
+## Protocol design (06)
+
+Entries here concern [06-brainframe-protocol.md](06-brainframe-protocol.md):
+how BrainFrame defends, in the material moved from the threat model.
+
+### Decisions still to make
+
+- [ ] **N61. Conflict records are used but not defined.** Add them to the record
+  types (`06:53`), and say who may raise one and whether blind peers carry them.
+- [ ] **N62. Promoting a blind peer.** "Changing membership type" (`06:405`)
+  covers downgrades only. A blind peer made reading or writing needs the keys.
+- [ ] **N65. crdt_lf drops a peer's clock on partial pruning.** Importing a
+  snapshot older than local history under-reports that peer's version
+  (`dag/graph.dart:133`). Never import an older snapshot; report it upstream.
+- [ ] **N67. What a blind peer stores** (carried over from N63). Still
+  undocumented: which encrypted items a blind peer keeps (whole files, edits
+  since the last snapshot, a snapshot for joiners) and when it drops each.
+- [ ] **N68. The agreement record needs defining.** "Snapshots require special
+  handling" (`06:381`) adds snapshot hash and agreement records. Add both to
+  the record types (`06:53`), and say who proposes a snapshot and which version
+  it covers, so every peer builds the same one. Also state that a received
+  snapshot is never imported as is: members build their own, and a joiner
+  checks one against the agreement records first.
+- [ ] **N69. Conflict records stay local, but three places send them out.**
+  `06:144` ("transmitted to the ensemble"), `06:167` ("distributed to the
+  ensemble as a"), and `06:212` ("it must generate a conflict record") predate
+  the rule in "Conflict records and agreement records" (`06:127`). Each needs
+  another record type, or a reword.
+- [ ] **N70. Only writing UI peers can resolve a conflict.** A blind peer sees
+  only ciphertext, so it can't judge content; a local-only record found by a
+  blind, headless or reading peer is never resolved. Conflict records need a
+  rethink.
+
+- [ ] **N84. What a signature covers.** From the Codex review. crdt_lf's
+  native change carries no document or ensemble ID; Codex's probe imported
+  doc-A's change into doc-B and it was accepted (not re-run by Claude).
+  Signatures, hashes and the encryption's associated data have to cover the
+  protocol version, record type, ensemble, document and its epoch, signer
+  and membership incarnation, dependencies and key ID, with canonical bytes
+  and length framing. Say whether a content hash names plaintext or
+  ciphertext. Extends T32 (see `standalone-peer-ideas.md`).
+
+The next seven, from the Codex review, are the first design decisions: the
+most serious gaps it found, all in how the protocol's rules interact over
+time.
+
+- [ ] **N89. A stale key can win after a removal.** "Key rotation process"
+  picks the key "later in the membership list DAG" and forces a fresh
+  rotation only when two rotations are at the same level. A removes R and
+  makes K1; detached B, unaware, makes K2 and sends it to R. B's longer branch
+  can win, and everyone keeps encrypting to a key R holds. Bind the active
+  key to an agreed membership state, and require a new key whenever a merged
+  history removes a recipient. Test unequal depths, not only equal ones.
+- [ ] **N90. Concurrent membership changes have no rule.** A and B remove
+  each other while apart; B adds C while A removes B; two peers give C
+  different roles. Define the outcome of each pair independent of delivery
+  order. HLC order is not evidence of causality. 01 needs the promised
+  outcome; 06 the rules.
+- [ ] **N91. A removed member's control records.** 06 "Removed peers" cuts
+  off a removed peer's edits, but not its invitations, admissions, removals
+  of others, role changes, key packages or snapshot agreements. Example: A
+  removes B; detached C accepts B's invitation of X and sends X keys; the
+  removal then reaches C. X's membership is left unresolved. Define each
+  record type's fate, and say that information already disclosed can't be
+  undone.
+- [ ] **N92. The union of removal sets can grow a removal.** 06 accepts "any
+  edit ID + content hash pair in either set". A removes B with set S;
+  detached C keeps receiving B's edits, then removes B with S plus those.
+  The union admits them. Define the cut in causal terms, when the union is
+  final, and a bounded representation (the set is largest exactly when an
+  urgent removal is needed).
+- [ ] **N93. Which roles may originate which records.** Only a writing UI
+  peer may change membership or send keys, but the record has no "UI" field
+  (N85), and reading and blind peers sign agreement records too. Write a
+  role-by-record-type table, separating relaying a record from originating
+  it.
+- [ ] **N94. The snapshot agreement doesn't bind the stored ciphertext.** 06
+  hashes the canonical plaintext; a blind peer stores ciphertext it can't
+  check. A writer can collect agreement on S, store different ciphertext, and
+  have the blind peer prune what S replaced. Bind the agreement to the
+  stored object, key epoch and length, say who decrypts and attests to it,
+  and how a joiner checks it without the pruned history. Encryption isn't
+  deterministic, so honest copies of S won't share a ciphertext hash.
+- [ ] **N95. An honest merge can exceed the note ceiling.** Two peers each add
+  5 KiB to a 120 KiB note while apart; the merge is 130 KiB (Codex's probe,
+  scaled; not re-run). The ceiling design's Sync row says sync "Cannot
+  deliver a text note over the ceiling". Define what happens to an oversized
+  merge, the same on every peer, without first building it in memory. Rendered
+  size also doesn't bound tombstones or history.
+
+The rest of the Codex review's protocol findings:
+
+- [ ] **N96. The joining transaction.** Invitations and acceptances don't
+  carry a unique invitation ID, the ensemble, the role and the membership
+  state, and the role is set after acceptance. Undefined: two invitations to
+  one peer, re-inviting after a withdrawal, an acceptance relayed to another
+  admitter, replay across invitation generations. Depends on N85's
+  secret-or-public decision.
+- [ ] **N97. Peer identity and key binding.** 06 lets a removed peer ID be
+  reused if its edit counter can continue, and doesn't say a key belongs to
+  one ID. Define key changes, collisions (one key under two IDs, a second
+  key under one ID), and which membership incarnation each signed record
+  belongs to. Extends T50.
+- [ ] **N98. Encryption beyond key length.** "At least as good as AES256"
+  says nothing about authenticated encryption or nonces. Several peers
+  encrypt with one group key at once; restores, clones and retries can reuse
+  a nonce. Require a standard AEAD with a nonce rule that survives those,
+  authenticate chunk order and completeness, and keep signing and encryption
+  keys separate.
+- [ ] **N99. A signed record is not a live connection.** Anyone can replay a
+  member's public signed record; it doesn't prove the sender holds the key.
+  Inventories, missing-record requests, refusals, key requests and address
+  updates aren't signed records at all. Define proof of possession bound to
+  both ends, the ensemble and the session, and authorize each request.
+  Certificate and token checks need a clock, which 01 "Clocks cannot be
+  trusted" rules out and a Pi may lack; turning the checks off to connect
+  would be a bypass.
+- [ ] **N100. Recovering from a stolen private key.** Rotating the symmetric
+  key doesn't help while new keys are still wrapped to the stolen public key.
+  Define replacing signing and encryption keys, how long old keys are kept,
+  and algorithm migration. Pairs with N87.
+- [ ] **N101. The snapshot agreement names one checkpoint.** Extends N68.
+  Signatures must name the document, conversion epoch, exact causal
+  frontier, prior checkpoint, format, and the membership view whose signers
+  are required, or old agreements and ones collected under different
+  memberships can be combined. Test a join or removal during collection.
+- [ ] **N102. Agreement is not durable recovery.** A peer can agree before its
+  snapshot and key are on disk; a blind peer can acknowledge without keeping.
+  Define persist-before-acknowledge and snapshot-before-prune, and whether
+  an ensemble of only blind peers is allowed (it can never make a new
+  snapshot).
+- [ ] **N103. Pruning removes evidence.** 06 drops removal sets after a
+  snapshot because old edits have "no valid place in the DAG", but a
+  snapshot keeps IDs and version vectors. Define what replaces the pruned
+  evidence, so a restored peer or joiner makes the same decisions, and how
+  long the permanent rejection list on rejoin is kept.
+- [ ] **N104. Quarantine and conflicts as one system.** Extends N61, N69 and
+  N70. Causal dependencies, anchors and meaning differ; quarantining every
+  descendant captures most honest later work. Define what is removed, what
+  stays viewable, who resolves it on a peer with no UI, and make an approval
+  refer to a fixed set of edits on a known base.
+- [ ] **N105. Validation before crdt_lf.** `importChanges` skips failures and
+  filters by version vector; `saveChange` uses `INSERT OR REPLACE`. Codex's
+  probe gave two peers one edit ID with different content: each imported
+  nothing and they stayed different (not re-run).
+  `import_causal_readiness_test` shows missing-parent changes are dropped,
+  not buffered. Define an admission layer that checks author, signature,
+  handler, ID ownership, dependencies, immutable ID-to-content and size
+  before import, and keeps rejected, pending, duplicate and applied
+  distinct. Extends T25, T26 and T32.
+- [ ] **N106. A binary's record is not its bytes.** `BlobDocument` stores only
+  a digest and size; the bytes travel separately (#67). A winning record can
+  name bytes no honest peer has. Define chunk manifests, completeness
+  checks, and keeping the winning, losing and in-flight versions.
+- [ ] **N107. Crash recovery across stores.** See T49's correction. Define
+  the order and recovery of each multi-store change (removal plus rotation,
+  snapshot plus pruning, conversion plus catalog and identity map), so a
+  crash or full disk never leaves a state that assumes a missing record,
+  key or object exists.
+- [ ] **N108. Budgets beyond payload size.** Also: membership, invitation and
+  key churn, removal and rejection sets, dependency fan-out and depth,
+  version-vector size, unknown-key queues, chunk reassembly, slow handshakes,
+  outstanding requests, retries and temp files. Set budgets per connection,
+  peer, ensemble and process, with admission before allocation. Rejecting
+  differently on different hardware must not split accepted history.
+- [ ] **N109. Plaintext hashes leak content.** A hash of a short or guessable
+  note lets anyone holding it test guesses offline, and equal hashes link
+  content across ensembles. ULIDs carry a creation time. Classify each
+  exposed hash and ID, and use a keyed construction where observers needn't
+  verify plaintext.
+- [ ] **N110. Adversarial tests for 06.** The Codex review's minimum set:
+  - membership: remove/remove, remove/add, role/remove, a removed
+    approver's descendants, remove and rejoin, old keys and clones;
+  - keys: unequal-depth stale rotation, an unavailable winner, a bad
+    recipient package, rollback and nonce reuse;
+  - joining and sessions: wrong ensemble, role or invitation generation;
+    withdraw and reissue; replayed handshakes; cross-document substitution;
+  - snapshots and conversion: mixed agreements, a bad encrypted snapshot, a
+    missing object, a join during pruning, conversion racing edits;
+  - admission: missing parents, cycles, forged authors or element IDs, a
+    reused ID with new content, a merged oversized note;
+  - files: case and normalization collisions, `./.brainframe` aliases,
+    symlinked parents, missing chunks, rename/delete/recreate;
+  - exhaustion and crashes: slow pre-auth work, control-record churn, a full
+    disk during removal or pruning, a crash at every step.
+
+### Housekeeping
+
+- [ ] **F11.** `06:200`: "making this edits" ("these").
+- [ ] **F12.** `06:261`: "link back to the previous edit" should be "to each
+  edit it builds on".
+- [ ] **F25. Glossary gaps.** The README glossary lacks conflict record,
+  quarantine, bootstrapping record, invitation, fingerprint, and symmetric key,
+  all used in the protocol document.
+- [ ] **F27.** `06:538`: "must not accept an invitation from the peer" should be
+  "an invitation acceptance from".
+- [ ] **F31. "Read only" wording.** `06:38` heading, `06:117`, `06:429`, and
+  `06:461` say "read only"; the glossary term is **reading peer**.
+- [ ] **F33. Sort the moved material further.** Everything moved to 06 for now,
+  but some of it is not wire protocol. Key generation, storage, and rotation
+  could become a key-management document shared with encryption (#66, #69).
+  Detached-peer reminders, file-sync and backup warnings, and quarantine
+  handling describe BrainFrame's behaviour, and fit the [sync
+  design](07-sync-design.md).

@@ -12,8 +12,7 @@ status, and the threat sentence. A bullet can also be marked:
 - `→ out of scope: …`: with the line of Scope that excludes it
 
 Every status is a proposal. "Mitigated" is used only where 01 or 06 already
-says how. "Drafted" means an entry in the Spoofing worksheet that you have not
-reviewed yet.
+says how.
 
 ## Ideas
 
@@ -38,8 +37,8 @@ reviewed yet.
     Files, where File Scan signs them as the keeper's edits and sends them to
     every member (A1). Open: nothing checks a restored file against what was
     backed up.
-  - The impersonation side is the Cloud Backup row of the Spoofing worksheet
-    (Drafted).
+  - The impersonation side is T8, "Taken-over cloud account reads or deletes
+    backups".
 - Discovery broadcasts the device name and peer ID to the whole network.
   - **→ I · "Discovery, Broadcast"** (Low, Open): anyone on the local network
     reads the device name and peer ID, through "Discovery, Broadcast", by
@@ -63,8 +62,8 @@ reviewed yet.
       the private and symmetric keys, causing every engram the peer belongs to
       to be readable, and the peer to be impersonated from another machine
       (A1–A9). Breaks AS9.
-    - The impersonation side is the Peer row of the Spoofing worksheet
-      (Drafted).
+    - The impersonation side is T6, "Malware steals the peer's private
+      key".
   - changing encryption keys to ones controlled by an attacker
     - **→ T · Encryption Keys** (High, accepted, NG3): Other Applications
       replaces the peer's keys with ones the attacker knows, causing future
@@ -228,9 +227,8 @@ reviewed yet.
     peer ID (06 "Backup restoration").
 - A restored backup, bringing back old membership lists and keys, can begin
   accepting edits from a peer that was removed after the backup took place.
-  - **→ already covered** by the second Member Peers entry in the Spoofing
-    worksheet (Drafted): a removed peer reaching a peer that has not yet
-    received the removal. A restored peer is one way to become that peer. The
+  - **→ already covered** by T10, "Removed peer reaches a peer that has not
+    seen its removal". A restored peer is one way to become that peer. The
     entry should name restore as a route; I'll add it when importing.
 - A member sends a large volume of valid (cheap) edits that fill the disk. Not
   the same as edits too costly to apply: Think of thousands of files at exactly
@@ -252,7 +250,7 @@ reviewed yet.
   - **→ not a Spoofing threat**: pairing codes are public key fingerprints,
     meant to be compared, not kept secret. A copy doesn't help without the
     private key (AS9, AS2). Substituting the attacker's own fingerprint is the
-    hijacked-channel entry on the Joining Peer row (Drafted).
+    T13, "Hijacked email or chat swaps the joining fingerprint".
   - **→ I · "Documents, Warnings, Pairings"** (Low, Open): someone who sees
     the code or QR learns the ensemble ID, the peer IDs and where to connect
     (A7, A13, A15).
@@ -444,3 +442,234 @@ reviewed yet.
     locked phone reads note names or pairing codes in a notification, causing
     them to be exposed (A5, A13). Open: notifications have to say only that
     something needs attention.
+
+## Missing attackers
+
+Added 2026-12-12, after the Blind Peer review turned up attackers this diagram
+had no actor for. All are **(Suggested)**. The proposed ADV rows (ADV4 and
+ADV13 widened, a new ADV14) are N81 in `review-notes.md`, and the diagram
+changes are R6. The entries below use those proposed names.
+
+- **(Suggested)** The OS backs up BrainFrame's private files. Android Auto
+  Backup is on, because the manifest sets no `allowBackup`; iCloud backup and
+  Time Machine may do the same, so check each platform's actual policy.
+  Windows roaming profiles are not a route: `appDataSourceFor` puts app-data
+  in the non-roaming LocalAppData on purpose.
+  - **→ I · Encryption Keys** (High, Open): the OS backup service copies
+    Encryption Keys and app-data to the keeper's cloud account, causing the
+    private keys to leave the peer without anyone deciding they should, where
+    ADV1 or ADV13 can read them (A4, A1–A9). Breaks AS9. Open: the key and
+    app-data folders have to be opted out of OS backup.
+  - **→ already covered by T50** for restoring that backup onto a new device:
+    it makes a cloned peer. Add OS backup as a route when importing.
+- **(Suggested)** Another person's account on the same machine is an
+  administrator.
+  - **→ out of scope** (decided 2026-12-12): 01 "Who is out of scope?"
+    excludes "administrator access" on reading and writing peers. Worth a
+    line beside AS10 saying so.
+- **(Suggested)** Two accounts on one machine run BrainFrame on the same
+  shared engram folder.
+  - **→ S · Keeper** (Medium, Open): ADV14 pretends to be the Keeper to the
+    Peer, by writing to a shared Engram Files that "File Scan" reads, causing
+    their edits to be signed as this keeper's and sent to every member (A1).
+    No malice needed. Open: the Peer could refuse, or warn about, an engram
+    folder that other accounts can write to.
+- **(Suggested)** The other account's own peer on the same machine.
+  - **→ already covered by T16 and T60**, through "Connection Attempts". ADV14
+    needs an arrow to the Peer, or Any Network Host's description widened to
+    include it.
+- **(Suggested)** Key files readable by other accounts.
+  - **→ already covered by T48.** Add ADV14 beside ADV11 when importing.
+- **(Suggested)** The keeper's cloud provider suspends or closes the account,
+  for example after an automated policy flag.
+  - **→ D · Cloud Storage Bucket** (High, Open): ADV13 suspends or closes the
+    keeper's cloud account, causing every backup to be lost at once (A1–A9).
+    NG5 calls these backups the only way to recover. Partly mitigated by AS11
+    (backups outside BrainFrame).
+- **(Suggested)** The cloud provider reads the backups.
+  - **→ already covered by T35.** Add ADV13 as its adversary when importing.
+- **(Suggested)** Someone uses an unlocked device for a while and hands it
+  back: a family member, a borrower, a repair shop.
+  - **→ S · Keeper** (High, Open): ADV4 pretends to be the Keeper to the Peer,
+    through "Edits, Commands, Pairing", by pairing a device of their own or
+    changing the backup target, then returning the device, causing access the
+    keeper never thinks to revoke (A1–A9). Differs from T2 and T46: there is
+    no theft to notice. Open: new pairings and backup-target changes should
+    show on the keeper's other devices (T59).
+- **(Suggested)** A device is sold or recycled without being removed from the
+  ensemble.
+  - **→ S · Peer** (High, Open): ADV4, as the new owner, pretends to be the
+    Peer to Member Peers, through "Records Out", using the keys left on the
+    device, causing ongoing access to the engram (A1–A9). Open: there is no
+    "leave this ensemble" step for retiring a device, and Housekeeping's
+    "clean up" deletes local data without removing the peer from the
+    ensemble.
+
+## Corrections to imported threats
+
+From the Codex review of 2026-12-12; Claude checked each in the source and
+agrees. Each bullet names the threat and what's wrong; the **→** line is the
+proposed replacement. Nothing is changed in the JSON until you approve.
+
+- T10, "Removed peer reaches a peer that has not seen its removal", is marked
+  Mitigated, but rejecting the edits later doesn't undo what the detached
+  peer already sent the removed peer.
+  - **→ S · Member Peers** (Medium, Open): description unchanged, plus "A peer
+    restored from an old backup is one way to become that peer". Mitigation:
+    "Partly mitigated: every peer rejects edits outside the removal record's
+    set once it arrives (06, Removed peers). Open: new edits and keys the
+    detached peer sent before then stay sent; see N87 in `review-notes.md`."
+- T14, "Withdrawn invitee joins through a peer that missed the withdrawal",
+  has the same problem.
+  - **→ S · Joining Peer** (Medium, Open): mitigation "Partly mitigated: every
+    peer rejects its records once the withdrawal arrives (06, joining). Open:
+    whatever it was sent before then stays sent."
+- T32, "Replay of old signed records", covers replay in time but not
+  substitution across documents or ensembles. crdt_lf's native change carries
+  no document or ensemble ID; Codex's probe imported doc-A's change into
+  doc-B and it was accepted (not re-run by Claude).
+  - **→ T · "Records In"** (High, Open): add to the description "or a valid
+    record from another document or ensemble, which the library accepts
+    because the change names neither". Mitigation adds: "Open: what a
+    signature covers has to include the ensemble, document, record type, and
+    the signer's membership; see N84."
+- T35, "Cloud backups are readable in the bucket", says the backups include
+  the edit history. Cloud Backup reads only Engram Files and .brainframe; the
+  history is in app-data. 01 "Backup restoration" says a keeper's own wider
+  restore "could also include the third data location".
+  - **→ I · Cloud Storage Bucket** (High, NotApplicable): "…causing the whole
+    engram and .brainframe to be exposed (A1–A9)." Adversary becomes "ADV1,
+    or ADV13 as the keeper's cloud provider" once N81 is settled.
+- T37, "Restored backup brings back old membership or keys", is Mitigated,
+  but 01 "Backup restoration" only says "If BrainFrame is able to detect that
+  such a file restore has occurred, it should warn". Nothing detects it yet.
+  - **→ T · .brainframe** (Medium, Open): mitigation "Open: nothing detects a
+    restore yet. Once detected, the keeper is warned and offered to rejoin as
+    a new peer (01 "Backup restoration") and to remove the old peer ID (06
+    "Backup restoration")."
+- T42, "Path traversal writes outside the engram", misses an alias that gets
+  into .brainframe: `./.brainframe/x` passes `_refuseMarker`, which checks the
+  raw prefix, and `_resolve`, which only rejects `..`. It also doesn't credit
+  the guards that exist.
+  - **→ E · Peer** (High, Open): add "or `./.brainframe/…`, which writes into
+    .brainframe" to the description. Mitigation: "Partly mitigated:
+    `FileSystemEngramStore` rejects `..` and backslashes. Open: the marker
+    check has to run on the normalized path, and the same paths can arrive
+    through Cloud Backup "Writes" on a restore."
+- T43, "File Scan follows a symlinked directory out of the engram", is wrong:
+  `FileSystemEngramStore` lists with `followLinks: false`, so File Scan never
+  enters a symlinked directory. The real gap is writing through one: Codex's
+  probe wrote `link/probe.txt` outside the engram (not re-run).
+  - **→ E · Peer** (High, Open), retitled "Writes follow a symlinked
+    directory out of the engram": a symlinked directory placed in Engram
+    Files, by a restore, a file-sync tool or Other Applications, makes a
+    record arriving through "Records In" for `link/x` write outside the
+    engram, causing the keeper's own files to be overwritten. Mitigation:
+    "Partly mitigated: File Scan doesn't follow symlinked directories, and 06
+    sends only regular files. Open: check that the real path stays inside the
+    engram before every read and write, including the time between the check
+    and the open."
+- T49, "Torn writes corrupt membership or edit history", says no
+  write-then-rename rule exists. `writeBytes` already writes a temp file and
+  renames it (`_atomicWrite`), the identity map does the same, and SQLite has
+  transactions.
+  - **→ T · app-data** (Medium, Open): mitigation "Single files and SQLite
+    writes are already atomic. Open: changes that span stores are not:
+    removal plus key rotation, snapshot plus pruning, a conversion plus the
+    catalog and identity map. `convertToPlainFile` deletes the document's
+    data before creating its replacement, with no transaction around both."
+- T52, "Prompt fatigue", includes pairing requests, which have no route: 06
+  "Joining" says "a joining keeper never requests an invitation via
+  BrainFrame".
+  - **→ E · Peer** (Medium, Open): "ADV7 or ADV5 floods the Keeper with
+    quarantined edits or conflict prompts, through "Documents, Warnings,
+    Pairings", causing the keeper to accept edits without reading them
+    (A18)."
+- T54, "Accepting quarantined edits loses their authorship", is an accepted
+  risk on the grounds that re-signing is "the only way to keep edits". That's
+  wrong: an accepted edit can carry the removed peer's ID and signature
+  alongside this peer's.
+  - **→ R · Peer** (Low, Open): mitigation "Open: keep the original author's
+    ID and signature with the re-signed edit."
+- T56, "Cloud Backup copies a destroyed engram over good backups", relies on
+  object versioning, which doesn't help if the credential Cloud Backup holds
+  can delete versions or shorten retention.
+  - **→ T · Cloud Storage Bucket** (High, Open): mitigation "Object versioning
+    helps only if the credential that writes the backups cannot delete
+    versions or shorten retention. Restore has to offer older versions." See
+    N83 in `review-notes.md` on whether Cloud Backup is the AS11 backup.
+- T59, "Keeper actions are not logged", says nothing records which peer made
+  a change. Membership records already carry the approving peer's ID and
+  signature (06 "Read Only Membership").
+  - **→ R · Peer** (Medium, Open): "A keeper, or ADV4 acting as one, accepts
+    quarantined edits or changes the backup target, and the keeper's other
+    devices are never told, causing the change to go unnoticed (A7, A18).
+    Membership changes are already signed by the approving peer." Mitigation
+    unchanged.
+
+## Codex review
+
+New threats from the Codex review of 2026-12-12, each one agreed by Codex and
+Claude to be a distinct attack on this diagram. All are **(Codex)**: yours to
+keep, change or delete.
+
+- **(Codex)** A peer that joins can read history from before it joined,
+  including deleted text, because it gets the old keys (06 "Joining", "What a
+  decryption key is", "Key rotation process").
+  - **→ I · "Missing Records"** (Medium, Open): a newly admitted readable peer
+    receives, through "Missing Records" (Peer → Joining Peer), every edit
+    since the last snapshot and the keys to read them, causing text deleted
+    before it joined to be exposed (A1, A4). Your call: what a new member may
+    read (N85).
+- **(Codex)** Converting a note to a plain file deletes its history with no
+  snapshot agreement (`docs/design/note-size-ceiling.md`, Decisions 3–4;
+  `convertToPlainFile` calls `deleteDocumentData`).
+  - **→ T · app-data** (Medium, Open): ADV5, or an honest writing peer,
+    converts a text note to a plain file, and every other peer follows
+    without asking, through "Records In", causing the note's edit history and
+    other peers' unsynced edits to it to be deleted (A1, A4). 06's rule that
+    history goes only after every readable peer agrees to a snapshot doesn't
+    cover this route. Your call: accept the loss (N86).
+- **(Codex)** The identity map in .brainframe is read as unsigned SQLite rows,
+  and `mergeIdentity` settles peer and clock claims with no membership check.
+  - **→ T · .brainframe** (Medium, Open): File Sync Tools, or anyone who can
+    write .brainframe through them, writes identity-map rows claiming any
+    peer, causing the Peer to adopt, retire or convert notes on that claim
+    (A1). Your call: whether NG1 covers this; if it does, NotApplicable, with
+    a line in 01 saying so (N85).
+- **(Codex)** Two honest edits can merge into a note over the 128 KiB ceiling.
+  A 120 KiB note gets 5 KiB added on each of two peers while apart: both are
+  125 KiB, the merge is 130 KiB. The ceiling design's Sync row says sync
+  "Cannot deliver a text note over the ceiling".
+  - **→ D · Peer** (High, Open): two members, or ADV5 on purpose, each add
+    text to the same note while apart, through "Records In", causing the
+    merged note to exceed the ceiling, and on a Pi the memory budget (A1). No
+    adversary needed. Open: no rule says what happens to a merge over the
+    ceiling.
+- **(Codex)** Two file names that differ only by case, Unicode normalization
+  or a trailing dot or space are different notes on Linux but one file on
+  macOS or Windows.
+  - **→ T · Engram Files** (High, Open): a member creates `A.md` and `a.md`,
+    through "Records In", causing one note to overwrite the other on a
+    case-insensitive filesystem (A1, A5). No adversary needed. Differs from
+    T42: nothing leaves the engram. Your call: if your notes on filename
+    collisions exist somewhere, point this entry at them (Claude and Codex
+    didn't find any in 01, 06, 07 or docs/).
+- **(Codex)** An address the Peer is given can point at its own network: a
+  discovery reply or an invitation's "where to connect" naming loopback, a
+  LAN-only service or a cloud metadata address.
+  - **→ E · Peer** (Medium, Open): ADV10, through "Connection Attempts", or a
+    hijacked invitation, through "Edits, Commands, Pairing", gives the Peer an
+    address pointing at a service on the keeper's own network, causing the
+    Peer to connect there on the attacker's behalf. Open: LAN peers are
+    wanted, so "block private addresses" isn't the answer; which addresses a
+    peer will connect to, and from what source, needs defining.
+- **(Codex)** A compromised reading peer signs a record it isn't allowed to
+  issue. 06 "Read Only Membership" records only reading, writing or blind, so
+  "UI peer" isn't in the record, and a writing headless peer can sign the
+  same membership record as a UI peer.
+  - **→ E · Peer** (High, Open): a reading peer, or a writing headless peer,
+    sends a membership or key record through "Records In", which the Peer
+    accepts because its signature is valid, causing members to be added or
+    removed by a peer not allowed to (A7). Needs a new ADV (N88). Your call:
+    whether "UI peer" is a real permission or a convention (N85).

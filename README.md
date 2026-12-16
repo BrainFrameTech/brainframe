@@ -73,7 +73,14 @@ engram cannot appear in a capture.
 Contributions flow through the worktree → branch → pull request workflow
 described in `.claude/rules/git-workflow.md`.
 
-On Debian or Ubuntu, the dev environment is an Ansible playbook,
+Builds and setup are driven by the [`Makefile`](Makefile). Run `make` to list
+its targets: a release and a debug build for each platform, machine setup, and
+`make run`, which starts the Linux debug build on the test engram. Linux and
+Raspberry Pi builds produce an AppImage, Windows an `.exe`, and Android an
+`.apk`. The Windows `.exe` needs the files built beside it, so copy its whole
+folder.
+
+On Debian or Ubuntu, `make setup` runs an Ansible playbook,
 `ansible/dev-environment.yml`. It installs the system packages (Flutter's Linux
 build dependencies, AppImage packaging, and the `tool/appshot.sh` visual
 verification stack), the user-level tooling (uv, pre-commit, markdownlint-cli2,
@@ -82,22 +89,18 @@ coverde), wires the git hooks, and adds the tool directories to your PATH in
 does not install it. Then, from the repo root:
 
 ```bash
-sudo apt install ansible
-ansible-playbook -K -i localhost, ansible/dev-environment.yml
+sudo apt install ansible make
+make setup
 ```
 
-To build for a Raspberry Pi with no desktop, run a second playbook as well. It
+To build for a Raspberry Pi with no desktop, run `make setup-pi` as well. It
 sets up cross-compilation on x86-64, or native tools on a 64-bit Raspberry Pi
 OS, and installs the pinned Flutter if it is missing (see
-[docs/appimage.md](docs/appimage.md#setting-up-the-build-machine)):
+[docs/appimage.md](docs/appimage.md#setting-up-the-build-machine)).
 
-```bash
-ansible-playbook -K -i localhost, ansible/flutter-pi.yml
-```
-
-`scripts/install.sh` runs the first playbook. Add `--check` to any of these to validate
-without changing anything. macOS is not covered yet. On Windows, run
-`scripts/install.ps1` (add `-Check` to validate only).
+`make setup-check` and `make setup-pi-check` validate without changing anything.
+macOS is not covered yet. On Windows, run `scripts/install.ps1` (add `-Check` to
+validate only), and run `make` from Git Bash.
 
 On Windows, PowerShell's default execution policy blocks unsigned scripts. Run
 the installer once with a bypass:

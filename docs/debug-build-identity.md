@@ -97,6 +97,8 @@ cohesive dark icon. Desktop/Windows show the artwork square and unmasked, so
 they need none of this. If the badge is ever moved out of the corner, the inset
 can drop back toward the release icon's 16%.
 
-**Linux** has no in-toolchain launcher-icon mechanism (the release config skips
-it too); when `.desktop`/window-icon packaging is added, key the debug icon off
-`CMAKE_BUILD_TYPE` the same way the app ID is.
+**Linux** has no in-toolchain launcher-icon mechanism, so its icon is chosen when
+the AppImage is packaged. The Makefile's `-debug` targets use
+`linux/packaging/brainframe-dev-512.png` (made by `tool/gen_packaging_icon.py`)
+and give the embedded `.desktop` file the `.debug` ID as its name and
+`StartupWMClass`, so a desktop keeps the two builds' entries apart.

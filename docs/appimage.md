@@ -2,10 +2,10 @@
 
 BrainFrame ships on Linux as an [AppImage][appimage] — a single executable
 file that runs on most desktop distributions with no install step. It is built
-by [`tool/appimage/build-appimage.sh`](../tool/appimage/build-appimage.sh),
-locally or from the tag-triggered [`release`](../.github/workflows/release.yml)
-workflow. A Pi with no desktop environment gets a different AppImage, built
-around flutter-pi — see [below](#raspberry-pi-without-a-desktop-flutter-pi).
+by the `linux-release` target of the [`Makefile`](../Makefile), locally or from
+the tag-triggered [`release`](../.github/workflows/release.yml) workflow. A Pi
+with no desktop environment gets a different AppImage, built around flutter-pi
+— see [below](#raspberry-pi-without-a-desktop-flutter-pi).
 
 ## The FUSE 2 vs FUSE 3 problem (and how we avoid it)
 
@@ -23,7 +23,7 @@ the user manually installs `libfuse2`. We sidestep this at both ends:
   with no `libfuse2` install required.
 - **Build time — `APPIMAGE_EXTRACT_AND_RUN=1`.** The build tools (`linuxdeploy`,
   `appimagetool`) are themselves AppImages, so running them would also want
-  FUSE. The script exports `APPIMAGE_EXTRACT_AND_RUN=1`, which makes them
+  FUSE. The Makefile sets `APPIMAGE_EXTRACT_AND_RUN=1`, which makes them
   self-extract instead of mounting. No FUSE of either version is needed to
   *build* — on a GitHub runner or on a dev box mid-upgrade from 24.04 to 26.04.
 
@@ -37,35 +37,31 @@ AppImage still runs with the universal fallback:
 ## Building locally
 
 ```bash
-flutter build linux --release
-tool/appimage/build-appimage.sh
+make linux-release   # → build/appimage/BrainFrame-<version>-x86_64.AppImage
+make linux-debug     # → build/appimage/BrainFrame-<version>-x86_64-debug.AppImage
 ```
 
-The script prints the path of the finished `.AppImage` (under `build/appimage/`)
-as its only stdout line; all logging goes to stderr. It needs `curl`,
-`patchelf`, `file`, and `desktop-file-utils` on `PATH`:
+Each runs `flutter build linux` and packages the result. The debug image has the
+debug build's app ID and icon (see
+[debug-build-identity.md](debug-build-identity.md)), so it can be installed
+beside the release one. Packaging needs `curl`, `patchelf`, `file` and
+`desktop-file-utils`, which `make setup` installs.
 
-```bash
-sudo apt install patchelf desktop-file-utils file
-```
-
-The dev-environment playbook (`ansible/dev-environment.yml`) installs them too.
+`make` on its own lists every target, and the top of the Makefile describes the
+variables they take.
 
 ## Raspberry Pi (aarch64)
 
-The same script produces the AppImage for a Raspberry Pi — one **aarch64**
+The same targets produce the AppImage for a Raspberry Pi — one **aarch64**
 build serves every ARMv8 Pi (3, 4, 5). Two things follow from how it is made:
 
 - **It is built on the Pi.** Flutter does not cross-compile Linux desktop
   bundles, and `linuxdeploy`/`appimagetool` are native binaries, so the build
-  runs on an aarch64 host. `--arch` defaults to the host's architecture
-  (`uname -m`), and the script refuses a mismatch up front rather than letting
-  it surface later as an `Exec format error`. A Pi 4 with the Flutter Linux
-  toolchain installed is the intended build box; the same two commands apply:
+  runs on an aarch64 host and is always for that host's architecture. A Pi 4
+  with the Flutter Linux toolchain installed is the intended build box:
 
   ```bash
-  flutter build linux --release
-  tool/appimage/build-appimage.sh      # → build/appimage/BrainFrame-<version>-aarch64.AppImage
+  make linux-release   # → build/appimage/BrainFrame-<version>-aarch64.AppImage
   ```
 
 - **The Pi must run a 64-bit OS.** Flutter has no 32-bit ARM (`armhf`) Linux
@@ -94,8 +90,6 @@ its own embedder — see
 [docs/design/eink-embedder.md](design/eink-embedder.md). Everything below this
 line is still worth having, because all of it lives above the presentation
 layer and carries over unchanged.
-[`tool/appimage/build-flutterpi-appimage.sh`](../tool/appimage/build-flutterpi-appimage.sh)
-packages that.
 
 ### Setting up the build machine
 
@@ -103,19 +97,21 @@ One playbook prepares either kind of machine, an x86-64 Debian/Ubuntu desktop
 or a Pi running the **64-bit** Raspberry Pi OS:
 
 ```bash
-ansible-playbook -K -i localhost, ansible/flutter-pi.yml
+make setup-pi
 ```
 
-It downloads only what is missing. Add `--check` to list that first, with the
-size of any apt download. The options, including `pi_cpu` and `build_now`, are
-described at the top of [the playbook](../ansible/flutter-pi.yml).
+It downloads only what is missing. `make setup-pi-check` lists that first, with
+the size of any apt download. The options are described at the top of
+[the playbook](../ansible/flutter-pi.yml); pass them as
+`ARGS="-e name=value"`.
 
 - **On x86-64** it sets up the cross toolchain described under
   [The text-input corruption](#the-text-input-corruption), cached in `build/`.
-  Each git worktree has its own `build/`, so pass
-  `-e project_dir=<main checkout>` to reuse one set of downloads.
+  Each git worktree has its own `build/`, so set
+  `CACHE_DIR=<main checkout>/build` to reuse one set of downloads. That shares
+  the patched flutter-pi too, which is rebuilt whenever the patches differ.
 - **On a Pi** it installs clang and the `-dev` packages flutter-pi links, and
-  `build-flutter-pi.sh` compiles against those with no sysroot. A 32-bit OS is
+  the Makefile compiles against those with no sysroot. A 32-bit OS is
   refused: Flutter has no SDK for a 32-bit ARM host. Compiling needs far more
   memory than running, so a 512 MB board should be given an AppImage built
   elsewhere. The native path has not been run on a real Pi yet.
@@ -125,21 +121,29 @@ debug symbols, over 1 GB in all. A build fetches the one it needs, under 20 MB.
 
 ### Building
 
-Its input is a [`flutterpi_tool`][flutterpi_tool] bundle:
-
 ```bash
-flutterpi_tool build --arch=arm64 --cpu=pi3 --release
-tool/appimage/build-flutter-pi.sh --arch arm64 --cpu pi3
-tool/appimage/build-flutterpi-appimage.sh --arch arm64 --cpu pi3
-#   → build/appimage/BrainFrame-<version>-flutterpi-pi3-64.AppImage
+make pi3-release   # Pi 3 and Zero 2 W
+make pi4-release
+make pi5-release
+make pi-release    # any 64-bit Pi, with an engine tuned for none of them
+make pi-debug      # any 64-bit Pi
+#   → build/appimage/BrainFrame-<version>-flutterpi-<target>.AppImage
 ```
 
-The second line builds a **patched flutter-pi**, which the third picks up
-automatically. The stock one corrupts every text field — see
+Each runs [`flutterpi_tool`][flutterpi_tool] to build the app, then packages its
+bundle with a **patched flutter-pi**, which is built first if it is missing or
+out of date. The stock one corrupts every text field — see
 [The text-input corruption](#the-text-input-corruption) — and shows nothing
 on an emulated Pi — see [Emulated Pis](#emulated-pis) — so the AppImage
 does not ship it. Everything happens on the development machine and needs
-no root; `build-flutter-pi.sh --clean` starts over if a build goes wrong.
+no root; `make clean-flutter-pi` starts over if a build goes wrong.
+
+The target name (`pi3-64`, `pi4-64`, `aarch64-generic`, …) is in the file name
+because it says which **engine tuning** is inside: an engine tuned for a Pi 3 is
+not expected to run on a Pi 4, or vice versa. There is no tuned debug engine, so
+`pi3-debug`, `pi4-debug` and `pi5-debug` all build the `pi-debug` image. A debug
+image compiles the app as it runs, so expect a slow start and far more memory
+use than a release; it has not been run on a real Pi yet.
 
 Two things about activating `flutterpi_tool`, both learned the hard way. The
 playbook handles them, and pins the version:
@@ -163,14 +167,6 @@ playbook handles them, and pins the version:
 
   Re-activate after every Flutter upgrade either way; a stale snapshot fails
   the same way.
-
-`--arch`/`--cpu` take `flutterpi_tool`'s own spellings and default to
-`arm64`/`pi3`; the script finds the bundle at `build/flutter-pi/<target>` from
-them (`pi3-64`, `pi4-64`, `aarch64-generic`, …), or take `--bundle DIR`. The
-target name is kept in the file name because it says which **engine tuning**
-is inside: `flutterpi_tool` builds an engine tuned for the CPU you name, and
-one tuned for a Pi 3 is not expected to run on a Pi 4, or vice versa. A
-`--cpu=generic` build runs on any Pi of that architecture.
 
 ### Why this one builds on the desktop
 
@@ -199,11 +195,11 @@ neither of which is bundled:
 
 With nothing to bundle, the only native tool left is `appimagetool`, which
 only packs a squashfs and takes the target architecture from `$ARCH`. So the
-script fetches `appimagetool` for the **host** and the static runtime for the
+Makefile fetches `appimagetool` for the **host** and the static runtime for the
 **target**, and an x86_64 desktop produces a valid aarch64 AppImage. The
 `flutterpi_tool` bundle is copied under `usr/lib/brainframe/` **whole and
 untouched**: flutter-pi looks for `libflutter_engine.so` beside the assets it
-is handed. The script refuses a bundle whose manifest does not list
+is handed. The build refuses a bundle whose manifest does not list
 `libsqlite3.so` — that is the native-asset step not having run, and the
 failure it would ship is the silent one described under
 [How it works](#how-it-works).
@@ -260,8 +256,8 @@ producing the input.
 [`patches/0001-decode-json-string-escapes.patch`](../tool/appimage/patches/0001-decode-json-string-escapes.patch)
 decodes the escapes in place — decoding only ever shortens, so it fits over
 the token it came from and the zero-copy pointer stays valid — and fixes the
-quote. `build-flutter-pi.sh` applies it to a pinned upstream tag and
-cross-builds the result:
+quote. The Makefile applies it to a pinned upstream tag and cross-builds the
+result:
 
 - **No root, no new packages.** clang is already required for Flutter's Linux
   desktop toolchain and is a cross-compiler; it only lacks a target assembler
@@ -277,8 +273,8 @@ cross-builds the result:
   `$FLUTTER_ROOT/bin/cache/flutter-pi.stamp`; if it moves, set
   `FLUTTER_PI_TAG` and expect the patches to need rebasing.
 
-`FLUTTER_PI_BINARY=` (empty) reverts to the bundle's stock binary, for
-confirming that a bug is ours and not the patch's.
+`make pi3-release FLUTTER_PI_BINARY=` (empty) keeps the bundle's stock binary,
+for confirming that a bug is ours and not the patch's.
 
 ### Emulated Pis
 
@@ -432,7 +428,7 @@ WantedBy=multi-user.target
    and never globs the directory. A hook written afterwards ships in the
    AppImage and is never sourced — which is how a whole release opened every
    engram with no `metadata.db`, no scan, and no error, since a session that
-   cannot open its database comes up null. The script now checks that
+   cannot open its database comes up null. The Makefile checks that
    `AppRun` names the hook and fails the build if it does not.
 3. **Package with the static runtime.** `appimagetool --runtime-file` writes the
    final AppImage using the FUSE 2/3-safe runtime described above.
@@ -446,8 +442,8 @@ managers (AppImageLauncher, AppMan, Gear Lever, …) read that key to report an
 installed app's version, and they rename files freely, so the name proves
 nothing.
 
-`appimagetool` picks it up from the **environment**, which is why the script
-`export`s `VERSION` rather than just setting it. Miss the export and nothing
+`appimagetool` picks it up from the **environment**, which is why the Makefile
+sets `VERSION` on its command line. Leave that out and nothing
 fails: the build succeeds, the AppImage runs, the file name still carries the
 number, and the app simply shows up in every manager with no version at all.
 Check it after any change to the packaging step:
@@ -462,26 +458,17 @@ Do **not** add the version to the checked-in `.desktop` file to fix this. The
 a hand-written `X-AppImage-Version` would be a second source of truth that
 drifts from `pubspec.yaml` the first time someone bumps one and not the other.
 
-## Reusing the script
-
-Everything project-specific is a variable with a repo-derived default that an
-environment variable or flag can override: `APP_NAME`, `BIN_NAME` (read from
-`linux/CMakeLists.txt`), `APP_ID`, `VERSION` (from `pubspec.yaml`, or the tag in
-CI), `ICON`, `DESKTOP_FILE`, `ARCH` (from `uname -m`), and `OUTPUT`. Run
-`tool/appimage/build-appimage.sh --help` for the full list.
-
 ## Bumping the pinned tools
 
 `linuxdeploy`, its GTK plugin, `appimagetool`, and the runtime publish only
 rolling `continuous` releases, so the **sha256 checksum is the real pin**: if
 upstream republishes an asset, verification fails and we bump the hash on
-purpose. Both build scripts read the pins from one table in
-[`tool/appimage/common.sh`](../tool/appimage/common.sh). The pins are per
-architecture (`x86_64` and `aarch64` assets are separate uploads that move
-independently); the GTK plugin is a shell script, the same bytes everywhere,
-so it is pinned once under `any`. `linuxdeploy` and `appimagetool` run on the
-build host, so they are pinned for host architectures; the runtime is
-embedded in the result, so it is pinned for every target, `armhf` included.
+purpose. The pins are in the [`Makefile`](../Makefile), under "Pinned AppImage
+tools". They are per architecture (`x86_64` and `aarch64` assets are separate
+uploads that move independently); the GTK plugin is a shell script, the same
+bytes everywhere, so it is pinned once. `linuxdeploy` and `appimagetool` run on
+the build host, so they follow its architecture; the runtime is embedded in the
+result, so it follows the target's.
 
 **Verify before you bump.** A failed check means the bytes changed; it does not
 say *why*. Copying whatever just downloaded into the table turns the pin into
@@ -499,22 +486,15 @@ gh api repos/linuxdeploy/linuxdeploy/releases/tags/continuous \
 
 The `digest` must equal the sha256 the build printed, and `updated_at` should
 show a republish that plausibly explains the change. Only then bump the hash in
-the `SHA256` table in `common.sh`, and say in the commit what you checked. The
-other pins are worth a glance at the same time — a single moved asset is
-routine, several at once is worth a harder look.
+the Makefile, and say in the commit what you checked. The other pins are worth a
+glance at the same time — a single moved asset is routine, several at once is
+worth a harder look.
 
 Also worth knowing what this can and cannot tell you: the digest confirms your
 download matches the official asset GitHub is serving. It does **not** attest
 that the new build is trustworthy — `continuous` is a rolling tag rebuilt from
 upstream CI, so its contents change by design. That residual trust in upstream
 is inherent to pinning a rolling release, not something the checksum removes.
-
-To bootstrap a pin that does not exist yet, run once allowing an unpinned
-download and pin the printed hashes after verifying them the same way:
-
-```bash
-APPIMAGE_ALLOW_UNPINNED=1 tool/appimage/build-appimage.sh
-```
 
 [appimage]: https://appimage.org/
 [type2]: https://github.com/AppImage/type2-runtime

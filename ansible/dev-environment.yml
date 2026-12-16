@@ -3,13 +3,17 @@
 #
 # Run from the repo root:
 #
+#   make setup
+#
+# or, without make, the command it runs:
+#
 #   ansible-playbook -K -i localhost, ansible/dev-environment.yml
 #
 # -K asks for your sudo password (the package step needs it). The trailing
 # comma in `-i localhost,` makes it an inline host list rather than a file
 # name. Add --check to see what would change without changing anything; in
 # check mode the play fails at the end if anything is missing, so it doubles as
-# an "am I ready?" check. scripts/install.sh runs this same command.
+# an "am I ready?" check (`make setup-check`).
 #
 # Flutter is the one prerequisite this does not install: it is a large SDK
 # pinned in pubspec.yaml (environment.flutter), and the play stops early if
@@ -49,6 +53,7 @@
           # Base
           - git
           - curl
+          - make
           - unzip
           # Node and Python tooling (markdownlint-cli2; uv and pre-commit)
           - nodejs
@@ -60,8 +65,8 @@
           - ninja-build
           - pkg-config
           - libgtk-3-dev
-          # AppImage packaging (tool/appimage/build-appimage.sh); it downloads
-          # linuxdeploy and appimagetool itself
+          # AppImage packaging (the Makefile, which downloads linuxdeploy and
+          # appimagetool itself)
           - patchelf
           - desktop-file-utils
           - file

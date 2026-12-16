@@ -3,7 +3,9 @@
 #
 # Run from the repo root, on the machine that will do the building:
 #
-#   ansible-playbook -K -i localhost, ansible/flutter-pi.yml
+#   make setup-pi
+#
+# or, without make: ansible-playbook -K -i localhost, ansible/flutter-pi.yml
 #
 # The same command covers both kinds of machine:
 #
@@ -22,13 +24,14 @@
 # target and build mode with debug symbols (over 1 GB). A build fetches only
 # the one engine it needs (under 20 MB), on its first run.
 #
-# Options, each as `-e name=value`:
+# Options, each as `-e name=value` (with make: ARGS="-e name=value"):
 #
 #   pi_cpu=pi4        engine tuning: generic, pi3, pi4 or pi5. Default: this
 #                     Pi's own model, or pi3 when cross-building. pi3 is also
 #                     right for a Zero 2 W; generic runs on any 64-bit Pi.
-#   build_now=true    also build the AppImage, which leaves everything a later
-#                     offline build needs in the caches
+#   build_now=true    also build the AppImage (`make pi3-release` and so on),
+#                     which leaves everything a later offline build needs in
+#                     the caches
 #   project_dir=DIR   the checkout to set up (default: the one holding this
 #                     file). The downloads are cached in its build/ directory,
 #                     so from a git worktree, point this at the main checkout.
@@ -74,13 +77,14 @@
       - file
       - git
       - libc6-dev
+      - make
       - ninja-build
       - pkg-config
       - python3
       - unzip
       - xz-utils
-    # What flutter-pi links, for tool/appimage/build-flutter-pi.sh. A cross
-    # build takes these from its sysroot instead.
+    # What flutter-pi links, for `make flutter-pi`. A cross build takes these
+    # from its sysroot instead.
     packages_native:
       - libdrm-dev
       - libegl-dev
@@ -102,7 +106,7 @@
         else 'generic'
       }}
     pi_cpu: "{{ detected_cpu }}"
-    target: "{{ 'aarch64-generic' if pi_cpu == 'generic' else pi_cpu + '-64' }}"
+    make_target: "{{ 'pi' if pi_cpu == 'generic' else pi_cpu }}-release"
 
   # So later steps find a Flutter and a flutterpi_tool installed earlier in the
   # play, while a Flutter you already have on PATH still wins.
@@ -148,7 +152,7 @@
       ansible.builtin.debug:
         msg: >-
           {{ 'Native' if native else 'Cross' }} build on {{ deb_arch }}
-          {{ '(' + board.stdout + ')' if board.stdout else '' }} for {{ target }},
+          {{ '(' + board.stdout + ')' if board.stdout else '' }} for {{ pi_cpu }},
           Flutter {{ flutter_pin }}, flutterpi_tool {{ flutterpi_tool_version }}.
 
     - name: Probe memory
@@ -332,36 +336,31 @@
             and (package_map.stdout | from_json).flutterVersion | default('') == flutter_pin
           }}
 
-    # flutterpi_tool does not run this itself, so always do it before a build.
-    # It also generates the git-ignored lib/l10n/gen. --enforce-lockfile keeps
+    # This also generates the git-ignored lib/l10n/gen. --enforce-lockfile keeps
     # it from re-resolving; with every package cached it downloads nothing.
     - name: Fetch the app's packages
       ansible.builtin.command: "{{ flutter_root }}/bin/flutter pub get --enforce-lockfile"
       args:
         chdir: "{{ project_dir }}"
-      changed_when: not packages_ready
-      when: (not packages_ready or build_now | bool) and not ansible_check_mode
+      changed_when: true
+      when: not packages_ready and not ansible_check_mode
 
     # This is the step that fetches the cross sysroot and binutils, or on a Pi
     # compiles against the packages installed above. See docs/appimage.md for
     # why BrainFrame cannot use the flutter-pi that flutterpi_tool downloads.
-    # The script knows which patches and settings its last build used, so a new
-    # patch is picked up here rather than hidden by the old binary.
+    # The Makefile knows which patches and settings its last build used; -q only
+    # asks whether there is anything to do.
     - name: Check whether the patched flutter-pi is up to date
-      ansible.builtin.command: >-
-        {{ playbook_dir | dirname }}/tool/appimage/build-flutter-pi.sh
-        --project-dir {{ project_dir }} --arch arm64 --cpu {{ pi_cpu }} --check
+      ansible.builtin.command: make -C {{ project_dir }} -q flutter-pi
       register: flutter_pi_current
       changed_when: false
-      failed_when: flutter_pi_current.rc not in [0, 3]
+      failed_when: false
       check_mode: false
 
     - name: Build the patched flutter-pi
-      ansible.builtin.command: >-
-        {{ playbook_dir | dirname }}/tool/appimage/build-flutter-pi.sh
-        --project-dir {{ project_dir }} --arch arm64 --cpu {{ pi_cpu }}
+      ansible.builtin.command: make -C {{ project_dir }} flutter-pi
       changed_when: true
-      when: flutter_pi_current.rc == 3
+      when: flutter_pi_current.rc != 0
 
     # ---- 6. PATH -----------------------------------------------------------
     - name: Work out which tool directories are not on PATH
@@ -386,22 +385,14 @@
     - name: Build the AppImage
       when: build_now | bool and not ansible_check_mode
       block:
-        - name: Build the app bundle
-          ansible.builtin.command: "{{ pub_cache_bin }}/flutterpi_tool build --arch=arm64 --cpu={{ pi_cpu }} --release"
-          args:
-            chdir: "{{ project_dir }}"
-          changed_when: true
-
-        - name: Package it
-          ansible.builtin.command: >-
-            {{ playbook_dir | dirname }}/tool/appimage/build-flutterpi-appimage.sh
-            --project-dir {{ project_dir }} --arch arm64 --cpu {{ pi_cpu }}
+        - name: Run make
+          ansible.builtin.command: make -C {{ project_dir }} {{ make_target }}
           register: appimage
           changed_when: true
 
         - name: Report the AppImage
           ansible.builtin.debug:
-            msg: "Built {{ appimage.stdout }}"
+            msg: "{{ appimage.stdout_lines | select('match', 'Built build/') | last }}"
 
     # ---- summary -----------------------------------------------------------
     - name: Fail the check when the machine is not ready
@@ -414,7 +405,7 @@
             + (['Flutter ' + flutter_pin] if flutter_missing else [])
             + (['flutterpi_tool ' + flutterpi_tool_version] if not tool_ready else [])
             + (['the app packages (flutter pub get)'] if not packages_ready else [])
-            + (['the patched flutter-pi for ' + target] if flutter_pi_current.rc == 3 else [])
+            + (['the patched flutter-pi'] if flutter_pi_current.rc != 0 else [])
             + (['PATH in ~/.profile'] if profile is changed else [])
           }}
       when: ansible_check_mode and pending | length > 0
@@ -425,8 +416,6 @@
           {{
             (['Open a new login shell (or run: . ~/.profile) to pick up the PATH change.'] if profile is changed else [])
             + ['Ready. To build, from ' + project_dir + ':',
-               '  flutter pub get',
-               '  flutterpi_tool build --arch=arm64 --cpu=' + pi_cpu + ' --release',
-               '  tool/appimage/build-flutter-pi.sh --arch arm64 --cpu ' + pi_cpu,
-               '  tool/appimage/build-flutterpi-appimage.sh --arch arm64 --cpu ' + pi_cpu]
+               '  make ' + make_target,
+               'Run make on its own to list the other targets.']
           }}

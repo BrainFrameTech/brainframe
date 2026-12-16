@@ -1057,7 +1057,7 @@ road, for a host that passes no argv; unparseable args degrade to defaults.
   being careful about: step 5 fails silently if you only look at the window that
   opened. What it is really testing is that the *next* ordinary launch is
   unchanged.
-- **`./brainframe.sh` bundles the flags** for the fixture + clean-slate case and
+- **`make run` bundles the flags** for the fixture + clean-slate case and
   pins the window to appshot's 1600x1000 at scale 1, so a screen recording
   matches the captures in `tool/appshot.sh`. It is a convenience, not a
   substitute for running the flags by hand in steps 1-7.
@@ -2369,8 +2369,9 @@ the caret); the quotes becoming tabs.
 | --- | --- | --- | --- | --- | --- | --- |
 | **N/A** — the corruption is flutter-pi's JSON codec; no other platform uses it | **N/A** | **N/A** | **N/A** | **N/A** | **N/A** | ✓ — the case this was written for |
 
-- **To see the bug it fixes**, rebuild with `FLUTTER_PI_BINARY=` (empty) to
-  take the bundle's stock binary, and run steps 1–4 again: the newlines
+- **To see the bug it fixes**, rebuild with an empty
+  `FLUTTER_PI_BINARY` (`make pi3-release FLUTTER_PI_BINARY=`) to take the
+  bundle's stock binary, and run steps 1–4 again: the newlines
   become `\n`, then `\\n` on the next edit, and the caret drifts.
 - **Why it mattered:** a note left to double this way reached 8190 bytes of
   backslashes, and reconciling that against its trimmed version needed about

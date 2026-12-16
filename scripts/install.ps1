@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     The Windows counterpart to the Debian/Ubuntu playbook,
-    ansible/dev-environment.yml (which scripts/install.sh runs). Same tool
+    ansible/dev-environment.yml (which `make setup` runs). Same tool
     checks, same exit contract:
 
         scripts\install.ps1            set up the environment (install missing
@@ -255,7 +255,18 @@ if (Test-Cmd pre-commit) {
     }
 }
 
-# ---- 8. blame skips bulk reformats --------------------------------------
+# ---- 8. make (builds) ---------------------------------------------------
+# The Makefile holds the build targets. Nothing else needs it, so a missing
+# make is a warning. Run it from Git Bash, which supplies the shell it uses.
+if (Test-Cmd make) {
+    Write-Ok 'make (run it from Git Bash)'
+}
+else {
+    Write-Warn 'make not found: the Makefile build targets need it.'
+    Write-Hint 'winget install ezwinports.make   (then restart the shell)'
+}
+
+# ---- 9. blame skips bulk reformats --------------------------------------
 # .git-blame-ignore-revs lists formatting-only commits. GitHub honors it on
 # its own; local `git blame` needs this per-clone setting. A warning rather
 # than a problem: blame without it is noisier, not wrong.

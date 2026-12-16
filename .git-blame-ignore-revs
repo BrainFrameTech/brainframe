@@ -3,7 +3,7 @@
 # what and why.
 #
 # GitHub reads this file automatically. Local git reads it once told to, per
-# clone — scripts/install.sh (and install.ps1) set that up:
+# clone — `make setup` (and scripts/install.ps1) set that up:
 #
 #   git config blame.ignoreRevsFile .git-blame-ignore-revs
 #

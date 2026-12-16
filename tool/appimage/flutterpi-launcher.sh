@@ -58,19 +58,23 @@ cd "$BUNDLE"
 LD_LIBRARY_PATH="$BUNDLE${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export LD_LIBRARY_PATH
 
-# Rebuild the argument list with `--release <bundle>` in place of the first
-# `--`, or appended when there is none.
+# flutter-pi has to be told which kind of engine it is loading. Only a release
+# bundle has app.so, the compiled app; a debug one runs without the flag.
+if [ -f "$BUNDLE/app.so" ]; then MODE=--release; else MODE=; fi
+
+# Rebuild the argument list with `--release <bundle>` (or only `<bundle>`, for a
+# debug one) in place of the first `--`, or appended when there is none.
 seen=0
 for a in "$@"; do
   shift
   if [ "$seen" = 0 ] && [ "$a" = -- ]; then
-    set -- "$@" --release "$BUNDLE"
+    set -- "$@" ${MODE:+"$MODE"} "$BUNDLE"
     seen=1
   else
     set -- "$@" "$a"
   fi
 done
-[ "$seen" = 1 ] || set -- "$@" --release "$BUNDLE"
+[ "$seen" = 1 ] || set -- "$@" ${MODE:+"$MODE"} "$BUNDLE"
 
 if [ "${BRAINFRAME_CONSOLE_GUARD:-1}" = 0 ]; then
   exec "$FLUTTER_PI" "$@"

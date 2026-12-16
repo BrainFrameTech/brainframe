@@ -34,7 +34,7 @@ jobs:
       # Flutter Linux build deps + what linuxdeploy/appimagetool need. No
       # libfuse2: the build runs the AppImage tools with APPIMAGE_EXTRACT_AND_RUN
       # and the produced AppImage embeds the static type2-runtime, so neither
-      # FUSE 2 nor FUSE 3 is required here. See tool/appimage/build-appimage.sh.
+      # FUSE 2 nor FUSE 3 is required here. See docs/appimage.md.
       - name: Install build dependencies
         run: |
           sudo apt-get update
@@ -43,27 +43,22 @@ jobs:
             patchelf desktop-file-utils file
 
       - run: flutter pub get
-      - run: flutter build linux --release
 
-      # The version in the artifact name comes from the tag (v0.1.0 → 0.1.0),
-      # falling back to the pubspec version for manual/local runs.
+      # The version comes from the tag (v0.1.0 → 0.1.0), not the pubspec.
       - name: Build AppImage
-        id: appimage
-        run: |
-          APPIMAGE_PATH="$(VERSION="${GITHUB_REF_NAME#v}" tool/appimage/build-appimage.sh)"
-          echo "path=$APPIMAGE_PATH" >> "$GITHUB_OUTPUT"
+        run: make linux-release VERSION="${GITHUB_REF_NAME#v}"
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: linux-appimage
-          path: ${{ steps.appimage.outputs.path }}
+          path: build/appimage/BrainFrame-*.AppImage
           if-no-files-found: error
 
       - name: Attach to the GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: ${{ steps.appimage.outputs.path }}
+          files: build/appimage/BrainFrame-*.AppImage
           fail_on_unmatched_files: true
 
   # ───────────────────────────────────────────────────────────────────────────

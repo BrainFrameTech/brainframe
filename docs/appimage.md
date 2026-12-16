@@ -97,24 +97,51 @@ layer and carries over unchanged.
 [`tool/appimage/build-flutterpi-appimage.sh`](../tool/appimage/build-flutterpi-appimage.sh)
 packages that.
 
-Its input is a [`flutterpi_tool`][flutterpi_tool] bundle. `flutterpi_tool`
-cross-compiles from any host, so this is one command on the desktop:
+### Setting up the build machine
+
+One playbook prepares either kind of machine, an x86-64 Debian/Ubuntu desktop
+or a Pi running the **64-bit** Raspberry Pi OS:
 
 ```bash
-flutter pub global activate flutterpi_tool   # flutter, not dart: it needs the Flutter SDK
+ansible-playbook -K -i localhost, ansible/flutter-pi.yml
+```
+
+It downloads only what is missing. Add `--check` to list that first, with the
+size of any apt download. The options, including `pi_cpu` and `build_now`, are
+described at the top of [the playbook](../ansible/flutter-pi.yml).
+
+- **On x86-64** it sets up the cross toolchain described under
+  [The text-input corruption](#the-text-input-corruption), cached in `build/`.
+  Each git worktree has its own `build/`, so pass
+  `-e project_dir=<main checkout>` to reuse one set of downloads.
+- **On a Pi** it installs clang and the `-dev` packages flutter-pi links, and
+  `build-flutter-pi.sh` compiles against those with no sysroot. A 32-bit OS is
+  refused: Flutter has no SDK for a 32-bit ARM host. Compiling needs far more
+  memory than running, so a 512 MB board should be given an AppImage built
+  elsewhere. The native path has not been run on a real Pi yet.
+
+Do not run `flutterpi_tool precache`. It fetches every target's engine, with
+debug symbols, over 1 GB in all. A build fetches the one it needs, under 20 MB.
+
+### Building
+
+Its input is a [`flutterpi_tool`][flutterpi_tool] bundle:
+
+```bash
 flutterpi_tool build --arch=arm64 --cpu=pi3 --release
 tool/appimage/build-flutter-pi.sh --arch arm64 --cpu pi3
 tool/appimage/build-flutterpi-appimage.sh --arch arm64 --cpu pi3
 #   → build/appimage/BrainFrame-<version>-flutterpi-pi3-64.AppImage
 ```
 
-The third line builds a **patched flutter-pi**, which the fourth picks up
+The second line builds a **patched flutter-pi**, which the third picks up
 automatically. The stock one corrupts every text field — see
 [The text-input corruption](#the-text-input-corruption) — so the AppImage
 does not ship it. Everything happens on the development machine and needs
 no root; `build-flutter-pi.sh --clean` starts over if a build goes wrong.
 
-Two things about that activation, both learned the hard way:
+Two things about activating `flutterpi_tool`, both learned the hard way. The
+playbook handles them, and pins the version:
 
 - **`flutter pub global`, not `dart pub global`.** `flutterpi_tool` links
   Flutter's own `flutter_tools`, which `dart pub` cannot supply; the wrapper

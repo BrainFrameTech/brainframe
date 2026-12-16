@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# build-flutter-pi.sh — cross-build a patched flutter-pi for the Pi, here.
+# build-flutter-pi.sh — build a patched flutter-pi for the Pi, here: a cross
+# build on a desktop, a native one on the Pi itself.
 #
 # flutterpi_tool downloads a prebuilt flutter-pi from upstream's releases. That
 # binary corrupts every text field on the device: its JSON parser never decodes
@@ -10,20 +11,26 @@
 # caret drifts by one per newline while it happens. See docs/appimage.md
 # ("The text-input corruption") and patches/ for the fix.
 #
-# So we build our own. Everything happens on the development machine and needs
-# no root: the compiler is clang (already required for Flutter's Linux
-# toolchain), the aarch64 assembler and linker come from a binutils package
-# unpacked into a scratch directory, and the target headers and libraries come
-# from Debian .debs unpacked into a sysroot. Building against Debian's own
-# packages rather than the host's is the point — the binary then asks for the
-# glibc and SONAMEs Raspberry Pi OS actually has.
+# So we build our own. On a desktop that needs no root: the compiler is clang
+# (already required for Flutter's Linux toolchain), the aarch64 assembler and
+# linker come from a binutils package unpacked into a scratch directory, and
+# the target headers and libraries come from Debian .debs unpacked into a
+# sysroot. Building against Debian's own packages rather than the host's is the
+# point — the binary then asks for the glibc and SONAMEs Raspberry Pi OS
+# actually has.
 #
 #   tool/appimage/build-flutter-pi.sh            # → build/flutter-pi-patched/pi3-64/flutter-pi
 #   tool/appimage/build-flutterpi-appimage.sh    # picks it up automatically
 #
-# Roughly 250 MB of downloads, cached under build/flutter-pi-patched/cache, and
-# a minute of compiling. Re-running with everything cached rebuilds only the
-# source.
+# The cross build downloads its sysroot once, cached under
+# build/flutter-pi-patched/cache, then takes a minute of compiling. Re-running
+# with everything cached rebuilds only the source.
+#
+# On an arm64 host building for arm64 there is nothing to cross: the script
+# uses the system's own linker and -dev packages, and downloads only the
+# flutter-pi source. The binary then needs the glibc of the machine it was
+# built on, so build on the oldest OS release you mean to run it on.
+# ansible/flutter-pi.yml installs what either kind of build needs.
 
 set -euo pipefail
 
@@ -41,6 +48,9 @@ Options (all also settable via the matching UPPER_CASE env var):
   --arch ARCH         arm64|arm|x64                 (default: arm64)
   --cpu CPU           generic|pi3|pi4|pi5           (default: pi3)
   --suite SUITE       Debian suite for the sysroot  (default: trixie)
+  --native            Use the system's linker and -dev packages, no sysroot
+                      (default when an arm64 host builds for arm64)
+  --cross             Use the Debian sysroot        (default otherwise)
   --project-dir DIR   Repo root                     (default: repo of this script)
   --clean             Discard the work tree and sysroot first
   -h, --help          Show this help
@@ -55,12 +65,15 @@ PROJECT_DIR="${PROJECT_DIR:-$PROJECT_DIR_DEFAULT}"
 ARCH="${ARCH:-arm64}"
 CPU="${CPU:-pi3}"
 SUITE="${SUITE:-trixie}"
+NATIVE="${NATIVE:-}"   # 1 or 0; empty decides from the host, below
 CLEAN=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --arch)        ARCH="$2"; shift 2 ;;
     --cpu)         CPU="$2"; shift 2 ;;
     --suite)       SUITE="$2"; shift 2 ;;
+    --native)      NATIVE=1; shift ;;
+    --cross)       NATIVE=0; shift ;;
     --project-dir) PROJECT_DIR="$2"; shift 2 ;;
     --clean)       CLEAN=1; shift ;;
     -h|--help)     usage; exit 0 ;;
@@ -100,15 +113,27 @@ MIRROR="${DEBIAN_MIRROR:-https://deb.debian.org/debian}"
 [ "$CLEAN" = 1 ] && rm -rf "$SRC" "$SYSROOT" "$XTOOL" "$OUT_DIR"
 mkdir -p "$CACHE" "$OUT_DIR"
 
-for cmd in clang cmake ninja curl dpkg-deb python3 file; do
+command -v dpkg >/dev/null 2>&1 || die "this script needs a Debian-family host (no dpkg found)"
+# The userland's architecture, not `uname -m`: a 32-bit Raspberry Pi OS runs
+# on a 64-bit kernel.
+HOST_DEB_ARCH="$(dpkg --print-architecture)"
+if [ -z "$NATIVE" ]; then
+  NATIVE=0
+  [ "$HOST_DEB_ARCH:$DEB_ARCH" = arm64:arm64 ] && NATIVE=1
+fi
+[ "$NATIVE" = 0 ] || [ "$HOST_DEB_ARCH" = "$DEB_ARCH" ] \
+  || die "a native build for $DEB_ARCH needs an $DEB_ARCH host; this one is $HOST_DEB_ARCH"
+
+TOOLS="clang cmake ninja git file strings pkg-config"
+[ "$NATIVE" = 1 ] || TOOLS="$TOOLS curl xz dpkg-deb apt-get python3"
+for cmd in $TOOLS; do
   command -v "$cmd" >/dev/null 2>&1 \
-    || die "missing '$cmd' — install it (clang, cmake and ninja come with the Flutter Linux toolchain)"
+    || die "missing '$cmd' — ansible/flutter-pi.yml installs everything this script needs"
 done
-command -v apt-get >/dev/null 2>&1 \
-  || die "this script fetches its cross-binutils with 'apt-get download'; on a non-Debian host, supply them yourself and set XTOOL_BIN"
 
-log "==> patched flutter-pi: $FLUTTER_PI_TAG for $TARGET ($DEB_ARCH)"
+log "==> patched flutter-pi: $FLUTTER_PI_TAG for $TARGET ($DEB_ARCH, $([ "$NATIVE" = 1 ] && echo native || echo cross))"
 
+if [ "$NATIVE" = 0 ]; then
 # ── The assembler and linker ─────────────────────────────────────────────────
 # clang is a cross-compiler already; it only lacks a target assembler and
 # linker. `apt-get download` needs no root, and the package unpacks into a
@@ -144,10 +169,16 @@ libselinux1 libselinux1-dev libsepol2 libsepol-dev
 libmount1 libmount-dev libblkid1 libblkid-dev libuuid1 uuid-dev
 libxml2 libxml2-dev libicu76
 "
+# Every download lands under a temporary name and the sysroot is unpacked
+# beside its final path, so an interrupted run resumes instead of leaving
+# something truncated that the next run takes for complete.
 if [ ! -d "$SYSROOT/usr/include" ]; then
   log "    building $SUITE/$DEB_ARCH sysroot"
   IDX="$CACHE/Packages-$SUITE-$DEB_ARCH"
-  [ -s "$IDX" ] || curl -fsSL "$MIRROR/dists/$SUITE/main/binary-$DEB_ARCH/Packages.xz" | xz -dc > "$IDX"
+  if [ ! -s "$IDX" ]; then
+    curl -fsSL "$MIRROR/dists/$SUITE/main/binary-$DEB_ARCH/Packages.xz" | xz -dc > "$IDX.part"
+    mv "$IDX.part" "$IDX"
+  fi
 
   python3 - "$IDX" $SYSROOT_PKGS > "$CACHE/urls-$DEB_ARCH.txt" <<'PY'
 import sys
@@ -167,21 +198,27 @@ for path in sorted(found.values()):
     print(path)
 PY
 
-  mkdir -p "$SYSROOT"
+  rm -rf "$SYSROOT" "$SYSROOT.part"
+  mkdir -p "$SYSROOT.part"
   while read -r path; do
     deb="$CACHE/$(basename "$path")"
-    [ -s "$deb" ] || curl -fsSL "$MIRROR/$path" -o "$deb"
-    dpkg-deb -x "$deb" "$SYSROOT"
+    if [ ! -s "$deb" ]; then
+      curl -fsSL "$MIRROR/$path" -o "$deb.part"
+      mv "$deb.part" "$deb"
+    fi
+    dpkg-deb -x "$deb" "$SYSROOT.part"
   done < "$CACHE/urls-$DEB_ARCH.txt"
 
   # Debian is merged-/usr; dpkg-deb does not create the compatibility symlinks,
   # and the linker follows absolute paths out of libc.so's linker script.
-  ln -sfn usr/lib "$SYSROOT/lib"
-  ln -sfn usr/bin "$SYSROOT/bin"
+  ln -sfn usr/lib "$SYSROOT.part/lib"
+  ln -sfn usr/bin "$SYSROOT.part/bin"
+  mv "$SYSROOT.part" "$SYSROOT"
 fi
 
 GCC_DIR="$(echo "$SYSROOT"/usr/lib/gcc/"$TRIPLE"/* | tr ' ' '\n' | tail -1)"
 [ -f "$GCC_DIR/crtbeginS.o" ] || die "no crtbeginS.o under $GCC_DIR — the sysroot is missing libgcc-*-dev"
+fi   # NATIVE = 0
 
 # ── The source, patched ──────────────────────────────────────────────────────
 if [ ! -d "$SRC/.git" ]; then
@@ -200,8 +237,15 @@ done
 # ── Build ────────────────────────────────────────────────────────────────────
 # GStreamer, Vulkan and libseat are off: BrainFrame uses none of them, and
 # every one left on is a package the Pi would have to carry.
-TOOLCHAIN="$WORK/toolchain-$DEB_ARCH.cmake"
-cat > "$TOOLCHAIN" <<EOF
+# TRY_ENABLE_OPENGL=OFF makes missing EGL/GLES headers an error; the default
+# quietly builds a binary with no GPU rendering.
+if [ "$NATIVE" = 1 ]; then
+  BUILD="$SRC/build-native"
+  CMAKE_HOST_ARGS=(-DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++)
+else
+  BUILD="$SRC/build"
+  TOOLCHAIN="$WORK/toolchain-$DEB_ARCH.cmake"
+  cat > "$TOOLCHAIN" <<EOF
 set(CMAKE_SYSTEM_NAME Linux)
 set(CMAKE_SYSTEM_PROCESSOR $(case "$ARCH" in arm64) echo aarch64 ;; arm) echo arm ;; *) echo x86_64 ;; esac))
 set(CMAKE_C_COMPILER clang)
@@ -222,24 +266,29 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
 EOF
 
-export PKG_CONFIG_SYSROOT_DIR="$SYSROOT"
-export PKG_CONFIG_LIBDIR="$SYSROOT/usr/lib/$TRIPLE/pkgconfig:$SYSROOT/usr/share/pkgconfig"
-export PKG_CONFIG_PATH=""
+  export PKG_CONFIG_SYSROOT_DIR="$SYSROOT"
+  export PKG_CONFIG_LIBDIR="$SYSROOT/usr/lib/$TRIPLE/pkgconfig:$SYSROOT/usr/share/pkgconfig"
+  export PKG_CONFIG_PATH=""
+  CMAKE_HOST_ARGS=(-DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN")
+fi
 
 log "    configuring"
-cmake -S "$SRC" -B "$SRC/build" -G Ninja \
-  -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN" \
+cmake -S "$SRC" -B "$BUILD" -G Ninja \
+  "${CMAKE_HOST_ARGS[@]}" \
   -DCMAKE_BUILD_TYPE=Release \
   -DBUILD_GSTREAMER_VIDEO_PLAYER_PLUGIN=OFF \
   -DBUILD_GSTREAMER_AUDIO_PLAYER_PLUGIN=OFF \
   -DENABLE_SESSION_SWITCHING=OFF \
   -DENABLE_VULKAN=OFF \
+  -DTRY_ENABLE_OPENGL=OFF \
   -DLTO=OFF >/dev/null
 
 log "    compiling"
-ninja -C "$SRC/build" flutter-pi >/dev/null
+# ninja reports compiler errors on stdout, which here carries only the result.
+ninja -C "$BUILD" flutter-pi >"$WORK/ninja.log" 2>&1 \
+  || { cat "$WORK/ninja.log" >&2; die "flutter-pi did not compile"; }
 
-install -m 0755 "$SRC/build/flutter-pi" "$OUT_DIR/flutter-pi"
+install -m 0755 "$BUILD/flutter-pi" "$OUT_DIR/flutter-pi"
 
 # It has to be the right machine, and it must not ask for a newer glibc than
 # the Pi has. Both are silent failures on the device otherwise.

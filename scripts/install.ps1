@@ -257,13 +257,38 @@ if (Test-Cmd pre-commit) {
 
 # ---- 8. make (builds) ---------------------------------------------------
 # The Makefile holds the build targets. Nothing else needs it, so a missing
-# make is a warning. Run it from Git Bash, which supplies the shell it uses.
+# make is a warning. It needs GNU make 4: the GnuWin32 package is 3.81, too old
+# for the multi-line recipes. Run make from Git Bash, which supplies the shell.
+$MakeMinMajor = 4
+$MakeInstall = 'winget install --id ezwinports.make -e'
+
 if (Test-Cmd make) {
-    Write-Ok 'make (run it from Git Bash)'
+    $makeLine = [string](make --version 2>$null | Select-Object -First 1)   # e.g. GNU Make 4.4.1
+    if ($makeLine -match '^GNU Make (\d+)' -and [int]$Matches[1] -ge $MakeMinMajor) {
+        Write-Ok "$makeLine (run it from Git Bash)"
+    }
+    else {
+        Write-Warn "the make on PATH is not GNU make ${MakeMinMajor} or newer: $makeLine"
+        Write-Hint "Found at $((Get-Command make).Source)"
+        Write-Hint "Remove it or move it later on PATH, then:  $MakeInstall"
+    }
+}
+elseif ($Check -or -not (Test-Cmd winget)) {
+    Write-Warn 'make not found: the Makefile build targets need it.'
+    Write-Hint "$MakeInstall   (then reopen your terminals)"
 }
 else {
-    Write-Warn 'make not found: the Makefile build targets need it.'
-    Write-Hint 'winget install ezwinports.make   (then restart the shell)'
+    # Output is left visible: winget may ask you to accept its source terms.
+    Write-Warn 'make missing — installing via winget...'
+    winget install --id ezwinports.make -e
+    if ($LASTEXITCODE -eq 0) {
+        Write-Ok 'make installed'
+        Write-Hint 'Close and reopen your terminals, Git Bash included, so they find it.'
+    }
+    else {
+        Write-Warn 'winget did not install make; its message is above.'
+        Write-Hint 'If it says make is already installed, reopen your terminals.'
+    }
 }
 
 # ---- 9. blame skips bulk reformats --------------------------------------

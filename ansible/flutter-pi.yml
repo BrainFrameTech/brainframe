@@ -1,0 +1,423 @@
+---
+# BrainFrame build environment for a Raspberry Pi without a desktop (flutter-pi).
+#
+# Run from the repo root, on the machine that will do the building:
+#
+#   ansible-playbook -K -i localhost, ansible/flutter-pi.yml
+#
+# The same command covers both kinds of machine:
+#
+#   x86-64 Debian/Ubuntu   cross tools: clang plus a Debian arm64 sysroot and
+#                          binutils, unpacked under build/ (not installed)
+#   64-bit Raspberry Pi OS native tools: clang plus the system's -dev packages
+#
+# -K asks for your sudo password; only the package step uses it, and only when
+# a package is missing, so leave it off when nothing is. Add --check to see
+# what is missing, and how much apt would download, without changing anything;
+# like dev-environment.yml, a check fails at the end if the machine is not
+# ready.
+#
+# Every download is skipped when its result is already here. In particular this
+# never runs `flutterpi_tool precache`, which fetches the engine for every
+# target and build mode with debug symbols (over 1 GB). A build fetches only
+# the one engine it needs (under 20 MB), on its first run.
+#
+# Options, each as `-e name=value`:
+#
+#   pi_cpu=pi4        engine tuning: generic, pi3, pi4 or pi5. Default: this
+#                     Pi's own model, or pi3 when cross-building. pi3 is also
+#                     right for a Zero 2 W; generic runs on any 64-bit Pi.
+#   build_now=true    also build the AppImage, which leaves everything a later
+#                     offline build needs in the caches
+#   project_dir=DIR   the checkout to set up (default: the one holding this
+#                     file). The downloads are cached in its build/ directory,
+#                     so from a git worktree, point this at the main checkout.
+#   flutter_dir=DIR   where to put Flutter if it is missing (default: ~/flutter)
+#   apt_max_age=0     refresh the apt lists even if they are recent, for when
+#                     a package download fails with a 404
+
+- name: BrainFrame flutter-pi build environment
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    ansible_python_interpreter: auto_silent
+    project_dir: "{{ playbook_dir | dirname }}"
+    home: "{{ lookup('env', 'HOME') }}"
+    flutter_dir: "{{ home }}/flutter"
+    pub_cache: "{{ lookup('env', 'PUB_CACHE') | default(home + '/.pub-cache', true) }}"
+    pub_cache_bin: "{{ pub_cache }}/bin"
+    build_now: false
+    apt_max_age: 604800 # a week: refreshing the lists is itself a download
+
+    # flutterpi_tool compiles against Flutter's internals, so its version
+    # follows the Flutter pin in pubspec.yaml (environment.flutter): bump the
+    # two together. 0.12 is the series for Flutter 3.44; 0.13 needs 3.47.
+    flutterpi_tool_version: 0.12.0
+
+    flutter_pin: "{{ (lookup('file', project_dir + '/pubspec.yaml') | from_yaml).environment.flutter }}"
+
+    # The Debian architecture of this machine's userland, not `uname -m`: a
+    # 32-bit Raspberry Pi OS reports aarch64 from its 64-bit kernel.
+    deb_arch: "{{ deb_arch_probe.stdout }}"
+    native: "{{ deb_arch == 'arm64' }}"
+
+    # clang, ar and ld are needed on both: flutterpi_tool hands them to the
+    # build hook that supplies libsqlite3.so.
+    packages_common:
+      - binutils
+      - ca-certificates
+      - clang
+      - cmake
+      - curl
+      - file
+      - git
+      - libc6-dev
+      - ninja-build
+      - pkg-config
+      - python3
+      - unzip
+      - xz-utils
+    # What flutter-pi links, for tool/appimage/build-flutter-pi.sh. A cross
+    # build takes these from its sysroot instead.
+    packages_native:
+      - libdrm-dev
+      - libegl-dev
+      - libgbm-dev
+      - libgles-dev
+      - libinput-dev
+      - libsystemd-dev
+      - libudev-dev
+      - libxkbcommon-dev
+    packages: "{{ packages_common + (packages_native if native else []) }}"
+
+    # This board's engine tuning, from /proc/device-tree/model.
+    detected_cpu: >-
+      {{
+        'pi3' if not native
+        else 'pi3' if board.stdout is search('Raspberry Pi (3|Zero 2|Compute Module 3)')
+        else 'pi4' if board.stdout is search('Raspberry Pi (4|Compute Module 4)')
+        else 'pi5' if board.stdout is search('Raspberry Pi (5|Compute Module 5)')
+        else 'generic'
+      }}
+    pi_cpu: "{{ detected_cpu }}"
+    target: "{{ 'aarch64-generic' if pi_cpu == 'generic' else pi_cpu + '-64' }}"
+    flutter_pi_binary: "{{ project_dir }}/build/flutter-pi-patched/{{ target }}/flutter-pi"
+
+  # So later steps find a Flutter and a flutterpi_tool installed earlier in the
+  # play, while a Flutter you already have on PATH still wins.
+  environment:
+    PATH: "{{ lookup('env', 'PATH') }}:{{ flutter_dir }}/bin:{{ pub_cache_bin }}"
+
+  tasks:
+    # ---- 1. what is this machine? ------------------------------------------
+    - name: Probe the architecture
+      ansible.builtin.command: dpkg --print-architecture
+      register: deb_arch_probe
+      changed_when: false
+      check_mode: false
+
+    - name: Check this machine can build for a 64-bit Pi
+      ansible.builtin.assert:
+        that: deb_arch in ['amd64', 'arm64']
+        fail_msg: >-
+          This system's packages are {{ deb_arch }}. Building needs x86-64
+          Debian/Ubuntu, or the 64-bit Raspberry Pi OS: Flutter has no SDK for
+          a 32-bit ARM host, even on a 64-bit kernel.
+        quiet: true
+
+    - name: Probe the board model
+      ansible.builtin.shell: tr -d '\0' </proc/device-tree/model 2>/dev/null || true
+      register: board
+      changed_when: false
+      check_mode: false
+
+    - name: Check the CPU choice
+      ansible.builtin.assert:
+        that: pi_cpu in ['generic', 'pi3', 'pi4', 'pi5']
+        fail_msg: "pi_cpu={{ pi_cpu }} is not one of generic, pi3, pi4, pi5."
+        quiet: true
+
+    - name: Check pubspec.yaml pins a Flutter version
+      ansible.builtin.assert:
+        that: flutter_pin is match('[0-9]+[.][0-9]+[.][0-9]+$')
+        fail_msg: "No exact environment.flutter version in {{ project_dir }}/pubspec.yaml."
+        quiet: true
+
+    - name: Report the plan
+      ansible.builtin.debug:
+        msg: >-
+          {{ 'Native' if native else 'Cross' }} build on {{ deb_arch }}
+          {{ '(' + board.stdout + ')' if board.stdout else '' }} for {{ target }},
+          Flutter {{ flutter_pin }}, flutterpi_tool {{ flutterpi_tool_version }}.
+
+    - name: Probe memory
+      ansible.builtin.command: awk '/^(MemTotal|SwapTotal):/ {kb += $2} END {print int(kb / 1024)}' /proc/meminfo
+      register: memory_mb
+      changed_when: false
+      check_mode: false
+
+    - name: Warn about low memory
+      ansible.builtin.debug:
+        msg: >-
+          WARNING: {{ memory_mb.stdout }} MB of RAM and swap together. Compiling
+          the app needs far more than running it, and the kernel may kill the
+          compiler. Add swap, or build on a bigger machine and copy the
+          AppImage over.
+      when: memory_mb.stdout | int < 3000
+
+    # ---- 2. system packages ------------------------------------------------
+    # Ask dpkg first and leave apt alone when there is nothing to do: that
+    # saves both the list refresh and the sudo password.
+    - name: Probe the installed packages
+      ansible.builtin.command: >-
+        dpkg-query -W -f='${Package} ${db:Status-Status}\n' {{ packages | join(' ') }}
+      register: dpkg_status
+      changed_when: false
+      failed_when: false
+      check_mode: false
+
+    - name: Work out which packages are missing
+      ansible.builtin.set_fact:
+        missing_packages: >-
+          {{
+            packages | difference(
+              dpkg_status.stdout_lines | select('search', ' installed$')
+              | map('split', ' ') | map('first') | list)
+          }}
+
+    - name: Ask apt what they would download
+      ansible.builtin.shell: >-
+        set -o pipefail;
+        apt-get install --print-uris -qq --no-install-recommends {{ missing_packages | join(' ') }}
+        | awk '{bytes += $3} END {printf "%.1f", bytes / 1000000}'
+      args:
+        executable: /bin/bash
+      register: apt_size
+      changed_when: false
+      failed_when: false
+      check_mode: false
+      when: missing_packages | length > 0
+
+    - name: Report the missing packages
+      ansible.builtin.debug:
+        msg: >-
+          Missing: {{ missing_packages | join(', ') }}.
+          {{ 'apt would download about ' + apt_size.stdout + ' MB.'
+             if apt_size.rc == 0 else 'apt cannot size the download until its lists are refreshed.' }}
+      when: missing_packages | length > 0
+
+    - name: Install the missing packages
+      become: true
+      ansible.builtin.apt:
+        name: "{{ missing_packages }}"
+        install_recommends: false
+        update_cache: true
+        cache_valid_time: "{{ apt_max_age }}"
+      when: missing_packages | length > 0 and not ansible_check_mode
+
+    # ---- 3. Flutter --------------------------------------------------------
+    - name: Probe Flutter
+      ansible.builtin.shell: f="$(command -v flutter)" && readlink -f "$f"
+      register: flutter_bin
+      changed_when: false
+      failed_when: false
+      check_mode: false
+
+    # A shallow clone of the one tag. The release tarball is 1.5 GB because it
+    # carries every platform's artifacts, and there is none for arm64 Linux.
+    - name: Install Flutter
+      ansible.builtin.git:
+        repo: https://github.com/flutter/flutter.git
+        dest: "{{ flutter_dir }}"
+        version: "{{ flutter_pin }}"
+        depth: 1
+        single_branch: true
+      when: flutter_bin.stdout | length == 0 and not ansible_check_mode
+
+    - name: Locate the Flutter SDK
+      ansible.builtin.set_fact:
+        flutter_missing: "{{ flutter_bin.stdout | length == 0 }}"
+        flutter_root: "{{ (flutter_bin.stdout | dirname | dirname) if flutter_bin.stdout else flutter_dir }}"
+
+    # The first run of a fresh clone downloads the Dart SDK for this machine,
+    # about 230 MB. An SDK that has run before has this file already.
+    - name: Let a new Flutter SDK fetch its Dart SDK
+      ansible.builtin.command: "{{ flutter_root }}/bin/flutter --version"
+      args:
+        creates: "{{ flutter_root }}/bin/cache/flutter.version.json"
+      register: flutter_bootstrap
+
+    - name: Read the Flutter version
+      ansible.builtin.command: cat {{ flutter_root }}/bin/cache/flutter.version.json
+      register: flutter_version
+      changed_when: false
+      check_mode: false
+      when: not (ansible_check_mode and (flutter_missing or flutter_bootstrap is changed))
+
+    - name: Check Flutter is the pinned version
+      ansible.builtin.assert:
+        that: (flutter_version.stdout | from_json).frameworkVersion == flutter_pin
+        fail_msg: >-
+          {{ flutter_root }} is Flutter {{ (flutter_version.stdout | from_json).frameworkVersion }},
+          but pubspec.yaml pins {{ flutter_pin }}. Switch it, or put the
+          pinned SDK first on PATH, then re-run; this play does not change an
+          SDK you already have.
+        quiet: true
+      when: flutter_version is not skipped
+
+    # ---- 4. flutterpi_tool -------------------------------------------------
+    # The stamp lives in the directory pub replaces on every activation, so it
+    # vanishes with whatever it vouched for. It names Flutter's version too,
+    # because the tool has to be recompiled after a Flutter upgrade.
+    - name: Probe flutterpi_tool
+      ansible.builtin.command: cat {{ pub_cache }}/global_packages/flutterpi_tool/brainframe.stamp
+      register: tool_stamp
+      changed_when: false
+      failed_when: false
+      check_mode: false
+
+    - name: Work out whether flutterpi_tool is ready
+      ansible.builtin.set_fact:
+        tool_stamp_wanted: "flutterpi_tool {{ flutterpi_tool_version }} on Flutter {{ flutter_pin }}"
+        tool_ready: >-
+          {{ tool_stamp.stdout == 'flutterpi_tool ' + flutterpi_tool_version + ' on Flutter ' + flutter_pin }}
+
+    # `flutter pub`, not `dart pub`: the tool links Flutter's own
+    # flutter_tools. Activating does not replace an existing wrapper, so one
+    # written by `dart pub` has to be deactivated first.
+    - name: Install flutterpi_tool
+      when: not tool_ready and not ansible_check_mode
+      block:
+        - name: Remove any other flutterpi_tool
+          ansible.builtin.command: "{{ flutter_root }}/bin/flutter pub global deactivate flutterpi_tool"
+          register: deactivate
+          changed_when: deactivate.rc == 0
+          failed_when: false
+
+        - name: Activate flutterpi_tool
+          ansible.builtin.command: >-
+            {{ flutter_root }}/bin/flutter pub global activate flutterpi_tool {{ flutterpi_tool_version }}
+          changed_when: true
+
+        # An SDK mismatch shows up when the tool runs, not when it activates.
+        - name: Check flutterpi_tool runs
+          ansible.builtin.command: "{{ pub_cache_bin }}/flutterpi_tool --help"
+          changed_when: false
+
+        - name: Record what was activated
+          ansible.builtin.copy:
+            dest: "{{ pub_cache }}/global_packages/flutterpi_tool/brainframe.stamp"
+            content: "{{ tool_stamp_wanted }}"
+            mode: "0644"
+
+    # ---- 5. the checkout ---------------------------------------------------
+    # `flutter pub get` writes a map from each package to its directory. The
+    # map goes stale when the Flutter SDK moves or changes version, and a build
+    # then fails with "Error when reading .../widgets.dart", so look inside it
+    # rather than only checking that it exists.
+    - name: Probe the app's package map
+      ansible.builtin.command: cat {{ project_dir }}/.dart_tool/package_config.json
+      register: package_map
+      changed_when: false
+      failed_when: false
+      check_mode: false
+
+    - name: Work out whether the package map matches this Flutter
+      ansible.builtin.set_fact:
+        packages_ready: >-
+          {{
+            package_map.rc == 0
+            and (package_map.stdout | from_json).flutterRoot | default('') == 'file://' + flutter_root
+            and (package_map.stdout | from_json).flutterVersion | default('') == flutter_pin
+          }}
+
+    # flutterpi_tool does not run this itself, so always do it before a build.
+    # It also generates the git-ignored lib/l10n/gen. --enforce-lockfile keeps
+    # it from re-resolving; with every package cached it downloads nothing.
+    - name: Fetch the app's packages
+      ansible.builtin.command: "{{ flutter_root }}/bin/flutter pub get --enforce-lockfile"
+      args:
+        chdir: "{{ project_dir }}"
+      changed_when: not packages_ready
+      when: (not packages_ready or build_now | bool) and not ansible_check_mode
+
+    # This is the step that fetches the cross sysroot and binutils, or on a Pi
+    # compiles against the packages installed above. See docs/appimage.md for
+    # why BrainFrame cannot use the flutter-pi that flutterpi_tool downloads.
+    - name: Build the patched flutter-pi
+      ansible.builtin.command: >-
+        {{ playbook_dir | dirname }}/tool/appimage/build-flutter-pi.sh
+        --project-dir {{ project_dir }} --arch arm64 --cpu {{ pi_cpu }}
+      args:
+        creates: "{{ flutter_pi_binary }}"
+      register: flutter_pi
+
+    # ---- 6. PATH -----------------------------------------------------------
+    - name: Work out which tool directories are not on PATH
+      ansible.builtin.set_fact:
+        path_missing: "{{ [flutter_root + '/bin', pub_cache_bin] | difference(lookup('env', 'PATH').split(':')) }}"
+
+    - name: Put the tool directories on PATH in ~/.profile
+      ansible.builtin.blockinfile:
+        path: "{{ home }}/.profile"
+        create: true
+        mode: "0644"
+        marker: "# {mark} BrainFrame flutter-pi tools (ansible/flutter-pi.yml)"
+        block: |
+          for d in "{{ flutter_root }}/bin" "{{ pub_cache_bin }}"; do
+            case ":$PATH:" in *":$d:"*) ;; *) PATH="$PATH:$d" ;; esac
+          done
+          export PATH
+      register: profile
+      when: path_missing | length > 0
+
+    # ---- 7. build, if asked ------------------------------------------------
+    - name: Build the AppImage
+      when: build_now | bool and not ansible_check_mode
+      block:
+        - name: Build the app bundle
+          ansible.builtin.command: "{{ pub_cache_bin }}/flutterpi_tool build --arch=arm64 --cpu={{ pi_cpu }} --release"
+          args:
+            chdir: "{{ project_dir }}"
+          changed_when: true
+
+        - name: Package it
+          ansible.builtin.command: >-
+            {{ playbook_dir | dirname }}/tool/appimage/build-flutterpi-appimage.sh
+            --project-dir {{ project_dir }} --arch arm64 --cpu {{ pi_cpu }}
+          register: appimage
+          changed_when: true
+
+        - name: Report the AppImage
+          ansible.builtin.debug:
+            msg: "Built {{ appimage.stdout }}"
+
+    # ---- summary -----------------------------------------------------------
+    - name: Fail the check when the machine is not ready
+      ansible.builtin.fail:
+        msg: "Not ready. Missing: {{ pending | join('; ') }}. Run without --check to set it up."
+      vars:
+        pending: >-
+          {{
+            (['packages (' + missing_packages | join(', ') + ')'] if missing_packages else [])
+            + (['Flutter ' + flutter_pin] if flutter_missing else [])
+            + (['flutterpi_tool ' + flutterpi_tool_version] if not tool_ready else [])
+            + (['the app packages (flutter pub get)'] if not packages_ready else [])
+            + (['the patched flutter-pi for ' + target] if flutter_pi is changed else [])
+            + (['PATH in ~/.profile'] if profile is changed else [])
+          }}
+      when: ansible_check_mode and pending | length > 0
+
+    - name: Report
+      ansible.builtin.debug:
+        msg: >-
+          {{
+            (['Open a new login shell (or run: . ~/.profile) to pick up the PATH change.'] if profile is changed else [])
+            + ['Ready. To build, from ' + project_dir + ':',
+               '  flutter pub get',
+               '  flutterpi_tool build --arch=arm64 --cpu=' + pi_cpu + ' --release',
+               '  tool/appimage/build-flutter-pi.sh --arch arm64 --cpu ' + pi_cpu,
+               '  tool/appimage/build-flutterpi-appimage.sh --arch arm64 --cpu ' + pi_cpu]
+          }}

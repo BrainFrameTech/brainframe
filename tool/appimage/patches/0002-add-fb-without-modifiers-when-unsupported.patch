@@ -1,0 +1,207 @@
+Drop format modifiers when the KMS driver doesn't support them
+
+Applies to: flutter-pi, tag release/1.1.1
+            https://github.com/ardera/flutter-pi
+            MIT, Copyright (c) 2019 Hannes Winkler
+
+flutter-pi treats a GBM buffer that reports a modifier as having one, and
+GBM reports one for nearly every buffer: DRM_FORMAT_MOD_LINEAR for dumb
+buffers, which is what Mesa's software renderer draws into. A KMS driver
+that doesn't support modifiers has DRM_CAP_ADDFB2_MODIFIERS at 0, and two
+things then go wrong:
+
+- drmModeAddFB2WithModifiers fails with EINVAL for every frame:
+
+    modesetting.c: Couldn't add buffer as DRM fb. drmModeAddFB2WithModifiers: Invalid argument
+    egl_gbm_render_surface.c: Couldn't add GBM buffer as opaque DRM framebuffer.
+
+- Even with the framebuffer added, no plane qualifies for the layer: a
+  layer with a modifier needs a plane that lists modified formats
+  (IN_FORMATS), and such a driver's planes list none. The commit is never
+  made:
+
+    window.c: Couldn't present flutter layer on screen. surface_present_kms: Input/output error
+
+virtio-gpu is such a driver, so this is every emulated Pi (QEMU's virt
+board with a virtio GPU). A real Pi's vc4 takes modifiers and isn't
+affected.
+
+This reads the capability once, when the device is opened, and when it's
+missing ignores modifiers in both places: framebuffers are added with plain
+drmModeAddFB2, and planes are matched by format alone. A driver without
+modifier support only knows its implicit layout, which is the one its
+buffers were allocated with.
+
+Carried by BrainFrame to run on emulated Pis; see docs/appimage.md. Not yet
+submitted upstream.
+
+diff --git a/src/modesetting.c b/src/modesetting.c
+index 8ad4a24..ff016dc 100644
+--- a/src/modesetting.c
++++ b/src/modesetting.c
+@@ -93,6 +93,7 @@ struct drmdev {
+     pthread_mutex_t mutex;
+     bool supports_atomic_modesetting;
+     bool supports_dumb_buffers;
++    bool supports_addfb2_modifiers;
+ 
+     size_t n_connectors;
+     struct drm_connector *connectors;
+@@ -1035,6 +1036,7 @@ struct drmdev *drmdev_new_from_interface_fd(int fd, void *fd_metadata, const str
+     uint64_t cap;
+     bool supports_atomic_modesetting;
+     bool supports_dumb_buffers;
++    bool supports_addfb2_modifiers;
+     int ok, master_fd, event_fd;
+ 
+     assert_rotations_work();
+@@ -1059,6 +1061,16 @@ struct drmdev *drmdev_new_from_interface_fd(int fd, void *fd_metadata, const str
+         supports_dumb_buffers = !!cap;
+     }
+ 
++    // Without it, the driver rejects any framebuffer that carries a
++    // modifier, and none of its planes lists modified formats.
++    cap = 0;
++    ok = drmGetCap(fd, DRM_CAP_ADDFB2_MODIFIERS, &cap);
++    if (ok < 0) {
++        supports_addfb2_modifiers = false;
++    } else {
++        supports_addfb2_modifiers = !!cap;
++    }
++
+     drmdev->res = drmModeGetResources(fd);
+     if (drmdev->res == NULL) {
+         ok = errno;
+@@ -1142,6 +1154,7 @@ struct drmdev *drmdev_new_from_interface_fd(int fd, void *fd_metadata, const str
+     drmdev->fd = fd;
+     drmdev->supports_atomic_modesetting = supports_atomic_modesetting;
+     drmdev->supports_dumb_buffers = supports_dumb_buffers;
++    drmdev->supports_addfb2_modifiers = supports_addfb2_modifiers;
+     drmdev->gbm_device = gbm_device;
+     drmdev->event_fd = event_fd;
+     memset(drmdev->per_crtc_state, 0, sizeof(drmdev->per_crtc_state));
+@@ -1491,6 +1504,14 @@ uint32_t drmdev_add_fb_multiplanar_locked(
+     assert(bo_handles[0] != 0);
+     assert(pitches[0] != 0);
+ 
++    // A driver that doesn't support modifiers (virtio-gpu, for one) rejects
++    // any framebuffer that carries one, even DRM_FORMAT_MOD_LINEAR, with
++    // EINVAL. It only has its implicit layout, which is what its buffers
++    // were allocated with, so add the framebuffer without one.
++    if (!drmdev->supports_addfb2_modifiers) {
++        has_modifiers = false;
++    }
++
+     fb = malloc(sizeof *fb);
+     if (fb == NULL) {
+         return 0;
+@@ -2408,6 +2429,7 @@ int kms_req_builder_push_fb_layer(
+     struct drm_plane *plane;
+     int64_t zpos;
+     bool has_zpos;
++    bool has_modifier;
+     bool close_in_fence_fd_after;
+     int ok, index;
+ 
+@@ -2416,6 +2438,11 @@ int kms_req_builder_push_fb_layer(
+     ASSERT_NOT_NULL(release_callback);
+     ASSERT_EQUALS_MSG(deferred_release_callback, NULL, "deferred release callbacks are not supported right now.");
+ 
++    // A framebuffer on a driver without modifier support was added without
++    // one (see drmdev_add_fb_multiplanar_locked), and none of its planes
++    // lists modified formats, so look for a plane by format alone.
++    has_modifier = layer->has_modifier && builder->drmdev->supports_addfb2_modifiers;
++
+     if (builder->use_legacy && builder->supports_atomic && builder->n_layers > 1) {
+         // if we already have a first layer and we should use legacy modesetting even though the kernel driver
+         // supports atomic modesetting, return EINVAL.
+@@ -2445,7 +2472,7 @@ int kms_req_builder_push_fb_layer(
+             /* allow_overlay */ false,
+             /* allow_cursor  */ true,
+             /* format */ layer->format,
+-            /* modifier */ layer->has_modifier, layer->modifier,
++            /* modifier */ has_modifier, layer->modifier,
+             /* zpos */ false, 0, 0,
+             /* rotation */ layer->has_rotation, layer->rotation,
+             /* id_range */ false, 0
+@@ -2461,7 +2488,7 @@ int kms_req_builder_push_fb_layer(
+                 /* allow_overlay */ false,
+                 /* allow_cursor  */ true,
+                 /* format */ layer->format,
+-                /* modifier */ layer->has_modifier, layer->modifier,
++                /* modifier */ has_modifier, layer->modifier,
+                 /* zpos */ false, 0, 0,
+                 /* rotation */ false, PLANE_TRANSFORM_NONE,
+                 /* id_range */ false, 0
+@@ -2490,7 +2517,7 @@ int kms_req_builder_push_fb_layer(
+             /* allow_overlay */ false,
+             /* allow_cursor */ false,
+             /* format */ layer->format,
+-            /* modifier */ layer->has_modifier, layer->modifier,
++            /* modifier */ has_modifier, layer->modifier,
+             /* zpos */ false, 0, 0,
+             /* rotation */ layer->has_rotation, layer->rotation,
+             /* id_range */ false, 0
+@@ -2506,7 +2533,7 @@ int kms_req_builder_push_fb_layer(
+                 /* allow_overlay */ false,
+                 /* allow_cursor */ false,
+                 /* format */ pixfmt_opaque(layer->format),
+-                /* modifier */ layer->has_modifier, layer->modifier,
++                /* modifier */ has_modifier, layer->modifier,
+                 /* zpos */ false, 0, 0,
+                 /* rotation */ layer->has_rotation, layer->rotation,
+                 /* id_range */ false, 0
+@@ -2523,7 +2550,7 @@ int kms_req_builder_push_fb_layer(
+                 /* allow_overlay */ false,
+                 /* allow_cursor */ false,
+                 /* format */ layer->format,
+-                /* modifier */ layer->has_modifier, layer->modifier,
++                /* modifier */ has_modifier, layer->modifier,
+                 /* zpos */ false, 0, 0,
+                 /* rotation */ false, PLANE_TRANSFORM_NONE,
+                 /* id_range */ false, 0
+@@ -2538,7 +2565,7 @@ int kms_req_builder_push_fb_layer(
+                     /* allow_overlay */ false,
+                     /* allow_cursor */ false,
+                     /* format */ pixfmt_opaque(layer->format),
+-                    /* modifier */ layer->has_modifier, layer->modifier,
++                    /* modifier */ has_modifier, layer->modifier,
+                     /* zpos */ false, 0, 0,
+                     /* rotation */ false, PLANE_TRANSFORM_NONE,
+                     /* id_range */ false, 0
+@@ -2555,7 +2582,7 @@ int kms_req_builder_push_fb_layer(
+             /* allow_overlay */ true,
+             /* allow_cursor */ false,
+             /* format */ layer->format,
+-            /* modifier */ layer->has_modifier, layer->modifier,
++            /* modifier */ has_modifier, layer->modifier,
+             /* zpos */ true, builder->next_zpos, INT64_MAX,
+             /* rotation */ layer->has_rotation, layer->rotation,
+             /* id_range */ false, 0
+@@ -2574,7 +2601,7 @@ int kms_req_builder_push_fb_layer(
+                 /* allow_overlay */ true,
+                 /* allow_cursor */ false,
+                 /* format */ layer->format,
+-                /* modifier */ layer->has_modifier, layer->modifier,
++                /* modifier */ has_modifier, layer->modifier,
+                 /* zpos */ false, 0, 0,
+                 /* rotation */ layer->has_rotation, layer->rotation,
+                 /* id_range */ true, builder->layers[index - 1].plane_id + 1
+@@ -2591,7 +2618,7 @@ int kms_req_builder_push_fb_layer(
+                 /* allow_overlay */ true,
+                 /* allow_cursor */ false,
+                 /* format */ layer->format,
+-                /* modifier */ layer->has_modifier, layer->modifier,
++                /* modifier */ has_modifier, layer->modifier,
+                 /* zpos */ true, builder->next_zpos, INT64_MAX,
+                 /* rotation */ false, PLANE_TRANSFORM_NONE,
+                 /* id_range */ false, 0
+@@ -2606,7 +2633,7 @@ int kms_req_builder_push_fb_layer(
+                     /* allow_overlay */ true,
+                     /* allow_cursor */ false,
+                     /* format */ layer->format,
+-                    /* modifier */ layer->has_modifier, layer->modifier,
++                    /* modifier */ has_modifier, layer->modifier,
+                     /* zpos */ false, 0, 0,
+                     /* rotation */ false, PLANE_TRANSFORM_NONE,
+                     /* id_range */ true, builder->layers[index - 1].plane_id + 1

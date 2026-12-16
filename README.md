@@ -86,7 +86,16 @@ sudo apt install ansible
 ansible-playbook -K -i localhost, ansible/dev-environment.yml
 ```
 
-`scripts/install.sh` runs the same command. Add `--check` to either to validate
+To build for a Raspberry Pi with no desktop, run a second playbook as well. It
+sets up cross-compilation on x86-64, or native tools on a 64-bit Raspberry Pi
+OS, and installs the pinned Flutter if it is missing (see
+[docs/appimage.md](docs/appimage.md#setting-up-the-build-machine)):
+
+```bash
+ansible-playbook -K -i localhost, ansible/flutter-pi.yml
+```
+
+`scripts/install.sh` runs the first playbook. Add `--check` to any of these to validate
 without changing anything. macOS is not covered yet. On Windows, run
 `scripts/install.ps1` (add `-Check` to validate only).
 

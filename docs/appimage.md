@@ -97,24 +97,52 @@ layer and carries over unchanged.
 [`tool/appimage/build-flutterpi-appimage.sh`](../tool/appimage/build-flutterpi-appimage.sh)
 packages that.
 
-Its input is a [`flutterpi_tool`][flutterpi_tool] bundle. `flutterpi_tool`
-cross-compiles from any host, so this is one command on the desktop:
+### Setting up the build machine
+
+One playbook prepares either kind of machine, an x86-64 Debian/Ubuntu desktop
+or a Pi running the **64-bit** Raspberry Pi OS:
 
 ```bash
-flutter pub global activate flutterpi_tool   # flutter, not dart: it needs the Flutter SDK
+ansible-playbook -K -i localhost, ansible/flutter-pi.yml
+```
+
+It downloads only what is missing. Add `--check` to list that first, with the
+size of any apt download. The options, including `pi_cpu` and `build_now`, are
+described at the top of [the playbook](../ansible/flutter-pi.yml).
+
+- **On x86-64** it sets up the cross toolchain described under
+  [The text-input corruption](#the-text-input-corruption), cached in `build/`.
+  Each git worktree has its own `build/`, so pass
+  `-e project_dir=<main checkout>` to reuse one set of downloads.
+- **On a Pi** it installs clang and the `-dev` packages flutter-pi links, and
+  `build-flutter-pi.sh` compiles against those with no sysroot. A 32-bit OS is
+  refused: Flutter has no SDK for a 32-bit ARM host. Compiling needs far more
+  memory than running, so a 512 MB board should be given an AppImage built
+  elsewhere. The native path has not been run on a real Pi yet.
+
+Do not run `flutterpi_tool precache`. It fetches every target's engine, with
+debug symbols, over 1 GB in all. A build fetches the one it needs, under 20 MB.
+
+### Building
+
+Its input is a [`flutterpi_tool`][flutterpi_tool] bundle:
+
+```bash
 flutterpi_tool build --arch=arm64 --cpu=pi3 --release
 tool/appimage/build-flutter-pi.sh --arch arm64 --cpu pi3
 tool/appimage/build-flutterpi-appimage.sh --arch arm64 --cpu pi3
 #   → build/appimage/BrainFrame-<version>-flutterpi-pi3-64.AppImage
 ```
 
-The third line builds a **patched flutter-pi**, which the fourth picks up
+The second line builds a **patched flutter-pi**, which the third picks up
 automatically. The stock one corrupts every text field — see
-[The text-input corruption](#the-text-input-corruption) — so the AppImage
+[The text-input corruption](#the-text-input-corruption) — and shows nothing
+on an emulated Pi — see [Emulated Pis](#emulated-pis) — so the AppImage
 does not ship it. Everything happens on the development machine and needs
 no root; `build-flutter-pi.sh --clean` starts over if a build goes wrong.
 
-Two things about that activation, both learned the hard way:
+Two things about activating `flutterpi_tool`, both learned the hard way. The
+playbook handles them, and pins the version:
 
 - **`flutter pub global`, not `dart pub global`.** `flutterpi_tool` links
   Flutter's own `flutter_tools`, which `dart pub` cannot supply; the wrapper
@@ -247,10 +275,38 @@ cross-builds the result:
   binary we ship and the engine it runs come from the same upstream version.
   `flutterpi_tool` records that release in
   `$FLUTTER_ROOT/bin/cache/flutter-pi.stamp`; if it moves, set
-  `FLUTTER_PI_TAG` and expect the patch to need rebasing.
+  `FLUTTER_PI_TAG` and expect the patches to need rebasing.
 
 `FLUTTER_PI_BINARY=` (empty) reverts to the bundle's stock binary, for
 confirming that a bug is ours and not the patch's.
+
+### Emulated Pis
+
+An emulated Pi — QEMU's `virt` board with a virtio GPU, the way a build
+server without Pi hardware runs one — gets a black screen from the stock
+flutter-pi, with this repeated for every frame:
+
+```text
+modesetting.c: Couldn't add buffer as DRM fb. drmModeAddFB2WithModifiers: Invalid argument
+egl_gbm_render_surface.c: Couldn't add GBM buffer as opaque DRM framebuffer.
+window.c: Couldn't present flutter layer on screen. surface_present_kms: Input/output error
+```
+
+flutter-pi treats each frame as having the format modifier GBM reports,
+and GBM reports `DRM_FORMAT_MOD_LINEAR` for the dumb buffers Mesa's
+software renderer draws into. virtio-gpu does not support modifiers
+(`DRM_CAP_ADDFB2_MODIFIERS` is 0), so the kernel refuses every frame that
+carries one, and once that is fixed no plane qualifies either: flutter-pi
+wants a plane listing modified formats for a frame with a modifier, and
+virtio-gpu's planes list none, so present fails with `Input/output error`.
+A real Pi's `vc4` supports modifiers and never sees this.
+
+[`patches/0002-add-fb-without-modifiers-when-unsupported.patch`](../tool/appimage/patches/0002-add-fb-without-modifiers-when-unsupported.patch)
+reads that capability when flutter-pi opens the GPU and, when it is
+missing, ignores modifiers in both places: frames are added without one
+and planes are matched by format alone. Rendering on an emulated Pi is
+still software and the CPU is emulated, so expect it to be slow; it is
+there to check that things work.
 
 ### Running it
 

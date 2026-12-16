@@ -103,7 +103,6 @@
       }}
     pi_cpu: "{{ detected_cpu }}"
     target: "{{ 'aarch64-generic' if pi_cpu == 'generic' else pi_cpu + '-64' }}"
-    flutter_pi_binary: "{{ project_dir }}/build/flutter-pi-patched/{{ target }}/flutter-pi"
 
   # So later steps find a Flutter and a flutterpi_tool installed earlier in the
   # play, while a Flutter you already have on PATH still wins.
@@ -346,13 +345,23 @@
     # This is the step that fetches the cross sysroot and binutils, or on a Pi
     # compiles against the packages installed above. See docs/appimage.md for
     # why BrainFrame cannot use the flutter-pi that flutterpi_tool downloads.
+    # The script knows which patches and settings its last build used, so a new
+    # patch is picked up here rather than hidden by the old binary.
+    - name: Check whether the patched flutter-pi is up to date
+      ansible.builtin.command: >-
+        {{ playbook_dir | dirname }}/tool/appimage/build-flutter-pi.sh
+        --project-dir {{ project_dir }} --arch arm64 --cpu {{ pi_cpu }} --check
+      register: flutter_pi_current
+      changed_when: false
+      failed_when: flutter_pi_current.rc not in [0, 3]
+      check_mode: false
+
     - name: Build the patched flutter-pi
       ansible.builtin.command: >-
         {{ playbook_dir | dirname }}/tool/appimage/build-flutter-pi.sh
         --project-dir {{ project_dir }} --arch arm64 --cpu {{ pi_cpu }}
-      args:
-        creates: "{{ flutter_pi_binary }}"
-      register: flutter_pi
+      changed_when: true
+      when: flutter_pi_current.rc == 3
 
     # ---- 6. PATH -----------------------------------------------------------
     - name: Work out which tool directories are not on PATH
@@ -405,7 +414,7 @@
             + (['Flutter ' + flutter_pin] if flutter_missing else [])
             + (['flutterpi_tool ' + flutterpi_tool_version] if not tool_ready else [])
             + (['the app packages (flutter pub get)'] if not packages_ready else [])
-            + (['the patched flutter-pi for ' + target] if flutter_pi is changed else [])
+            + (['the patched flutter-pi for ' + target] if flutter_pi_current.rc == 3 else [])
             + (['PATH in ~/.profile'] if profile is changed else [])
           }}
       when: ansible_check_mode and pending | length > 0

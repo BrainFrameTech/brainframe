@@ -24,7 +24,9 @@
 #
 # The cross build downloads its sysroot once, cached under
 # build/flutter-pi-patched/cache, then takes a minute of compiling. Re-running
-# with everything cached rebuilds only the source.
+# with everything cached rebuilds only the source. A stamp beside the binary
+# records what it was built from, and --check compares it with the current
+# patches and script without building anything.
 #
 # On an arm64 host building for arm64 there is nothing to cross: the script
 # uses the system's own linker and -dev packages, and downloads only the
@@ -53,6 +55,8 @@ Options (all also settable via the matching UPPER_CASE env var):
   --cross             Use the Debian sysroot        (default otherwise)
   --project-dir DIR   Repo root                     (default: repo of this script)
   --clean             Discard the work tree and sysroot first
+  --check             Build nothing; exit 0 if the binary is up to date with
+                      this script and its patches, 3 if it needs building
   -h, --help          Show this help
 
 The target names only the output directory and the Debian architecture; the
@@ -67,6 +71,7 @@ CPU="${CPU:-pi3}"
 SUITE="${SUITE:-trixie}"
 NATIVE="${NATIVE:-}"   # 1 or 0; empty decides from the host, below
 CLEAN=0
+CHECK=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --arch)        ARCH="$2"; shift 2 ;;
@@ -76,6 +81,7 @@ while [ $# -gt 0 ]; do
     --cross)       NATIVE=0; shift ;;
     --project-dir) PROJECT_DIR="$2"; shift 2 ;;
     --clean)       CLEAN=1; shift ;;
+    --check)       CHECK=1; shift ;;
     -h|--help)     usage; exit 0 ;;
     *) usage; die "unknown argument: $1" ;;
   esac
@@ -110,9 +116,6 @@ SRC="$WORK/src"
 OUT_DIR="$WORK/$TARGET"
 MIRROR="${DEBIAN_MIRROR:-https://deb.debian.org/debian}"
 
-[ "$CLEAN" = 1 ] && rm -rf "$SRC" "$SYSROOT" "$XTOOL" "$OUT_DIR"
-mkdir -p "$CACHE" "$OUT_DIR"
-
 command -v dpkg >/dev/null 2>&1 || die "this script needs a Debian-family host (no dpkg found)"
 # The userland's architecture, not `uname -m`: a 32-bit Raspberry Pi OS runs
 # on a 64-bit kernel.
@@ -123,6 +126,20 @@ if [ -z "$NATIVE" ]; then
 fi
 [ "$NATIVE" = 0 ] || [ "$HOST_DEB_ARCH" = "$DEB_ARCH" ] \
   || die "a native build for $DEB_ARCH needs an $DEB_ARCH host; this one is $HOST_DEB_ARCH"
+
+# Everything in the repo that decides what the binary contains.
+STAMP="$OUT_DIR/flutter-pi.inputs"
+INPUTS="$({
+  echo "$FLUTTER_PI_REPO $FLUTTER_PI_TAG $SUITE $DEB_ARCH native=$NATIVE"
+  cat "${BASH_SOURCE[0]}" "$SCRIPT_DIR"/patches/*.patch
+} | sha256sum | cut -d' ' -f1)"
+if [ "$CHECK" = 1 ]; then
+  [ -x "$OUT_DIR/flutter-pi" ] && [ "$(cat "$STAMP" 2>/dev/null)" = "$INPUTS" ] && exit 0
+  exit 3
+fi
+
+[ "$CLEAN" = 1 ] && rm -rf "$SRC" "$SYSROOT" "$XTOOL" "$OUT_DIR"
+mkdir -p "$CACHE" "$OUT_DIR"
 
 TOOLS="clang cmake ninja git file strings pkg-config"
 [ "$NATIVE" = 1 ] || TOOLS="$TOOLS curl xz dpkg-deb apt-get python3"
@@ -221,7 +238,9 @@ GCC_DIR="$(echo "$SYSROOT"/usr/lib/gcc/"$TRIPLE"/* | tr ' ' '\n' | tail -1)"
 fi   # NATIVE = 0
 
 # ── The source, patched ──────────────────────────────────────────────────────
-if [ ! -d "$SRC/.git" ]; then
+# A clone of another tag is replaced, so moving FLUTTER_PI_TAG takes effect.
+if [ ! -d "$SRC/.git" ] \
+  || [ "$(git -C "$SRC" rev-parse HEAD)" != "$(git -C "$SRC" rev-parse -q --verify "refs/tags/$FLUTTER_PI_TAG^{commit}")" ]; then
   log "    cloning flutter-pi $FLUTTER_PI_TAG"
   rm -rf "$SRC"
   git clone -q --depth 1 --branch "$FLUTTER_PI_TAG" "$FLUTTER_PI_REPO" "$SRC"
@@ -288,6 +307,7 @@ log "    compiling"
 ninja -C "$BUILD" flutter-pi >"$WORK/ninja.log" 2>&1 \
   || { cat "$WORK/ninja.log" >&2; die "flutter-pi did not compile"; }
 
+rm -f "$STAMP"
 install -m 0755 "$BUILD/flutter-pi" "$OUT_DIR/flutter-pi"
 
 # It has to be the right machine, and it must not ask for a newer glibc than
@@ -300,5 +320,6 @@ case "$(file -b "$OUT_DIR/flutter-pi")" in
 esac
 [ "$BUILT" = "$ARCH" ] || die "built a $BUILT binary but asked for $ARCH"
 log "    glibc floor: $(strings "$OUT_DIR/flutter-pi" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
+printf '%s\n' "$INPUTS" > "$STAMP"
 log "==> done"
 printf '%s\n' "$OUT_DIR/flutter-pi"

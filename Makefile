@@ -18,10 +18,15 @@
 #                       environment.
 #   FLUTTER_PI_BINARY   a flutter-pi to put in the Pi AppImage instead of our
 #                       patched one; empty keeps flutterpi_tool's stock binary
-#   EMULATOR_HOST       the machine whose Android emulator the `emulator`
-#                       targets use. Also read from the environment, or from
-#                       `git config brainframe.emulatorHost`, which every
-#                       worktree shares and no commit can contain.
+#   EMULATOR_AVD        the virtual device the `local-emulator` targets start
+#                       (default: the first `emulator -list-avds` names). Also
+#                       read from the environment, or from
+#                       `git config brainframe.emulatorAvd`.
+#   EMULATOR_HOST       the machine whose Android emulator the
+#                       `remote-emulator` targets use. Also read from the
+#                       environment, or from `git config
+#                       brainframe.emulatorHost`, which every worktree shares
+#                       and no commit can contain.
 #   ARGS                extra arguments for `run` and the `setup` targets
 #
 # docs/appimage.md explains the Linux packaging. On Windows, run make from Git
@@ -70,7 +75,7 @@ need = for tool in $(1); do command -v $$tool >/dev/null || { echo "error: no $$
 
 .PHONY: help
 help: ## List the targets (the default)
-	@awk 'BEGIN { FS = ":.*## " } /^##@ / { printf "\n%s\n", substr($$0, 5) } /^[a-z0-9][a-z0-9 -]*:.*## / { printf "  %-18s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+	@awk 'BEGIN { FS = ":.*## " } /^##@ / { printf "\n%s\n", substr($$0, 5) } /^[a-z0-9][a-z0-9 -]*:.*## / { printf "  %-24s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
 # Debug build on the committed fixture engram with a throwaway config, so a
 # session never touches your own engrams or settings. KEEP_CONFIG=1 uses the
@@ -142,6 +147,81 @@ android-release android-debug:
 	@flutter build apk --$(MODE)
 	@echo "Built build/app/outputs/flutter-apk/app-$(MODE).apk"
 
+##@ Android emulator on this machine, in a window of its own (run on Linux)
+
+# The emulator and adb come with the Android SDK. README.md ("Android emulator
+# on this machine") covers the setup. The console port is pinned, so the serial
+# is known and these targets never touch an emulator started some other way,
+# which takes 5554 first. It has to be even, from 5554 to 5682.
+EMULATOR_AVD       ?= $(shell git config brainframe.emulatorAvd)
+LOCAL_EMULATOR_PORT := 5560
+LOCAL_EMULATOR_SERIAL := emulator-$(LOCAL_EMULATOR_PORT)
+LOCAL_EMULATOR_LOG := build/local-emulator.log
+LOCAL_EMULATOR_PID := build/local-emulator.pid
+# True when adb lists it, booted or not.
+local_emulator_listed = adb devices | grep -q '^$(LOCAL_EMULATOR_SERIAL)[[:space:]]'
+
+.PHONY: local-emulator-release local-emulator-debug local-emulator-stop _local-emulator-tools _local-emulator-start
+local-emulator-release: _local-emulator-start android-release ## Build the release .apk, then install and open it in the emulator here
+local-emulator-debug: _local-emulator-start android-debug ## Build the debug .apk, then install and open it in the emulator here
+local-emulator-stop: ## Shut the emulator here down
+
+_local-emulator-tools: _on-linux
+	@for tool in emulator adb; do
+	  command -v $$tool >/dev/null || { echo "error: no $$tool on the PATH; it comes with the Android SDK" >&2; exit 1; }
+	done
+
+# Before the build, so the emulator boots in the meantime. One that is already
+# up is used as it is, so a second run installs into it; unless we started it,
+# its pid is unknown and only the deadline catches it dying. setsid takes it
+# out of make's process group, so a Ctrl+C during the build does not kill it,
+# and keeps the pid, which the boot wait uses to notice an emulator that died.
+_local-emulator-start: _local-emulator-tools
+	@if $(local_emulator_listed); then
+	  kill -0 "$$(cat "$(LOCAL_EMULATOR_PID)" 2>/dev/null)" 2>/dev/null || rm -f "$(LOCAL_EMULATOR_PID)"
+	  exit 0
+	fi
+	avd="$(EMULATOR_AVD)"
+	[ -n "$$avd" ] || avd=$$(emulator -list-avds | head -n 1)
+	[ -n "$$avd" ] || { echo "error: no Android virtual device; make one in Android Studio's Device Manager, or with avdmanager" >&2; exit 1; }
+	echo "==> starting the emulator ($$avd)"
+	mkdir -p build
+	nohup setsid emulator -avd "$$avd" -port $(LOCAL_EMULATOR_PORT) >"$(LOCAL_EMULATOR_LOG)" 2>&1 </dev/null &
+	echo $$! >"$(LOCAL_EMULATOR_PID)"
+
+local-emulator-release local-emulator-debug:
+	@export ANDROID_SERIAL=$(LOCAL_EMULATOR_SERIAL)
+	echo "==> waiting for Android to boot"
+	deadline=$$((SECONDS + $(EMULATOR_BOOT_SECONDS)))
+	until [ "$$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null </dev/null | tr -d '\r')" = 1 ]; do
+	  pid=$$(cat "$(LOCAL_EMULATOR_PID)" 2>/dev/null || true)
+	  if [ $$SECONDS -ge $$deadline ] || { [ -n "$$pid" ] && ! kill -0 "$$pid" 2>/dev/null; }; then
+	    echo "error: no booted $(LOCAL_EMULATOR_SERIAL); adb says:" >&2
+	    timeout 10 adb devices >&2 || true
+	    echo "The emulator's log ($(LOCAL_EMULATOR_LOG)):" >&2
+	    tail -n 20 "$(LOCAL_EMULATOR_LOG)" >&2 || true
+	    exit 1
+	  fi
+	  sleep 2
+	done
+	echo "==> installing"
+	adb install -r build/app/outputs/flutter-apk/app-$(MODE).apk
+	adb shell am start -S -W -n $(APP_ID)$(call if_debug,.debug)/$(APP_ID).MainActivity
+	echo "Closing the emulator's window shuts it down, as does make local-emulator-stop."
+
+# Like closing its window, this saves a snapshot, which makes the next start
+# quick.
+local-emulator-stop: _local-emulator-tools
+	@if ! $(local_emulator_listed); then echo "No emulator is running on port $(LOCAL_EMULATOR_PORT)"; exit 0; fi
+	adb -s $(LOCAL_EMULATOR_SERIAL) emu kill >/dev/null
+	deadline=$$((SECONDS + 60))
+	while $(local_emulator_listed); do
+	  [ $$SECONDS -lt $$deadline ] || { echo "error: $(LOCAL_EMULATOR_SERIAL) is still running a minute later" >&2; exit 1; }
+	  sleep 1
+	done
+	rm -f "$(LOCAL_EMULATOR_PID)"
+	echo "Stopped the emulator"
+
 ##@ Android emulator on another machine, over SSH (run on Linux)
 
 # The host needs adb, and an emulator that the systemd user service named here
@@ -152,10 +232,10 @@ EMULATOR_SERIAL  := emulator-5554
 EMULATOR_BOOT_SECONDS := 300
 EMULATOR_LOG     := build/emulator.log
 
-.PHONY: emulator-release emulator-debug emulator-stop _emulator-host _emulator-start
-emulator-release: _emulator-start android-release ## Build the release .apk, then install and open it there
-emulator-debug: _emulator-start android-debug ## Build the debug .apk, then install and open it there
-emulator-stop: ## Shut the emulator down; it uses a few GB while it runs
+.PHONY: remote-emulator-release remote-emulator-debug remote-emulator-stop _emulator-host _emulator-start
+remote-emulator-release: _emulator-start android-release ## Build the release .apk, then install and open it there
+remote-emulator-debug: _emulator-start android-debug ## Build the debug .apk, then install and open it there
+remote-emulator-stop: ## Shut the emulator down; it uses a few GB while it runs
 
 # One SSH connection, left open for a while after its last use, carries every
 # command, the host's adb server and the screen. So there is one sign-in.
@@ -186,8 +266,8 @@ _emulator-start: _emulator-host
 # adb connection can reset, mostly soon after the emulator starts, and scrcpy
 # then exits with 2, or with 1 if it was still starting. So it is reopened,
 # until you close it (0) or it fails to start five times, as it does after
-# emulator-stop.
-emulator-release emulator-debug:
+# remote-emulator-stop.
+remote-emulator-release remote-emulator-debug:
 	@$(on_emulator_host) true
 	ssh -F /dev/null -S "$(emulator_socket)" -O forward \
 	  -L 127.0.0.1:$(EMULATOR_ADB_PORT):localhost:5037 \
@@ -217,10 +297,10 @@ emulator-release emulator-debug:
 	  done' \
 	  >>"$(EMULATOR_LOG)" 2>&1 </dev/null &
 	echo "Its screen is in the '$(APP_NAME) (Android)' window (log: $(EMULATOR_LOG))."
-	echo "Closing that leaves the emulator running; make emulator-stop shuts it down."
+	echo "Closing that leaves the emulator running; make remote-emulator-stop shuts it down."
 
 # Stopping it saves a snapshot, which makes the next start quick.
-emulator-stop: _emulator-host
+remote-emulator-stop: _emulator-host
 	@$(on_emulator_host) systemctl --user stop $(EMULATOR_SERVICE)
 	echo "Stopped the emulator"
 

@@ -18,6 +18,10 @@
 #                       environment.
 #   FLUTTER_PI_BINARY   a flutter-pi to put in the Pi AppImage instead of our
 #                       patched one; empty keeps flutterpi_tool's stock binary
+#   EMULATOR_HOST       the machine whose Android emulator the `emulator`
+#                       targets use. Also read from the environment, or from
+#                       `git config brainframe.emulatorHost`, which every
+#                       worktree shares and no commit can contain.
 #   ARGS                extra arguments for `run` and the `setup` targets
 #
 # docs/appimage.md explains the Linux packaging. On Windows, run make from Git
@@ -137,6 +141,88 @@ android-debug: ## Debug .apk; installs beside the release one
 android-release android-debug:
 	@flutter build apk --$(MODE)
 	@echo "Built build/app/outputs/flutter-apk/app-$(MODE).apk"
+
+##@ Android emulator on another machine, over SSH (run on Linux)
+
+# The host needs adb, and an emulator that the systemd user service named here
+# starts. README.md ("Android emulator on another machine") covers the setup.
+EMULATOR_HOST    ?= $(shell git config brainframe.emulatorHost)
+EMULATOR_SERVICE := android-emulator
+EMULATOR_SERIAL  := emulator-5554
+EMULATOR_BOOT_SECONDS := 300
+EMULATOR_LOG     := build/emulator.log
+
+.PHONY: emulator-release emulator-debug emulator-stop _emulator-host _emulator-start
+emulator-release: _emulator-start android-release ## Build the release .apk, then install and open it there
+emulator-debug: _emulator-start android-debug ## Build the debug .apk, then install and open it there
+emulator-stop: ## Shut the emulator down; it uses a few GB while it runs
+
+# One SSH connection, left open for a while after its last use, carries every
+# command, the host's adb server and the screen. So there is one sign-in.
+#
+# ClearAllForwardings leaves out any forwards ~/.ssh/config has for the host: a
+# second copy of one can fail, or take the first away from another session.
+EMULATOR_ADB_PORT    := 5038
+EMULATOR_SCREEN_PORT := 27183
+emulator_socket = $(or $(XDG_RUNTIME_DIR),$(HOME)/.ssh)/brainframe-emulator-$(EMULATOR_HOST).sock
+on_emulator_host = ssh -S "$(emulator_socket)" -o ControlMaster=auto -o ControlPersist=10m \
+  -o ClearAllForwardings=yes -o ForwardAgent=no "$(EMULATOR_HOST)"
+
+_emulator-host: _on-linux
+	@[ -n "$(EMULATOR_HOST)" ] || { echo "error: no emulator host set; run: git config brainframe.emulatorHost <hostname>" >&2; exit 1; }
+	for tool in ssh adb scrcpy; do
+	  command -v $$tool >/dev/null || { echo "error: no $$tool on the PATH" >&2; exit 1; }
+	done
+
+# Before the build, so that signing in is the first thing that happens and the
+# emulator boots in the meantime.
+_emulator-start: _emulator-host
+	@echo "==> starting the emulator (SSH may want your key or password)"
+	$(on_emulator_host) systemctl --user start $(EMULATOR_SERVICE)
+
+# The ports are added to the open connection, which ignores ones it already
+# has. -F /dev/null because ClearAllForwardings would drop these too. The lock
+# is held by the open window, so a second run installs into that one. The
+# adb connection can reset, mostly soon after the emulator starts, and scrcpy
+# then exits with 2, or with 1 if it was still starting. So it is reopened,
+# until you close it (0) or it fails to start five times, as it does after
+# emulator-stop.
+emulator-release emulator-debug:
+	@$(on_emulator_host) true
+	ssh -F /dev/null -S "$(emulator_socket)" -O forward \
+	  -L 127.0.0.1:$(EMULATOR_ADB_PORT):localhost:5037 \
+	  -L 127.0.0.1:$(EMULATOR_SCREEN_PORT):localhost:$(EMULATOR_SCREEN_PORT) "$(EMULATOR_HOST)" \
+	  || { echo "error: ports $(EMULATOR_ADB_PORT) and $(EMULATOR_SCREEN_PORT) have to be free here; is another tunnel open?" >&2; exit 1; }
+	export ADB_SERVER_SOCKET=tcp:127.0.0.1:$(EMULATOR_ADB_PORT) ANDROID_SERIAL=$(EMULATOR_SERIAL)
+	echo "==> waiting for Android to boot"
+	deadline=$$((SECONDS + $(EMULATOR_BOOT_SECONDS)))
+	until [ "$$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null </dev/null | tr -d '\r')" = 1 ]; do
+	  if [ $$SECONDS -ge $$deadline ] || ! $(on_emulator_host) systemctl --user --quiet is-active $(EMULATOR_SERVICE); then
+	    echo "error: no booted $(EMULATOR_SERIAL) on the host's adb server, which says:" >&2
+	    timeout 10 adb devices >&2 || true
+	    echo "The emulator's log:" >&2
+	    $(on_emulator_host) journalctl --user -u $(EMULATOR_SERVICE) -n 20 --no-pager >&2
+	    exit 1
+	  fi
+	  sleep 2
+	done
+	echo "==> installing"
+	adb install -r build/app/outputs/flutter-apk/app-$(MODE).apk
+	adb shell am start -S -W -n $(APP_ID)$(call if_debug,.debug)/$(APP_ID).MainActivity
+	nohup flock -n "$(emulator_socket).lock" bash -c 'failures=0
+	  while [ $$failures -lt 5 ]; do
+	    scrcpy --force-adb-forward --port=$(EMULATOR_SCREEN_PORT) --window-title="$(APP_NAME) (Android)"
+	    case $$? in 0) exit ;; 2) failures=0 ;; *) failures=$$((failures + 1)) ;; esac
+	    sleep 3
+	  done' \
+	  >>"$(EMULATOR_LOG)" 2>&1 </dev/null &
+	echo "Its screen is in the '$(APP_NAME) (Android)' window (log: $(EMULATOR_LOG))."
+	echo "Closing that leaves the emulator running; make emulator-stop shuts it down."
+
+# Stopping it saves a snapshot, which makes the next start quick.
+emulator-stop: _emulator-host
+	@$(on_emulator_host) systemctl --user stop $(EMULATOR_SERVICE)
+	echo "Stopped the emulator"
 
 ##@ macOS and iOS: an .app (build on a Mac)
 

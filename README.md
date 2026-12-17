@@ -116,6 +116,27 @@ admin needed) so `scripts\install.ps1` runs directly thereafter:
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
+### Android emulator on another machine
+
+`make emulator-debug` (or `emulator-release`) builds the `.apk` here, starts the
+Android emulator on another machine, installs and opens the app there, and shows
+the emulator's screen in a window here. Run it again with the window open to
+install a new build. `make emulator-stop` shuts the emulator down; closing the
+window does not.
+
+Name the machine once. The setting stays in your clone's `.git/config`, so it is
+never committed, and every worktree uses it:
+
+```bash
+git config brainframe.emulatorHost android-box.example
+```
+
+- **Here (Linux):** the Android SDK, with `adb` on your PATH, and `scrcpy`.
+- **On the other machine:** SSH access, and a systemd user service named
+  `android-emulator` that starts an x86-64 virtual device with no window, and
+  an adb server on its usual port that outlives the SSH session. The variables
+  above the `emulator` targets in the [`Makefile`](Makefile) hold the names.
+
 ## Translations
 
 BrainFrame is built to be translated — the interface, the built-in names, and

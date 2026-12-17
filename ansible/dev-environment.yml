@@ -17,7 +17,7 @@
 #
 # Flutter is the one prerequisite this does not install: it is a large SDK
 # pinned in pubspec.yaml (environment.flutter), and the play stops early if
-# `flutter` is not on PATH. Windows is covered by scripts/install.ps1; macOS is
+# `flutter` is not on PATH or is another version. Windows is covered by scripts/install.ps1; macOS is
 # not covered yet.
 
 - name: BrainFrame dev environment
@@ -32,6 +32,7 @@
     home: "{{ lookup('env', 'HOME') }}"
     local_bin: "{{ home }}/.local/bin"
     pub_cache_bin: "{{ lookup('env', 'PUB_CACHE') | default(home + '/.pub-cache', true) }}/bin"
+    flutter_pin: "{{ (lookup('file', repo_root + '/pubspec.yaml') | from_yaml).environment.flutter }}"
     # Check mode cannot evaluate a step whose tool the package step would only
     # have installed; such steps are skipped and reported in the summary.
     packages_pending: "{{ ansible_check_mode and packages is defined and packages is changed }}"
@@ -152,6 +153,27 @@
           directory on PATH, then re-run.
         quiet: true
 
+    # Another version formats files differently and rewrites pubspec.lock. A new
+    # SDK prints its own download progress before the JSON.
+    - name: Read the Flutter version
+      ansible.builtin.command: flutter --version --machine
+      register: flutter_version
+      changed_when: false
+      check_mode: false
+
+    - name: Check Flutter is the pinned version
+      ansible.builtin.assert:
+        that: flutter_found == flutter_pin
+        fail_msg: >-
+          Found Flutter {{ flutter_found | default('of an unknown version', true) }}, but
+          pubspec.yaml pins {{ flutter_pin }}. Switch it, or put the pinned SDK
+          first on PATH, then re-run; this play does not change an SDK you
+          already have.
+        quiet: true
+      vars:
+        flutter_found: >-
+          {{ flutter_version.stdout | regex_findall('"frameworkVersion": *"([^"]+)"') | first | default('') }}
+
     # ---- 3. user-level tools -----------------------------------------------
     - name: Install pre-commit
       ansible.builtin.command: uv tool install pre-commit
@@ -176,6 +198,31 @@
       args:
         creates: "{{ pub_cache_bin }}/coverde"
       register: coverde
+
+    # `flutter pub get` also generates the git-ignored lib/l10n/gen, without
+    # which nothing compiles. --enforce-lockfile keeps it from changing
+    # pubspec.lock.
+    - name: Probe the app's packages
+      ansible.builtin.command: >-
+        grep -qs '"flutterVersion": "{{ flutter_pin }}"' .dart_tool/package_config.json
+      args:
+        chdir: "{{ repo_root }}"
+      register: package_map
+      changed_when: false
+      failed_when: false
+      check_mode: false
+
+    - name: Probe the generated translations
+      ansible.builtin.stat:
+        path: "{{ repo_root }}/lib/l10n/gen/app_localizations.dart"
+      register: l10n_gen
+
+    - name: Fetch the app's packages
+      ansible.builtin.command: flutter pub get --enforce-lockfile
+      args:
+        chdir: "{{ repo_root }}"
+      when: package_map.rc != 0 or not l10n_gen.stat.exists
+      changed_when: true
 
     # ---- 4. git ------------------------------------------------------------
     # pre-commit stage: markdownlint, dart format, flutter analyze, the l10n
@@ -251,6 +298,8 @@
           {{
             ([packages | default({}), uv, precommit, markdownlint, coverde, profile]
              | select('changed') | length > 0)
+            or package_map.rc != 0
+            or not l10n_gen.stat.exists
             or hooks.rc != 0
             or blame_setting.stdout != '.git-blame-ignore-revs'
           }}

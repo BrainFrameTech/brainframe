@@ -85,8 +85,9 @@ On Debian or Ubuntu, `make setup` runs an Ansible playbook,
 build dependencies, AppImage packaging, and the `tool/appshot.sh` visual
 verification stack), the user-level tooling (uv, pre-commit, markdownlint-cli2,
 coverde), wires the git hooks, and adds the tool directories to your PATH in
-`~/.profile`. Install Flutter yourself first; the playbook checks for it but
-does not install it. Then, from the repo root:
+`~/.profile`, and fetches the app's packages. Install Flutter yourself first, at
+the version `pubspec.yaml` pins; the playbook checks for it but does not install
+it. Then, from the repo root:
 
 ```bash
 sudo apt install ansible make
@@ -100,7 +101,10 @@ OS, and installs the pinned Flutter if it is missing (see
 
 `make setup-check` and `make setup-pi-check` validate without changing anything.
 macOS is not covered yet. On Windows, run `scripts/install.ps1` (add `-Check` to
-validate only), and run `make` from Git Bash.
+validate only), and run `make` from Git Bash. The script installs Node, uv and
+make through `winget`, the same lint and coverage tools as above, and the git
+hooks. Flutter, Visual Studio's C++ tools and Windows' Developer Mode are yours
+to set up: it checks each one and prints what to do.
 
 On Windows, PowerShell's default execution policy blocks unsigned scripts. Run
 the installer once with a bypass:

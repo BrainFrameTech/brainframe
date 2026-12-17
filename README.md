@@ -120,13 +120,33 @@ admin needed) so `scripts\install.ps1` runs directly thereafter:
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
+### Android emulator on this machine
+
+`make local-emulator-debug` (or `local-emulator-release`) starts an Android
+emulator here, builds the `.apk` while it boots, then installs and opens the app
+in it. Run it again with the emulator up to install a new build.
+`make local-emulator-stop` shuts the emulator down, and so does closing its
+window.
+
+It needs the Android SDK, with `emulator` and `adb` on your PATH, and a virtual
+device, made in Android Studio's Device Manager or with `avdmanager`. It starts
+the first one `emulator -list-avds` names; to pick another, name it once:
+
+```bash
+git config brainframe.emulatorAvd Pixel_9_API_36
+```
+
+The emulator runs on console port 5560, so these targets leave alone one you
+started some other way. Its output goes to `build/local-emulator.log`. This is
+Linux only for now.
+
 ### Android emulator on another machine
 
-`make emulator-debug` (or `emulator-release`) builds the `.apk` here, starts the
-Android emulator on another machine, installs and opens the app there, and shows
-the emulator's screen in a window here. Run it again with the window open to
-install a new build. `make emulator-stop` shuts the emulator down; closing the
-window does not.
+`make remote-emulator-debug` (or `remote-emulator-release`) builds the `.apk`
+here, starts the Android emulator on another machine, installs and opens the app
+there, and shows the emulator's screen in a window here. Run it again with the
+window open to install a new build. `make remote-emulator-stop` shuts the
+emulator down; closing the window does not.
 
 Name the machine once. The setting stays in your clone's `.git/config`, so it is
 never committed, and every worktree uses it:
@@ -139,7 +159,8 @@ git config brainframe.emulatorHost android-box.example
 - **On the other machine:** SSH access, and a systemd user service named
   `android-emulator` that starts an x86-64 virtual device with no window, and
   an adb server on its usual port that outlives the SSH session. The variables
-  above the `emulator` targets in the [`Makefile`](Makefile) hold the names.
+  above the `remote-emulator` targets in the [`Makefile`](Makefile) hold the
+  names.
 
 ## Translations
 

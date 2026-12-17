@@ -5,7 +5,9 @@
 .DESCRIPTION
     The Windows counterpart to the Debian/Ubuntu playbook,
     ansible/dev-environment.yml (which `make setup` runs). Same tool
-    checks, same exit contract:
+    checks, same exit contract. What winget can install quickly (Node, uv,
+    make) it installs; Flutter, Visual Studio and Developer Mode it checks,
+    and says how to set up:
 
         scripts\install.ps1            set up the environment (install missing
                                        tooling, wire git hooks)
@@ -54,6 +56,53 @@ function Test-Cmd {
     [bool](Get-Command $Name -ErrorAction SilentlyContinue)
 }
 
+# Add the PATH entries an installer has just saved to this session, which still
+# has the PATH it started with.
+function Update-SessionPath {
+    foreach ($scope in @('Machine', 'User')) {
+        foreach ($dir in ([string][Environment]::GetEnvironmentVariable('Path', $scope) -split ';')) {
+            if ($dir -and ($env:PATH -split ';') -notcontains $dir) { $env:PATH += ";$dir" }
+        }
+    }
+}
+
+# Put a directory on PATH, for this session and for good. Not with setx, which
+# cuts the value off at 1024 characters. The registry value is read unexpanded
+# so that entries such as %USERPROFILE%\bin stay as they are.
+function Add-ToPath {
+    param([string]$Dir)
+    if (($env:PATH -split ';') -notcontains $Dir) { $env:PATH += ";$Dir" }
+    $saved = @(foreach ($scope in @('Machine', 'User')) {
+        [string][Environment]::GetEnvironmentVariable('Path', $scope) -split ';' | ForEach-Object { $_.TrimEnd('\') }
+    })
+    if ($saved -contains $Dir.TrimEnd('\')) { return }
+    $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment', $true)
+    try {
+        $raw = [string]$key.GetValue('Path', '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+        $new = (@($raw.TrimEnd(';'), $Dir) | Where-Object { $_ }) -join ';'
+        $key.SetValue('Path', $new, [Microsoft.Win32.RegistryValueKind]::ExpandString)
+    }
+    finally { $key.Close() }
+    # Deleting a variable, even one that does not exist, announces the change,
+    # so terminals opened from now on see it.
+    [Environment]::SetEnvironmentVariable('BRAINFRAME_SETUP', [NullString]::Value, 'User')
+    Write-Ok "added $Dir to your PATH"
+    $script:PathChanged = $true
+}
+$script:PathChanged = $false
+
+# Install a package, unless -Check was given or there is no winget. Its output
+# is left visible: it may ask you to accept its terms. The caller tests for the
+# tool afterwards, which says more than winget's exit code.
+function Install-WithWinget {
+    param([string]$Id)
+    if ($Check -or -not (Test-Cmd winget)) { return }
+    Write-Warn "installing $Id via winget..."
+    winget install --id $Id --exact --source winget
+    Update-SessionPath
+    $script:PathChanged = $true
+}
+
 # ---- 0. must be inside the repo -----------------------------------------
 git rev-parse --is-inside-work-tree 2>&1 | Out-Null
 if ($LASTEXITCODE -ne 0) {
@@ -66,6 +115,7 @@ Write-Host "BrainFrame environment check" -ForegroundColor White -NoNewline
 Write-Host "  ($Root)"
 
 # ---- 1. Node >= 20 -------------------------------------------------------
+if (-not (Test-Cmd node)) { Install-WithWinget 'OpenJS.NodeJS.LTS' }
 if (-not (Test-Cmd node)) {
     Write-Fail 'node not found.'
     Write-Hint "Install Node ${NodeMinMajor}+, e.g. via winget:  winget install OpenJS.NodeJS.LTS"
@@ -86,32 +136,99 @@ else {
 }
 
 # ---- 2. Flutter SDK -----------------------------------------------------
-# Flutter can't be auto-installed (it's a large SDK), so we only validate it.
+# Flutter isn't installed from here (it's a large SDK), so we only validate it.
 # The analyze (pre-commit) and coverage (pre-push) git hooks depend on it, and
-# its bundled `dart` is what installs coverde below.
-if (Test-Cmd flutter) {
-    $flutterLine = (flutter --version 2>$null | Select-Object -First 1)
-    Write-Ok $flutterLine
+# its bundled `dart` is what installs coverde below. pubspec.yaml pins the
+# version: another one formats files differently and rewrites pubspec.lock.
+$FlutterPin = [string](Select-String -LiteralPath 'pubspec.yaml' -Pattern '^\s+flutter:\s*(\d+\.\d+\.\d+)\s*$' |
+    Select-Object -First 1 | ForEach-Object { $_.Matches[0].Groups[1].Value })
+$FlutterOk = $false
+if (-not $FlutterPin) {
+    Write-Fail 'no exact environment.flutter version in pubspec.yaml.'
+    Add-Problem
+}
+elseif (Test-Cmd flutter) {
+    # A new SDK prints its own download progress before the JSON.
+    $flutterJson = (flutter --version --machine 2>$null) -join "`n"
+    $flutterVer = [regex]::Match($flutterJson, '"frameworkVersion":\s*"([^"]+)"').Groups[1].Value
+    if ($flutterVer -eq $FlutterPin) {
+        Write-Ok "Flutter $flutterVer"
+        $FlutterOk = $true
+    }
+    else {
+        if (-not $flutterVer) { $flutterVer = 'of an unknown version' }
+        $flutterRoot = Split-Path (Split-Path (Get-Command flutter | Select-Object -First 1).Source)
+        Write-Fail "Flutter $flutterVer found, but pubspec.yaml pins $FlutterPin."
+        Write-Hint "git -C `"$flutterRoot`" fetch origin tag $FlutterPin"
+        Write-Hint "git -C `"$flutterRoot`" checkout $FlutterPin"
+        Add-Problem
+    }
 }
 else {
     Write-Fail 'flutter not found — required by the analyze and coverage git hooks.'
-    Write-Hint 'Install Flutter: https://docs.flutter.dev/get-started/install/windows'
+    Write-Hint "git clone --depth 1 --branch $FlutterPin https://github.com/flutter/flutter.git `"$HOME\flutter`""
+    Write-Hint "then add $HOME\flutter\bin to your PATH, reopen the terminal and re-run this script"
+    Add-Problem
+}
+
+# ---- 2a. Developer Mode --------------------------------------------------
+# Flutter links each plugin into the project, and Windows lets an ordinary user
+# create symlinks only in Developer Mode. Without it `flutter pub get` fails.
+$devMode = Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock' `
+    -Name AllowDevelopmentWithoutDevLicense -ErrorAction SilentlyContinue
+$DevModeOk = [bool]($devMode -and $devMode.AllowDevelopmentWithoutDevLicense -eq 1)
+if ($DevModeOk) {
+    Write-Ok 'Developer Mode is on'
+}
+else {
+    Write-Fail 'Developer Mode is off — Flutter needs it to link plugins.'
+    Write-Hint 'Turn it on in the window this opens:  start ms-settings:developers'
+    Add-Problem
+}
+
+# ---- 2b. Visual Studio C++ tools ----------------------------------------
+# `flutter build windows` compiles with them. These are the requirements
+# Flutter itself looks for: either workload, with both components, in Visual
+# Studio 2019 (16) or newer. VS Code is a different product and does not count.
+$vsName = ''
+$programFiles = ${env:ProgramFiles(x86)}
+if (-not $programFiles) { $programFiles = [string]$env:ProgramFiles }
+$vswhere = "$programFiles\Microsoft Visual Studio\Installer\vswhere.exe"
+if (Test-Path -LiteralPath $vswhere) {
+    foreach ($workload in @('NativeDesktop', 'VCTools')) {
+        if ($vsName) { break }
+        $vsName = [string](& $vswhere -products '*' -latest -prerelease -version 16 -property displayName `
+            -requires "Microsoft.VisualStudio.Workload.$workload" `
+                'Microsoft.VisualStudio.Component.VC.Tools.x86.x64' `
+                'Microsoft.VisualStudio.Component.VC.CMake.Project' | Select-Object -First 1)
+    }
+}
+if ($vsName) {
+    Write-Ok "$vsName with the C++ tools"
+}
+else {
+    Write-Fail 'Visual Studio C++ tools not found — Windows builds need them.'
+    Write-Hint 'In the Visual Studio Installer, add the "Desktop development with C++" workload,'
+    Write-Hint 'or install only the build tools (several GB):'
+    Write-Hint 'winget install --id Microsoft.VisualStudio.2022.BuildTools --exact --override "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"'
     Add-Problem
 }
 
 # ---- 3. coverde (Dart global) -------------------------------------------
 # The pre-push coverage gate (tool/coverage.sh) uses coverde to filter the
 # trace and enforce the 90% threshold. `dart pub global activate` drops
-# coverde.bat into %LOCALAPPDATA%\Pub\Cache\bin, which must be on PATH for the
-# git hook to find it — so we test that `coverde` actually resolves, not just
-# that it was activated. `dart` ships with Flutter (checked above).
-$PubCacheBin = Join-Path $env:LOCALAPPDATA 'Pub\Cache\bin'
+# coverde.bat into the pub cache, which must be on PATH for the git hook to find
+# it — so we test that `coverde` actually resolves, not just that it was
+# activated. `dart` ships with Flutter (checked above).
+$PubCache = if ($env:PUB_CACHE) { $env:PUB_CACHE } else { "$env:LOCALAPPDATA\Pub\Cache" }
+$PubCacheBin = "$PubCache\bin"
+if (-not $Check -and (Test-Path -LiteralPath "$PubCacheBin\coverde.bat")) { Add-ToPath $PubCacheBin }
 function Get-CoverdeVersion {
     $line = dart pub global list 2>$null | Where-Object { $_ -match '^coverde\s' } | Select-Object -First 1
     if ($line) { ($line -split '\s+')[1] }
 }
 if (Test-Cmd coverde) {
-    $ver = Get-CoverdeVersion
+    $ver = if (Test-Cmd dart) { Get-CoverdeVersion }
     if (-not $ver) { $ver = 'present' }
     Write-Ok "coverde $ver"
 }
@@ -124,15 +241,9 @@ elseif ($Check) {
 elseif (Test-Cmd dart) {
     Write-Warn 'coverde missing — installing via dart pub global activate...'
     dart pub global activate coverde 2>&1 | Out-Null
+    if ($LASTEXITCODE -eq 0) { Add-ToPath $PubCacheBin }
     if (Test-Cmd coverde) {
         Write-Ok 'coverde installed'
-    }
-    elseif (Get-CoverdeVersion) {
-        # Activated, but the binary doesn't resolve -> pub-cache bin isn't on PATH.
-        Write-Fail 'coverde installed but not on PATH.'
-        Write-Hint "Add this to your PATH:  $PubCacheBin"
-        Write-Hint "e.g.  setx PATH `"`$env:PATH;$PubCacheBin`"   (then restart the shell)"
-        Add-Problem
     }
     else {
         Write-Fail 'dart pub global activate coverde failed — install it manually.'
@@ -164,7 +275,11 @@ elseif ($Check) {
 elseif (Test-Cmd npm) {
     Write-Warn 'markdownlint-cli2 missing — installing via npm...'
     npm install -g markdownlint-cli2 2>&1 | Out-Null
-    if ($LASTEXITCODE -eq 0 -and (Test-Cmd markdownlint-cli2)) {
+    $npmOk = ($LASTEXITCODE -eq 0)
+    # On Windows npm puts global commands in the prefix itself, not in bin.
+    $npmPrefix = [string](npm prefix -g 2>$null | Select-Object -Last 1)
+    if ($npmOk -and $npmPrefix) { Add-ToPath $npmPrefix.Trim() }
+    if ($npmOk -and (Test-Cmd markdownlint-cli2)) {
         Write-Ok 'markdownlint-cli2 installed'
     }
     else {
@@ -182,7 +297,13 @@ function Install-PreCommit {
     # Prefer uv (self-contained, manages its own tool bin), then pipx, then a
     # Python pip. On Windows the bare `pip` command is often absent even when
     # Python is installed, so fall back to `python -m pip` and the `py` launcher.
-    if     (Test-Cmd uv)     { uv tool install pre-commit         2>&1 | Out-Null; return ($LASTEXITCODE -eq 0) }
+    if     (Test-Cmd uv) {
+        uv tool install pre-commit 2>&1 | Out-Null
+        if ($LASTEXITCODE -ne 0) { return $false }
+        $uvBin = [string](uv tool dir --bin 2>$null | Select-Object -Last 1)
+        if ($uvBin) { Add-ToPath $uvBin.Trim() }
+        return $true
+    }
     elseif (Test-Cmd pipx)   { pipx install pre-commit            2>&1 | Out-Null; return ($LASTEXITCODE -eq 0) }
     elseif (Test-Cmd pip)    { pip install --user pre-commit      2>&1 | Out-Null; return ($LASTEXITCODE -eq 0) }
     elseif (Test-Cmd python) { python -m pip install --user pre-commit 2>&1 | Out-Null; return ($LASTEXITCODE -eq 0) }
@@ -201,6 +322,7 @@ elseif ($Check) {
 }
 else {
     Write-Warn 'pre-commit missing — installing...'
+    if (-not (Test-Cmd uv)) { Install-WithWinget 'astral-sh.uv' }
     if ((Install-PreCommit) -and (Test-Cmd pre-commit)) {
         Write-Ok 'pre-commit installed'
     }
@@ -262,6 +384,7 @@ if (Test-Cmd pre-commit) {
 $MakeMinMajor = 4
 $MakeInstall = 'winget install --id ezwinports.make -e'
 
+if (-not (Test-Cmd make)) { Install-WithWinget 'ezwinports.make' }
 if (Test-Cmd make) {
     $makeLine = [string](make --version 2>$null | Select-Object -First 1)   # e.g. GNU Make 4.4.1
     if ($makeLine -match '^GNU Make (\d+)' -and [int]$Matches[1] -ge $MakeMinMajor) {
@@ -273,22 +396,9 @@ if (Test-Cmd make) {
         Write-Hint "Remove it or move it later on PATH, then:  $MakeInstall"
     }
 }
-elseif ($Check -or -not (Test-Cmd winget)) {
+else {
     Write-Warn 'make not found: the Makefile build targets need it.'
     Write-Hint "$MakeInstall   (then reopen your terminals)"
-}
-else {
-    # Output is left visible: winget may ask you to accept its source terms.
-    Write-Warn 'make missing — installing via winget...'
-    winget install --id ezwinports.make -e
-    if ($LASTEXITCODE -eq 0) {
-        Write-Ok 'make installed'
-        Write-Hint 'Close and reopen your terminals, Git Bash included, so they find it.'
-    }
-    else {
-        Write-Warn 'winget did not install make; its message is above.'
-        Write-Hint 'If it says make is already installed, reopen your terminals.'
-    }
 }
 
 # ---- 9. blame skips bulk reformats --------------------------------------
@@ -314,8 +424,44 @@ else {
     }
 }
 
+# ---- 10. the app's packages ----------------------------------------------
+# `flutter pub get` also generates the git-ignored lib/l10n/gen, without which
+# nothing compiles. --enforce-lockfile keeps it from changing pubspec.lock.
+function Test-PackagesReady {
+    $map = '.dart_tool\package_config.json'
+    (Test-Path -LiteralPath 'lib\l10n\gen\app_localizations.dart') -and (Test-Path -LiteralPath $map) -and
+        (Select-String -LiteralPath $map -SimpleMatch "`"flutterVersion`": `"$FlutterPin`"" -Quiet)
+}
+if (Test-PackagesReady) {
+    Write-Ok 'app packages fetched'
+}
+elseif ($Check) {
+    Write-Fail "the app's packages are not fetched for Flutter $FlutterPin."
+    Write-Hint 'flutter pub get --enforce-lockfile'
+    Add-Problem
+}
+elseif (-not ($FlutterOk -and $DevModeOk)) {
+    Write-Fail "the app's packages are not fetched: fix Flutter and Developer Mode above first."
+    Add-Problem
+}
+else {
+    Write-Warn 'fetching the app packages...'
+    $pubGet = flutter pub get --enforce-lockfile 2>&1
+    if ($LASTEXITCODE -eq 0) {
+        Write-Ok 'app packages fetched'
+    }
+    else {
+        Write-Fail 'flutter pub get --enforce-lockfile failed:'
+        $pubGet | Select-Object -Last 8 | ForEach-Object { Write-Hint "$_" }
+        Add-Problem
+    }
+}
+
 # ---- summary -------------------------------------------------------------
 Write-Host ''
+if ($script:PathChanged) {
+    Write-Hint 'Close and reopen your terminals, Git Bash and your editor included, to pick up what was installed.'
+}
 if ($script:Problems -eq 0) {
     Write-Host 'Environment ready.' -ForegroundColor Green -NoNewline
     Write-Host ' Lint + analyze on commit, tests + coverage gate on push.'

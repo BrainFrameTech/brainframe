@@ -83,11 +83,12 @@ folder.
 On Debian or Ubuntu, `make setup` runs an Ansible playbook,
 `ansible/dev-environment.yml`. It installs the system packages (Flutter's Linux
 build dependencies, AppImage packaging, and the `tool/appshot.sh` visual
-verification stack), the user-level tooling (uv, pre-commit, markdownlint-cli2,
-coverde), wires the git hooks, and adds the tool directories to your PATH in
-`~/.profile`, and fetches the app's packages. Install Flutter yourself first, at
-the version `pubspec.yaml` pins; the playbook checks for it but does not install
-it. Then, from the repo root:
+verification stack) and the user-level tooling (uv, pre-commit,
+markdownlint-cli2, coverde), wires the git hooks, adds the tool directories to
+your PATH in `~/.profile`, and fetches the app's packages. If Flutter is missing
+it installs the version `pubspec.yaml` pins in `~/flutter`; a Flutter you
+already have is never changed, and the playbook stops if it is another version.
+From the repo root:
 
 ```bash
 sudo apt install ansible make

@@ -15,10 +15,13 @@
 # check mode the play fails at the end if anything is missing, so it doubles as
 # an "am I ready?" check (`make setup-check`).
 #
-# Flutter is the one prerequisite this does not install: it is a large SDK
-# pinned in pubspec.yaml (environment.flutter), and the play stops early if
-# `flutter` is not on PATH or is another version. Windows is covered by scripts/install.ps1; macOS is
-# not covered yet.
+# Flutter is installed at the version pubspec.yaml pins (environment.flutter)
+# when it is missing. An SDK you already have is never changed: the play stops
+# early if it is another version. To put a new one somewhere other than
+# ~/flutter, pass `-e flutter_dir=DIR` (with make: ARGS="-e flutter_dir=DIR"),
+# and pass it on every run, since the PATH block in ~/.profile follows it.
+#
+# Windows is covered by scripts/install.ps1; macOS is not covered yet.
 
 - name: BrainFrame dev environment
   hosts: localhost
@@ -32,15 +35,17 @@
     home: "{{ lookup('env', 'HOME') }}"
     local_bin: "{{ home }}/.local/bin"
     pub_cache_bin: "{{ lookup('env', 'PUB_CACHE') | default(home + '/.pub-cache', true) }}/bin"
+    flutter_dir: "{{ home }}/flutter"
     flutter_pin: "{{ (lookup('file', repo_root + '/pubspec.yaml') | from_yaml).environment.flutter }}"
     # Check mode cannot evaluate a step whose tool the package step would only
     # have installed; such steps are skipped and reported in the summary.
     packages_pending: "{{ ansible_check_mode and packages is defined and packages is changed }}"
 
   # So steps later in the play find the user-level tools installed earlier in
-  # it, before ~/.profile has been re-read.
+  # it, before ~/.profile has been re-read. flutter_dir goes last, so a Flutter
+  # already on PATH wins over it.
   environment:
-    PATH: "{{ local_bin }}:{{ pub_cache_bin }}:{{ lookup('env', 'PATH') }}"
+    PATH: "{{ local_bin }}:{{ pub_cache_bin }}:{{ lookup('env', 'PATH') }}:{{ flutter_dir }}/bin"
 
   tasks:
     # ---- 1. system packages ------------------------------------------------
@@ -134,32 +139,60 @@
         quiet: true
       when: not packages_pending
 
-    # Flutter cannot be installed from here (see the header). The analyze
-    # (pre-commit) and coverage (pre-push) hooks need it, and its bundled
-    # `dart` installs coverde below.
+    # ---- 3. Flutter --------------------------------------------------------
+    # The analyze (pre-commit) and coverage (pre-push) hooks need it, and its
+    # bundled `dart` installs coverde below.
     - name: Probe Flutter
-      ansible.builtin.shell: command -v flutter && command -v dart
+      ansible.builtin.shell: command -v flutter # noqa: command-instead-of-shell
       register: flutter
       changed_when: false
       failed_when: false
       check_mode: false
 
-    - name: Check Flutter is installed
-      ansible.builtin.assert:
-        that: flutter.rc == 0
-        fail_msg: >-
-          flutter (and its bundled dart) not found on PATH. Install Flutter
-          (https://docs.flutter.dev/get-started/install/linux), put its bin/
-          directory on PATH, then re-run.
-        quiet: true
+    # A shallow clone of the one tag, as in flutter-pi.yml: the release tarball
+    # is far larger, and there is none for arm64 Linux. `update: false` leaves
+    # alone a repository that is already at flutter_dir but is not Flutter.
+    - name: Install Flutter
+      ansible.builtin.git:
+        repo: https://github.com/flutter/flutter.git
+        dest: "{{ flutter_dir }}"
+        version: "{{ flutter_pin }}"
+        depth: 1
+        single_branch: true
+        update: false
+      when: flutter.rc != 0
 
-    # Another version formats files differently and rewrites pubspec.lock. A new
-    # SDK prints its own download progress before the JSON.
+    - name: Work out whether Flutter is still to be installed
+      ansible.builtin.set_fact:
+        flutter_pending: "{{ ansible_check_mode and flutter.rc != 0 }}"
+
+    - name: Locate Flutter and its bundled Dart
+      ansible.builtin.shell: command -v flutter && command -v dart
+      register: flutter_bin
+      changed_when: false
+      failed_when: false
+      check_mode: false
+
+    - name: Check Flutter and its bundled Dart are usable
+      ansible.builtin.assert:
+        that: flutter_bin.rc == 0
+        fail_msg: >-
+          flutter and its bundled dart were not both found on PATH or in
+          {{ flutter_dir }}/bin. If {{ flutter_dir }} holds something else, or
+          an incomplete Flutter, move it away or pass -e flutter_dir=DIR, then
+          re-run.
+        quiet: true
+      when: not flutter_pending
+
+    # Another version formats files differently and rewrites pubspec.lock. The
+    # first run of a new SDK downloads its Dart SDK, about 230 MB, and prints
+    # the progress before the JSON.
     - name: Read the Flutter version
       ansible.builtin.command: flutter --version --machine
       register: flutter_version
       changed_when: false
       check_mode: false
+      when: not flutter_pending
 
     - name: Check Flutter is the pinned version
       ansible.builtin.assert:
@@ -170,11 +203,12 @@
           first on PATH, then re-run; this play does not change an SDK you
           already have.
         quiet: true
+      when: not flutter_pending
       vars:
         flutter_found: >-
           {{ flutter_version.stdout | regex_findall('"frameworkVersion": *"([^"]+)"') | first | default('') }}
 
-    # ---- 3. user-level tools -----------------------------------------------
+    # ---- 4. user-level tools -----------------------------------------------
     - name: Install pre-commit
       ansible.builtin.command: uv tool install pre-commit
       args:
@@ -224,7 +258,7 @@
       when: package_map.rc != 0 or not l10n_gen.stat.exists
       changed_when: true
 
-    # ---- 4. git ------------------------------------------------------------
+    # ---- 5. git ------------------------------------------------------------
     # pre-commit stage: markdownlint, dart format, flutter analyze, the l10n
     # gate. pre-push stage: the coverage gate. The hooks dir comes from git, so
     # it honors core.hooksPath and resolves inside a worktree, where .git is a
@@ -265,7 +299,7 @@
       when: blame_setting.stdout != '.git-blame-ignore-revs'
       changed_when: true
 
-    # ---- 5. PATH -----------------------------------------------------------
+    # ---- 6. PATH -----------------------------------------------------------
     - name: Put the user-level tool directories on PATH in ~/.profile
       ansible.builtin.blockinfile:
         path: "{{ home }}/.profile"
@@ -275,10 +309,16 @@
         block: |
           # uv, pre-commit and markdownlint-cli2 live in ~/.local/bin; coverde
           # (dart pub global) in the pub cache.
-          for d in "{{ local_bin }}" "{{ pub_cache_bin }}"; do
+          for d in "{{ path_dirs | join('" "') }}"; do
             case ":$PATH:" in *":$d:"*) ;; *) PATH="$PATH:$d" ;; esac
           done
           export PATH
+      vars:
+        # Flutter only when the one in use is the one in flutter_dir. Testing
+        # where it is, not whether this run installed it, keeps it in the block
+        # on later runs.
+        flutter_here: "{{ flutter_pending or flutter_bin.stdout_lines | first == flutter_dir + '/bin/flutter' }}"
+        path_dirs: "{{ [local_bin, pub_cache_bin] + ([flutter_dir + '/bin'] if flutter_here else []) }}"
       register: profile
 
     # bash reads only the first of ~/.bash_profile, ~/.bash_login, ~/.profile,
@@ -298,6 +338,7 @@
           {{
             ([packages | default({}), uv, precommit, markdownlint, coverde, profile]
              | select('changed') | length > 0)
+            or flutter_pending
             or package_map.rc != 0
             or not l10n_gen.stat.exists
             or hooks.rc != 0

@@ -37,7 +37,8 @@ names are the standard ones, not terms it has defined.
   *Settled in review* is about this model, along with most of what moved to
   the [protocol document](06-brainframe-protocol.md).
 - **Network attacker** (arguably a fourth, and still thin in the doc). Described
-  in RFC 3552's terms. "What about metadata on a local network?" belongs here.
+  in RFC 3552's terms. "Discovery reveals that a device runs BrainFrame"
+  belongs here.
 
 **Methods** (the tools, listed in the README's "How the threat model is
 built").
@@ -304,14 +305,6 @@ question.
 - [ ] **N76.** [What about metadata on blind
   peers?](01-threat-model.md#what-about-metadata-on-blind-peers): keep the list
   of what is exposed and the residual risk. Padding and relaying go to 06.
-- [ ] **N77.** [What about metadata on a local
-  network?](01-threat-model.md#what-about-metadata-on-a-local-network): keep
-  what a listener learns, and whether that is accepted. How discovery works
-  goes to 06.
-- [ ] **N78.** [What about attacks after the
-  broadcast?](01-threat-model.md#what-about-attacks-after-the-broadcast): keep
-  the tracking and spoofing threats, and defend or accept each. The mitigations
-  go to 06.
 
 ### Before acceptance
 
@@ -338,8 +331,8 @@ question.
   | File synchronization tools, Backup restoration | Keepers are warned when another tool writes to the engram |
   | Removed peers: quarantine | A removed peer's edits reach the ensemble only through a keeper |
 
-- [ ] **F34. Seven open questions remain in 01.** Two are pure threat-model
-  questions; the other five are N74–N78. Four protocol questions moved to 06.
+- [ ] **F34. Open questions remain in 01.** Two are pure threat-model
+  questions; the other three are N74–N76. Four protocol questions moved to 06.
 - [ ] **F36. Accepted risks are scattered.** Clock drag, a keeper removing
   another, a fake ensemble, and legal access to metadata are each accepted in
   their own section. Non-goals is the place to list them together.
@@ -465,29 +458,36 @@ The rest of the Codex review's protocol findings:
   one peer, re-inviting after a withdrawal, an acceptance relayed to another
   admitter, replay across invitation generations. Depends on N85's
   secret-or-public decision.
+  Invitations now carry the joining peer's connection key, so any peer,
+  including a blind one, can recognize an invited caller. It may fetch the
+  invitation and accept it; the exact messages are still undefined.
 - [ ] **N97. Peer identity and key binding.** 06 lets a removed peer ID be
   reused if its edit counter can continue, and doesn't say a key belongs to
   one ID. Define key changes, collisions (one key under two IDs, a second
   key under one ID), and which membership incarnation each signed record
   belongs to. Extends T50.
+  Each peer now has a signing key and a connection key, so this covers both.
 - [ ] **N98. Encryption beyond key length.** "At least as good as AES256"
   says nothing about authenticated encryption or nonces. Several peers
   encrypt with one group key at once; restores, clones and retries can reuse
   a nonce. Require a standard AEAD with a nonce rule that survives those,
   authenticate chunk order and completeness, and keep signing and encryption
   keys separate.
-- [ ] **N99. A signed record is not a live connection.** Anyone can replay a
-  member's public signed record; it doesn't prove the sender holds the key.
-  Inventories, missing-record requests, refusals, key requests and address
-  updates aren't signed records at all. Define proof of possession bound to
-  both ends, the ensemble and the session, and authorize each request.
-  Certificate and token checks need a clock, which 01 "Clocks cannot be
-  trusted" rules out and a Pi may lack; turning the checks off to connect
-  would be a bypass.
+  Signing and connection keys are now separate. Which key wraps the symmetric
+  key for a member is still open (#66).
+- [ ] **N99. Authorize each request on a connection.** Inventories,
+  missing-record requests, refusals, key requests and address updates aren't
+  signed records. Define which of them each kind of member may send. The other
+  half of this entry is settled: the Noise `IK` handshake proves that each end
+  holds its key, bound to the ensemble and the session, with no certificates
+  and no clock (06 "Finding and connecting to peers"). It leaves one known
+  risk: a stolen connection key exposes who called that peer in the past.
 - [ ] **N100. Recovering from a stolen private key.** Rotating the symmetric
   key doesn't help while new keys are still wrapped to the stolen public key.
   Define replacing signing and encryption keys, how long old keys are kept,
   and algorithm migration. Pairs with N87.
+  The connection key needs replacing too: whoever steals it can connect as
+  that peer until the ensemble removes it.
 - [ ] **N101. The snapshot agreement names one checkpoint.** Extends N68.
   Signatures must name the document, conversion epoch, exact causal
   frontier, prior checkpoint, format, and the membership view whose signers
@@ -532,6 +532,8 @@ The rest of the Codex review's protocol findings:
   outstanding requests, retries and temp files. Set budgets per connection,
   peer, ensemble and process, with admission before allocation. Rejecting
   differently on different hardware must not split accepted history.
+  Connections, handshakes and calls now have limits in brainframe-sync's
+  connection note, decision 9, not built yet. The rest is open.
 - [ ] **N109. Plaintext hashes leak content.** A hash of a short or guessable
   note lets anyone holding it test guesses offline, and equal hashes link
   content across ensembles. ULIDs carry a creation time. Classify each

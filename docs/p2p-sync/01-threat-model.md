@@ -1162,7 +1162,10 @@ ADV10 exhausts Peer, through "Connection Attempts", by opening many connections
 that each force envelope parsing and signature checks, causing sync to stop and,
 on the 448 MB Pi, the app to be killed.
 
-Mitigation: No connection limits are documented.
+Mitigation: Designed, not built: brainframe-sync docs/design/connection.md,
+decision 9, limits unproved connections, handshake time and failed calls from
+one address, and computes one handshake at a time. An attacker with many
+addresses can still keep new connections out; proved ones are unaffected.
 
 #### T17: Tampered cloud backup restored as the keeper's edits
 
@@ -1183,13 +1186,15 @@ Mitigation: Nothing checks a restored file against what was backed up.
 - Element: Discovery, Broadcast, on the Standalone Peer diagram
 - Type: Information disclosure
 - Severity: Low
-- Status: Open
+- Status: Mitigated
 
 Anyone on the local network reads the device name and peer ID, through
 "Discovery, Broadcast", by listening to mDNS, causing the device, and so its
 owner, to be tied to BrainFrame use (A15).
 
-Mitigation: 01 "What about metadata on a local network?".
+Mitigation: The announcement holds neither. It has a random name, replaced at
+each start and network change (01, Discovery reveals that a device runs
+BrainFrame).
 
 #### T19: Malicious member encrypts the whole engram
 
@@ -1495,8 +1500,11 @@ to connect (A7, A13, A15).
 ADV10 answers discovery with many phantom peers, through "Connection Attempts",
 causing sockets, CPU and RAM to be used up trying them, worst on the Pi.
 
-Mitigation: No limits are documented. This is outgoing, unlike the connection
-flood (T16), which is incoming.
+Mitigation: Partly built. Discovery keeps at most 8 candidates from one address
+and 64 in total (brainframe-sync docs/design/peer-discovery.md, decision 5).
+Limits on calling them are designed, not built (docs/design/connection.md,
+decision 9). This is outgoing, unlike the connection flood (T16), which is
+incoming.
 
 #### T42: Path traversal writes outside the engram
 
@@ -1775,8 +1783,10 @@ Any Network Host connects, through "Connection Attempts", and reads what the
 Peer sends before checking who it is, causing the ensemble ID, peer IDs or
 member list to be exposed (A7, A13, A15).
 
-Mitigation: Checking first also has to stay cheap, or it becomes the connection
-flood (T16).
+Mitigation: Designed, not built: the caller must already know the key of the
+peer it calls and proves its own first, and every refusal is the same silence
+(brainframe-sync docs/design/connection.md, decision 4). Checking first also has
+to stay cheap, or it becomes the connection flood (T16).
 
 #### T61: Protocol downgrade
 
@@ -2174,37 +2184,6 @@ This question has moved to the [protocol document](06-brainframe-protocol.md#wha
 
 This question has moved to the [protocol document](06-brainframe-protocol.md#what-about-wildly-skewed-clocks).
 
-### What about metadata on a local network?
-
-In ["Where does sync reach?"](#where-does-sync-reach),the use of the local
-network as the first location for syncing is brought up.
-
-This invites an information discovery attack: the local network will typically
-use mDNS or a broadcast. Any listeners on the same network will find, at barest
-minimum, a service that listens. Depending on the local network broadcast
-method, this can then include that this is BrainFrame, the version of
-BrainFrame, the peer ID, and even the device name.
-
-We need to have the mechanisms known and mitigated as much as possible.
-
-This question can be closed when the complete list of metadata that must be made
-visible is known, along with the justifications for why that metadata must be
-broadcast, and how it gets broadcast.
-
-#### What about attacks after the broadcast?
-
-A stable entity being announced (such as an engram ID, or a peer ID) allows an
-attacker to track this device across networks. If any such information is
-included in the broadcast, it must be strongly justified.
-
-Anybody on that network can answer, claiming to be a peer. The public key
-signatures and membership lists will deny access, but that still will use up
-compute resources that should go to a legitimate peer.
-
-This question can be closed when either mitigations have been defined, *or* when
-the risks have been accepted as un-mitigatable (with stated reasons why they
-can't be mitigated).
-
 ### What about crafted malicious connections or payloads?
 
 This question has moved to the [protocol document](06-brainframe-protocol.md#what-about-crafted-malicious-connections-or-payloads).
@@ -2241,6 +2220,35 @@ For non-trust based choices, clocks are acceptable.
   question](#what-about-wildly-skewed-clocks).
 - Last writer wins for non-markdown files (PDF, JPG, etc). The same risk is true
   as for CRDTs, and this is known and accepted.
+
+### Discovery reveals that a device runs BrainFrame
+
+Sync looks for peers on the local network first (["Where does sync
+reach?"](#where-does-sync-reach)), by announcing itself over mDNS. Anyone on that
+network can read the announcement. It holds only what finding a peer needs:
+
+- The service type, `_brainframe._tcp`, so peers recognize each other
+- A random name, because mDNS requires a unique one. It is replaced each time
+  discovery starts and each time the device changes network.
+- The device's address and port, so peers can connect
+- The version of the announcement format, so it can change later
+
+It never includes the device name, peer ID, ensemble ID, engram name, a public
+key, or the version of BrainFrame.
+
+**Accepted:** a listener learns that a device at that address runs BrainFrame,
+and when. A vaguer service name would hide little, because the source is public.
+
+**Tracking.** Nothing in the announcement stays the same from one network to the
+next. The device's hardware address, or a name its operating system announces,
+may still identify it. BrainFrame can't prevent that.
+
+**False answers.** Anyone on the network can answer, claiming to be a peer. An
+answer is only a hint: a connection succeeds only with a peer that proves it
+holds a member's key. Answers still cost work to try, which T41 covers.
+
+The details are in brainframe-sync's [peer discovery
+note](https://github.com/BrainFrameTech/brainframe-sync/blob/main/docs/design/peer-discovery.md).
 
 ### Membership listings
 

@@ -149,7 +149,7 @@ uses them the same way.
   ensemble. Removed peers are not considered part of the ensemble.
 - **Keeper**: a single human who accesses the ensemble using one or more peers.
 - **Membership list**: the list of peers that are currently participating in an
-  ensemble, along with each member's public key and what kind each member is:
+  ensemble, along with each member's public keys and what kind each member is:
   reading, writing, or blind.
 - **Peer**: one copy of one engram, kept by a program that speaks the BrainFrame
   sync protocol, known to other peers by its own peerID. Every peer stores the

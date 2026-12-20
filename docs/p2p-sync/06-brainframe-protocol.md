@@ -50,6 +50,18 @@ Its **connection key** proves that it is the one on the line. A caller must know
 the other peer's connection key before it calls, and the peer that answers looks
 up the caller's. Both therefore have to be in the records below.
 
+Comparing the design with any-sync and Syncthing added these rules:
+
+- A peer never calls its own key, and refuses a call from it.
+- A caller takes one of the limited places for unproved connections, and its
+  deadline starts, before it waits for a handshake.
+- When two connections join the same two peers, a fixed rule picks the one to
+  keep. A new connection never simply replaces the old one.
+- Addresses learned from anywhere but a person, including relays and lookup
+  services, are checked before a hosted peer calls them. Host names are looked
+  up first, then checked. Nothing a discovery packet claims is ever looked up.
+- Every limit has a test that would fail without it.
+
 ### Read Only Membership
 
 A peer is designated as reading, writing, or blind when it joins the ensemble by

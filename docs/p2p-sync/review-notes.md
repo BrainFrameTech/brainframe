@@ -555,6 +555,72 @@ The rest of the Codex review's protocol findings:
   - exhaustion and crashes: slow pre-auth work, control-record churn, a full
     disk during removal or pruning, a crash at every step.
 
+### From comparing with any-sync and Syncthing
+
+Found on 2026-12-20, by reading any-sync at `cb940c50` and Syncthing at
+`1a6045572`, and checking each finding against the code. Rules for the
+connection layer went into 06 "Finding and connecting to peers" and
+brainframe-sync's connection note.
+
+- [ ] **N111. Keep names and addresses out of what a blind peer reads.**
+  Syncthing tells its untrusted devices, its nearest thing to blind peers, the
+  folder's name and the other devices' names and addresses, unencrypted. Check
+  every record and header a blind peer can read, including membership records,
+  so that none carries an engram name, a peer or device name, or an address.
+  Extends T33 and N76.
+- [ ] **N112. Limit what an invited caller can make a peer store.** Syncthing
+  saves every unknown device that calls, under a name the caller chooses, with
+  no limit. Before an invitation matches, store nothing. After, give an
+  invited caller a fixed budget. Extends N96 and N108.
+- [ ] **N113. A recognition tag for local discovery.** Postponed in the
+  discovery note (its "Settled in review", 1). any-sync has a design to start
+  from: each side proves knowledge of a key per space, bound to a random value
+  and to both ends, with padded lengths and a constant-time comparison. Its key
+  never changes, so former members keep recognizing peers. Ours should come
+  from a key that changes when a member is removed. Depends on the key design
+  (#66). Extends T41.
+- [ ] **N114. Never derive a key from a password, or send a value that checks
+  one.** Syncthing's untrusted devices receive a value that lets them test
+  password guesses offline. If BrainFrame ever offers a passphrase, for
+  exports or recovery, nothing derived from it may leave the device.
+- [ ] **N115. A future internet lookup for peers.** If blind peers can ever be
+  found over the internet, the lookup must not be keyed by anything visible on
+  a local network, and must need authentication. Syncthing announces its
+  device ID locally and lets anyone look that ID up on its servers, so one
+  sighting on a café's Wi-Fi finds the device's internet address later.
+  Extends T18.
+- [ ] **N116. Telling a member it needs an update.** The version is mixed into
+  the handshake, so peers with no version in common get the same silence as a
+  stranger. any-sync tells the other side why it refused, which shows users
+  need the message, but would tell strangers too. Decide how a member learns
+  it, without telling anyone else. Extends T61.
+
+### From watching Anytype on the local network
+
+Recorded on 2026-12-20: Anytype's announcements and connections between two of
+our own devices, a Linux desktop and an Android phone, for 14 minutes. Only
+packets between those two were kept, and only their headers, so nothing was
+decrypted. Anytype is any-sync's app.
+
+- [ ] **N117. Choose a new listening port each time discovery starts.** Anytype
+  announces each device under a peer ID that never changes, and on a port that
+  stayed the same across restarts and network changes. Our name is random and
+  never stored, so the port is all that's left. 01 says nothing in the
+  announcement stays the same between networks, but nothing yet makes the port
+  change. Let the system pick a free port, and never store it. Extends T18.
+- [ ] **N118. Announce no addresses that aren't the one the packet comes
+  from.** The desktop's announcement listed its Docker bridge (`172.17.0.1`)
+  beside its network address. A peer that dials announced addresses tries a
+  useless one, or one inside a container on its own machine. We already use
+  the packet's source address. When the plugin registers an address record on
+  iOS, register only the network the announcement goes out on.
+- [ ] **N119. Test two peers calling each other at the same moment.** Both
+  devices dialled each other within 5 ms, twice in 14 minutes, at a restart
+  and at a network change, and ran both connections side by side. Our rule
+  keeps the call made by the lower key. Test that both ends choose the same
+  connection, that the other closes without a sync running on it, and that
+  neither side then calls again in a loop.
+
 ### Housekeeping
 
 - [ ] **F11.** `06:200`: "making this edits" ("these").

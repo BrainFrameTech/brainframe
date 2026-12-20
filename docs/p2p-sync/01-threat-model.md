@@ -1164,8 +1164,10 @@ on the 448 MB Pi, the app to be killed.
 
 Mitigation: Designed, not built: brainframe-sync docs/design/connection.md,
 decision 9, limits unproved connections, handshake time and failed calls from
-one address, and computes one handshake at a time. An attacker with many
-addresses can still keep new connections out; proved ones are unaffected.
+one address, and computes one handshake at a time. A caller takes a place and
+starts its deadline before it waits for the handshake, so one slow caller can't
+hold up the rest. An attacker with many addresses can still keep new connections
+out; proved ones are unaffected.
 
 #### T17: Tampered cloud backup restored as the keeper's edits
 
@@ -1798,8 +1800,10 @@ to stay cheap, or it becomes the connection flood (T16).
 ADV5, or ADV9 rewriting the offer in transit, asks for an older protocol
 version, causing the Peer to use weaker checks or cryptography (A1, A7).
 
-Mitigation: 06 sets no minimum version, and the version choice has to be covered
-by the signatures so ADV9 cannot change it.
+Mitigation: Designed, not built: both ends mix the protocol version into the
+handshake, so a changed offer makes it fail instead of choosing an older version
+(brainframe-sync docs/design/connection.md, decision 4). How a member learns
+that it needs an update is open (N116).
 
 #### T62: Crafted QR code or invitation exploits the parser
 

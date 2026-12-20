@@ -36,6 +36,20 @@ sync is important. As such, when the keeper turns on sync, a warning will appear
 stating that only one sync method should be used, and automatic file sync tools
 should be turned off for this engram.
 
+### Finding and connecting to peers
+
+These are designed in the brainframe-sync repository:
+
+- [Peer discovery](https://github.com/BrainFrameTech/brainframe-sync/blob/main/docs/design/peer-discovery.md)
+  finds addresses on the local network that might have a peer.
+- [Connecting to a peer](https://github.com/BrainFrameTech/brainframe-sync/blob/main/docs/design/connection.md)
+  proves who is there and encrypts what follows, using the Noise protocol.
+
+Each peer has two key pairs. Its **signing key** proves that it wrote a record.
+Its **connection key** proves that it is the one on the line. A caller must know
+the other peer's connection key before it calls, and the peer that answers looks
+up the caller's. Both therefore have to be in the records below.
+
 ### Read Only Membership
 
 A peer is designated as reading, writing, or blind when it joins the ensemble by
@@ -48,7 +62,7 @@ incomplete and rejected by the ensemble. The necessary parts of the record:
   CRDT hybrid logical clock
 - The peer ID of the joining member
 - The permission level of the joining peer (reading, writing, or blind)
-- The public key of the joining peer
+- The public signing key and public connection key of the joining peer
 - The peer ID of the peer used to approve the join
 - The approving peer's signature over the contents of the joining record
 - The type of the record: a join, a removal, permission change, bootstrapping,
@@ -68,9 +82,9 @@ Edit histories, when encrypted, *must* include the UUID of the key that was used
 to encrypt the record. Without it, it will be impossible for receiving peers to
 determine which key to use to decrypt the record.
 
-Note that the public key of a peer must remain with that peer's membership
-records, both admission and removal. It is required to validate incoming records
-from that peer.
+Note that the public signing key of a peer must remain with that peer's
+membership records, both admission and removal. It is required to validate
+incoming records from that peer.
 
 Edits from the point of removal are not valid without an existing keeper's
 approval, and that keeper must be operating a writing peer. The scenario for
@@ -421,7 +435,7 @@ incredibly important, and is also a membership record, consisting of the
 following fields:
 
 - Peer ID
-- Public key of the peer ID
+- Public signing key and public connection key of the peer ID
 - The permission level of the peer (for bootstrapping, this will *always* be
   writing)
 - The type of the record (always bootstrapping for this step)
@@ -502,25 +516,54 @@ This occurs in the form of an invitation record on the membership list.
 
 - The admitting keeper and the joining keeper have to exchange some information
   before the technical process begins.
-  - Public key fingerprints
+  - Public signing key fingerprints
+  - The joining peer's public connection key, so that peers recognize its call
   - Peer IDs
   - Ensemble ID
   - Where to connect: This can be a direct local connection, or a blind peer (or
-    the service), determined by the keepers at the time of the exchange.
+    the service), determined by the keepers at the time of the exchange. It
+    consists of an address and the public connection key *of the peer at that
+    address*, which may not be the admitting peer. This is the key itself, since
+    calling needs it. At 32 bytes, it is as short as a typical fingerprint.
   - Note that this exchange can be condensed into a single QR code exchange from
     each side.
 - The invitation includes the ID and fingerprint of the joining peer and the
-  admitting peer, as well as the full public key and signature of the admitting
-  peer.
+  admitting peer, as well as the full public signing key and signature of the
+  admitting peer. It also includes the joining peer's public connection key, so
+  that any peer holding the invitation recognizes the joining peer when it
+  calls.
 - The joining keeper accepts the invitation, which propagates an invitation
-  acceptance record. The acceptance record includes the ID and full public key
-  of the joining peer and the ID and fingerprint of admitting peer, as well as
-  the signature of the joining peer. This record is *only* accepted when the
-  peer ID and key fingerprint and signature match an existing invitation record.
+  acceptance record. The acceptance record includes the ID, full public signing
+  key and public connection key of the joining peer and the ID and fingerprint
+  of admitting peer, as well as the signature of the joining peer. This record
+  is *only* accepted when the peer ID, key fingerprint, connection key and
+  signature match an existing invitation record.
 - Once the invitation has been accepted, the membership list record is created
   that tells the ensemble the peer is allowed and with what permissions.
 - The decryption keys are then distributed to the joining peer, *unless* the
   joining peer is a blind peer.
+
+When only a blind peer can be reached by both sides, the same steps work through
+it, and the two keepers' peers never need to be online together:
+
+1. The admitting peer sends the invitation to the blind peer. Until it arrives,
+   the blind peer treats the joining peer as a stranger and hangs up, so the
+   joining peer has to try again later.
+2. The joining peer calls the blind peer, using the address and connection key
+   from the exchange. The blind peer finds the caller's connection key in the
+   invitation and lets it in, only to fetch the invitation and accept it.
+3. The joining peer checks the invitation against the fingerprint its keeper
+   received directly, then sends its acceptance.
+4. The blind peer checks that acceptance against the invitation. It can, because
+   membership records are signed but not encrypted.
+5. When the admitting peer next connects, it makes the same check, then sends
+   the membership record and the decryption keys. Those keys are encrypted to
+   the joining peer, so the blind peer carries them without being able to read
+   them.
+6. The joining peer calls again, now as a member, and collects them.
+
+A dishonest blind peer can delay or withhold any of these records, but it can't
+forge them or swap in a key of its own.
 
 Using these two record types provides the necessary signatures to the ensemble
 to prove the following:

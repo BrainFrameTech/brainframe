@@ -40,10 +40,11 @@ says how.
   - The impersonation side is T8, "Taken-over cloud account reads or deletes
     backups".
 - Discovery broadcasts the device name and peer ID to the whole network.
-  - **→ I · "Discovery, Broadcast"** (Low, Open): anyone on the local network
-    reads the device name and peer ID, through "Discovery, Broadcast", by
+  - **→ I · "Discovery, Broadcast"** (Low, Mitigated): anyone on the local
+    network reads the device name and peer ID, through "Discovery, Broadcast", by
     listening to mDNS, causing the device, and so its owner, to be tied to
-    BrainFrame use (A15). Open: 01 "What about metadata on a local network?".
+    BrainFrame use (A15). Settled: 01 "Discovery reveals that a
+    device runs BrainFrame".
   - **→ LINDDUN, Identifiability and Linkability · "Discovery, Broadcast"**:
     the same broadcast identifies the device and links its appearances across
     networks. Parked until LINDDUN import is tried.

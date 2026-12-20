@@ -10,7 +10,8 @@ how to pick it up again. The open questions themselves live in
   adversaries, assumptions and non-goals are written. The Security goals
   table is still empty.
 - **Standalone Peer diagram:** STRIDE pass complete. 74 threats, T2–T75:
-  59 Open, 10 Not applicable (accepted risks), 5 Mitigated.
+  58 Open, 10 Not applicable (accepted risks), 6 Mitigated. T18 was mitigated
+  on 2026-12-20, by discovery as built in brainframe-sync.
 - **Blind Peer diagram:** threats drafted in
   [worksheets/blind-peer-ideas.md](worksheets/blind-peer-ideas.md), not yet
   reviewed or imported.

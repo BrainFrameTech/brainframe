@@ -621,6 +621,24 @@ decrypted. Anytype is any-sync's app.
   connection, that the other closes without a sync running on it, and that
   neither side then calls again in a loop.
 
+### From building the connection layer
+
+Found on 2026-12-22, by working through two devices that share all their
+engrams, such as a person's laptop and phone.
+
+- [ ] **N120. Changing a connection key can cut an engram off for good.** A
+  call needs each end to hold the other's current connection key, and the
+  membership record that carries a new key arrives by syncing that engram.
+  The laptop moves to a new key for engram Z while the phone is off. The phone
+  calls the old key, which the laptop can no longer read, and refuses the new
+  one as a stranger's. If no other device holds Z, nothing can ever deliver
+  the new key. "Key rotation process" covers only the engram's symmetric key,
+  so nothing says yet when a connection key changes or how. Either a device
+  keeps its old connection key, and keeps answering calls to it, until every
+  member has acknowledged the new one; or a new connection key counts as
+  leaving and joining again, which needs a person on another device. Test it
+  with exactly two members. Extends N89 and N110.
+
 ### Housekeeping
 
 - [ ] **F11.** `06:200`: "making this edits" ("these").

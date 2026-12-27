@@ -533,7 +533,9 @@ The rest of the Codex review's protocol findings:
   peer, ensemble and process, with admission before allocation. Rejecting
   differently on different hardware must not split accepted history.
   Connections, handshakes and calls now have limits in brainframe-sync's
-  connection note, decision 9, not built yet. The rest is open.
+  connection note, decision 9. Incoming calls and connections are built and
+  tested (brainframe-sync #7 and #9), and outgoing calls follow the same note.
+  The rest is open.
 - [ ] **N109. Plaintext hashes leak content.** A hash of a short or guessable
   note lets anyone holding it test guesses offline, and equal hashes link
   content across ensembles. ULIDs carry a creation time. Classify each
@@ -658,6 +660,23 @@ engrams, such as a person's laptop and phone.
   member has acknowledged the new one; or a new connection key counts as
   leaving and joining again, which needs a person on another device. Test it
   with exactly two members. Extends N89 and N110.
+- [ ] **N121. BrainFrame must say when it has something to send.** An engram
+  that isn't connected waits for its turn at one of the 32 places, up to about
+  25 minutes for two devices that share 40 engrams. brainframe-sync calls at
+  once when the app says it has something to send in an engram, and that is
+  what keeps an edit from waiting its turn. The sync design (07) needs to say
+  when BrainFrame tells it: on every saved edit, or in batches, so that a
+  burst of edits doesn't start a round for each. Extends N108.
+
+- [ ] **N122. A knock refused unread looks like a member who isn't there.** A
+  caller can't tell "nobody here is that member" from "the device here was too
+  busy to read the knock", or from a knock that ran out of time. Both are
+  remembered as a miss, and that member isn't called at that address for an
+  hour, even when the app has something to send. brainframe-sync keeps its
+  failed knocks to half the other side's limit, so an honest pair shouldn't
+  meet this, but a busy device could still hide a member for an hour. Should a
+  device be able to say "busy, try later" without telling a stranger which
+  members it holds? Extends N108.
 
 ### Housekeeping
 

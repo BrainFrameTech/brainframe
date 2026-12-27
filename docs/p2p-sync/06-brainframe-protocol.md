@@ -62,6 +62,18 @@ Comparing the design with any-sync and Syncthing added these rules:
   up first, then checked. Nothing a discovery packet claims is ever looked up.
 - Every limit has a test that would fail without it.
 
+Building it added these:
+
+- Of two connections between the same two peers, the one with the lower key
+  chooses which stays, and says so with "ready" (N119).
+- A caller stays within what the answering side allows. It lets no more than
+  half of the answering side's limit of failed calls fail in a minute, since a
+  call refused unread looks just like a member who isn't there. It remembers
+  which members weren't at an address and doesn't knock for them again for an
+  hour. After a round where nothing answered, it waits before calling that
+  address again, from 30 seconds up to an hour. An engram that lost its place
+  is tried again only after the idle time, 5 minutes.
+
 ### Read Only Membership
 
 A peer is designated as reading, writing, or blind when it joins the ensemble by

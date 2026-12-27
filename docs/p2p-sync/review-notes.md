@@ -616,6 +616,17 @@ decrypted. Anytype is any-sync's app.
   useless one, or one inside a container on its own machine. We already use
   the packet's source address. When the plugin registers an address record on
   iOS, register only the network the announcement goes out on.
+
+  The first demo of two connected devices showed what the extra address costs.
+  Each device found the other at both addresses, and called it at both at
+  once. Each end then held two calls of its own, all a pair may have while a
+  duplicate is settled, and refused the call the lower key kept, so neither
+  had a connection. In brainframe-sync, the peer with the higher key now
+  keeps one call of its own to a member in progress, and tries the next
+  address only once it ends; the lower key may call every address, since it
+  closes the extras itself. Keying this on names would let anyone who copies
+  a device's name delay its calls. 06 should state the rule, since an
+  implementation that calls every address at once meets the same trap.
 - [ ] **N119. Test two peers calling each other at the same moment.** Both
   devices dialled each other within 5 ms, twice in 14 minutes, at a restart
   and at a network change, and ran both connections side by side. Test that

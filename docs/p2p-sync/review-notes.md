@@ -616,10 +616,30 @@ decrypted. Anytype is any-sync's app.
   iOS, register only the network the announcement goes out on.
 - [ ] **N119. Test two peers calling each other at the same moment.** Both
   devices dialled each other within 5 ms, twice in 14 minutes, at a restart
-  and at a network change, and ran both connections side by side. Our rule
-  keeps the call made by the lower key. Test that both ends choose the same
-  connection, that the other closes without a sync running on it, and that
-  neither side then calls again in a loop.
+  and at a network change, and ran both connections side by side. Test that
+  both ends choose the same connection, that the other closes without a sync
+  running on it, and that neither side then calls again in a loop.
+
+  Building it showed that the first rule, where each end kept the call made by
+  the lower key on its own, lets the two ends keep different connections and
+  leave the engram with none. brainframe-sync's connection note, decisions 6
+  and 9, now sets these rules, which every implementation must follow:
+
+  - **Key order.** Keys are compared byte by byte, first byte first, each read
+    as unsigned: the way a dictionary orders words, with each byte a number
+    from 0 to 255 in place of a letter. It is only a tie-breaker both ends
+    work out alone. Keys are random, so being lower carries no rank or trust.
+  - **The lower key chooses.** It keeps the first connection proved at its
+    end, sends "ready" on it at once, and closes any later one between the
+    same two peers. The other peer sends nothing but pings until "ready"
+    arrives, waits for it no longer than 10 seconds, and never closes a
+    connection for being a duplicate. A ready connection is never replaced,
+    so a stolen key can't push off a working one.
+  - **Message types.** Each message starts with a byte: 0 for a ping, 1 for
+    "ready", 2 for a sync message. A ping and "ready" carry nothing else, so a
+    sync message holds at most 65,534 bytes. Any other message ends the
+    connection: an unknown type, "ready" from the higher key or sent twice, or
+    a sync message before "ready".
 
 ### From building the connection layer
 

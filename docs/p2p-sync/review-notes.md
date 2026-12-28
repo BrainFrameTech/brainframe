@@ -712,6 +712,53 @@ where the app gives a peer addresses to call.
   needs any check (it calls LAN peers on purpose), and where a hosted peer
   learns addresses from at all, since nothing yet passes them between peers.
 
+### From designing records and files
+
+Found on 2026-12-28, designing how brainframe-sync exchanges edit records and
+files (its `docs/design/records-and-files.md`). Sizes were measured with
+`crdt_lf` 3.5.0 by its `tool/measure_records.dart`.
+
+- [ ] **N124. Put the record and file rules every peer must apply in 06.** A
+  128 KiB note brought in as one insert, as BrainFrame does, is one `crdt_lf`
+  change of about 2.9 MB: some 22 bytes for each character, since each has
+  its own ID. Every member must refuse the same records, so these were agreed
+  as protocol rules, not settings of one device:
+
+  - **Caps are per engram,** fixed when it is made: a note limit and a file
+    cap. The record cap follows from the note limit, note limit × 24 + 8 KiB,
+    so no note within the limit can be too big to sync. Changing a limit later
+    needs every member to agree (close to N90).
+  - **The header** carries the engram, the note's ULID, the edit ID, at most
+    128 dependencies each with the SHA-256 of its record, the key ID, and the
+    body's length and hash, signed with Ed25519 by the peer in the edit ID.
+    The body is sealed whole with XChaCha20-Poly1305 under a random 24-byte
+    nonce, since every member shares the engram key.
+  - **The body's encoding is pinned:** wire format 0 means `crdt_lf` change
+    schema 2. A record in a schema a peer doesn't know is quarantined, not
+    rejected, and a new schema needs a new wire format version.
+  - **Files are named on the wire by a keyed hash** of their SHA-256, so a
+    blind peer can't tell whether the engram holds a file it already knows.
+    They are sealed in pieces with the STREAM construction, under a key
+    derived for each file from a random salt.
+
+  Once built, these answer part of 06's "How to define useful file size
+  limits, record size limits, etc?", and T25, T31 and T32 for records.
+- [ ] **N125. One full-size note may not fit the Pi's memory budget.** Building
+  one 128 KiB note in `crdt_lf` took, compiled on a desktop, 154 MiB when
+  pasted in at once, 374 MiB when typed a letter at a time, and 1.3 GiB when
+  emptied and refilled a dozen times (69 MB of changes). The process alone
+  took 7 MiB, and the figures include the encoded changes held to measure
+  them, but they sit beside the 448 MB budget and the ~550 bytes per element
+  the note-size design assumed. Measure on the Pi Zero 2 W before relying on the
+  128 KiB ceiling, and say how a new member catches up on a note whose history
+  is many times its size. Extends N108.
+- [ ] **N126. Decide whether an engram's records are capped in number.** 06
+  worries about a compromised writer sending millions of small edits.
+  brainframe-sync slows a busy sender but never refuses a record for being one
+  too many, since one peer refusing what another accepts splits the history.
+  A cap on how many records an engram, a note or a writer may have would have
+  to be a rule every peer applies, decided here. Extends T38.
+
 ### Housekeeping
 
 - [ ] **F11.** `06:200`: "making this edits" ("these").

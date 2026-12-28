@@ -689,6 +689,29 @@ engrams, such as a person's laptop and phone.
   device be able to say "busy, try later" without telling a stranger which
   members it holds? Extends N108.
 
+### From building known addresses
+
+Found on 2026-12-28, building decision 10 of brainframe-sync's connection note,
+where the app gives a peer addresses to call.
+
+- [ ] **N123. Say exactly which addresses a hosted peer refuses.** 06 says a
+  hosted peer checks the addresses it learned from anywhere but a person, but
+  "private and loopback" taken literally lets through link-local addresses,
+  among them `169.254.169.254`, where cloud servers hand out their own
+  credentials. brainframe-sync calls a learned address only if it is public:
+  it refuses private, loopback, link-local, shared (CGNAT, which Tailscale
+  uses), unique-local, unspecified, multicast and broadcast addresses, and the
+  ranges kept for documentation, testing and future use. In IPv6 only
+  `2000::/3` passes. An IPv4 address carried inside IPv6 (mapped, NAT64, 6to4,
+  Teredo) is refused rather than unwrapped, since what it reaches depends on
+  the network. A host name is looked up again before each round, at most once
+  in 30 seconds, and only the addresses that passed are dialled, never the
+  name, so a second answer can't swap in an inside address. 06 should carry the
+  list, so that every hosted implementation refuses the same ones. This
+  answers T74 for hosted peers. Still open: whether a peer that isn't hosted
+  needs any check (it calls LAN peers on purpose), and where a hosted peer
+  learns addresses from at all, since nothing yet passes them between peers.
+
 ### Housekeeping
 
 - [ ] **F11.** `06:200`: "making this edits" ("these").

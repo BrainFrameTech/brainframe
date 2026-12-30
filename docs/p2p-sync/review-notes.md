@@ -741,6 +741,31 @@ files (its `docs/design/records-and-files.md`). Sizes were measured with
     They are sealed in pieces with the STREAM construction, under a key
     derived for each file from a random salt.
 
+  Settled while building the record format, on 2026-12-30, and as binding on
+  every peer:
+
+  - **A header format a peer doesn't know is rejected,** since nothing in it
+    can be checked; only an unknown `crdt_lf` schema, found inside a body
+    already authenticated, is quarantined.
+  - **A dependency held under another hash is conflicting,** like a second
+    record under one edit ID.
+  - **The body cap counts the sealed body, tag included:** note limit × 24.
+  - **A record's hash, the one dependents name, is the SHA-256 of its signed
+    header,** every byte before the signature. Sealing a change twice makes a
+    second record that conflicts with the first, so a writer seals each change
+    once.
+  - **The first byte of every record is its format version, forever,** and a
+    version a peer doesn't know is rejected before anything else is read.
+    Version 255 is never a version itself: it is reserved to mean that a
+    longer version number follows.
+  - **A header has one valid form:** dependencies in order of edit ID, none
+    twice and none the edit itself, nothing after the body. The signature
+    covers a context string naming the record kind and format first, and the
+    body's associated data is the header through the nonce.
+  - **An edit ID is unique only within a note.** A device writes every note
+    under one peer ID and each note has its own clock, so a record is known
+    by its note and edit ID, and a dependency must be in the same note.
+
   Once built, these answer part of 06's "How to define useful file size
   limits, record size limits, etc?", and T25, T31 and T32 for records.
 - [ ] **N125. One full-size note may not fit the Pi's memory budget.** Building

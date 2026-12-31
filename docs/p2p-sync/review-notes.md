@@ -815,6 +815,34 @@ files (its `docs/design/records-and-files.md`). Sizes were measured with
   and tells its app; an offer isn't signed, so that is a warning, not proof.
   Decide whether a peer should fetch the signed header as proof of a
   conflicting writer, and how an app then holds two versions of one edit.
+- [ ] **N128. Put the rules for finding what each side is missing in 06.**
+  brainframe-sync now compares notes in buckets and pulls by version vector,
+  as decided in its `records-and-files.md`, question 4. Every peer must
+  compute and enforce the same:
+  - **A note's summary** is SHA-256 of a context string, then each head's
+    edit ID and record hash in order of edit ID, counting accepted records
+    only. A note with no accepted edit isn't listed.
+  - **A note's bucket** is the first byte of SHA-256 of a context string and
+    its ID. A bucket's hash is SHA-256 of a context string, then each note's
+    ID and summary in order of ID; an empty bucket is 32 zero bytes.
+  - **Messages 10 to 14:** the 256 bucket hashes, sent once after hello; an
+    ask for a bucket's notes after a given one; a page of at most 256 notes
+    in order of ID; a version vector of at most 2,048 writers, none twice;
+    and "caught up", once every offer answering a vector is answered.
+  - **One pull waits at a time in each direction.** A second before the
+    first is answered, a page out of order or in another bucket, or a pull
+    before the asker has the other side's buckets, breaks the protocol.
+  - **Past 2,048 writers, a vector leaves out the oldest:** the other side
+    offers their edits again, which costs an offer entry each, and nothing
+    breaks.
+  - **Only members are told anything,** buckets, notes or writers.
+
+  Left open: **walking back from the heads,** for when a version vector hides
+  a gap. Its records must arrive oldest first, or each is pending and the
+  vector never moves on; so it collects edit IDs walking back, then offers
+  them in dependency order. Decide its bound on IDs held, and how a side says
+  it holds an edit, since "not wanted" also covers a full budget and a record
+  already arriving from elsewhere.
 
 ### Housekeeping
 

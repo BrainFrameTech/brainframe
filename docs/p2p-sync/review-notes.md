@@ -650,7 +650,8 @@ decrypted. Anytype is any-sync's app.
     so a stolen key can't push off a working one.
   - **Message types.** Each message starts with a byte: 0 for a ping, 1 for
     "ready", 2 for a sync message. A ping and "ready" carry nothing else, so a
-    sync message holds at most 65,534 bytes. Any other message ends the
+    sync message holds at most 65,518 bytes, the Noise maximum less its tag
+    and the type byte. Any other message ends the
     connection: an unknown type, "ready" from the higher key or sent twice, or
     a sync message before "ready".
 
@@ -783,6 +784,37 @@ files (its `docs/design/records-and-files.md`). Sizes were measured with
   too many, since one peer refusing what another accepts splits the history.
   A cap on how many records an engram, a note or a writer may have would have
   to be a rule every peer applies, decided here. Extends T38.
+- [ ] **N127. Put the rules for moving records in 06.** brainframe-sync now
+  moves records over a connection (its `records-and-files.md`, question 3).
+  Every peer must follow these, or two peers can't exchange records:
+
+  - **Each side opens with hello:** its record format version and the
+    engram's note limit and file cap. Any difference closes the connection.
+  - **Records move by offer, want, grant, piece and answer,** each one sync
+    message of its own type. An offer names at most 64 records of one note,
+    60 bytes each: the edit ID, the record's hash and its length. The
+    receiver wants those it lacks, then grants them one by one, "send it
+    now", only once it has room. At most 4 go unanswered.
+  - **Each record gets one answer, only after the receiver's app has saved
+    it,** with its verdict, or a refusal. A refused record isn't offered
+    again on that connection.
+  - **A record that stalls is dropped, not the connection:** the receiver
+    answers it refused as stalled, and the sender stops sending it. Its
+    pieces still on the way are thrown away, up to the length offered.
+  - **Anything out of turn breaks the protocol** and closes the connection:
+    an unknown type, an offer of a record of no bytes or over the cap, a
+    piece not granted or longer than offered, a second offer while one is
+    open, or replies left unread past a bound.
+  - **Only members exchange records;** an invited peer gets none.
+
+  These answer part of 06's questions on transfer, and T38 for records: a
+  sender can't make a receiver hold anything it didn't ask for.
+
+  Left open: **another version of an edit offered.** A receiver that holds
+  an edit under one hash, and is offered it under another, doesn't fetch it,
+  and tells its app; an offer isn't signed, so that is a warning, not proof.
+  Decide whether a peer should fetch the signed header as proof of a
+  conflicting writer, and how an app then holds two versions of one edit.
 
 ### Housekeeping
 

@@ -878,6 +878,46 @@ files (its `docs/design/records-and-files.md`). Sizes were measured with
   This changes the 2026-12-28 wording in brainframe-sync's
   `records-and-files.md`, where each head was offered with its dependencies.
 
+- [ ] **N130. Put the rules for moving files in 06.**
+  brainframe-sync now names, seals and moves files' bytes. A file's version
+  is an ordinary edit record holding its SHA-256 and size; these are the
+  rules for the bytes, which every peer must apply the same:
+  - **A file is named on the wire** by HMAC-SHA256 of its SHA-256, under a
+    key derived from the engram key with HKDF-SHA256 and the label
+    "brainframe-sync file name v0". A peer without the engram key can't tell
+    whether the engram holds a file it knows.
+  - **It is sealed in pieces** with the STREAM construction, as `age` does:
+    ChaCha20-Poly1305, under a key derived from the engram key, a random
+    16-byte salt and the label "brainframe-sync file v0" followed by the
+    file's name; each piece's nonce is its number in the file in 11 bytes,
+    big-endian, then 1 if it is the last. A piece reordered, cut short,
+    padded or of another file doesn't open.
+  - **Every peer cuts a file 65,500 bytes apart,** numbered from its start,
+    so a transfer picks up at a piece boundary from any sender, under a new
+    salt. An empty file is one empty piece.
+  - **Messages 7 to 9 and 20 to 22:** an ask naming the key by its ID, the
+    file, its size and the first piece wanted; whether the sender holds it,
+    and the salt; a sealed piece; a grant of more pieces, at most four
+    ahead; a cancel by the receiver; and a failure by the sender. Each names
+    a transfer the receiver numbers.
+  - **One file is sent at a time on a connection,** and one ask may wait
+    while a cancelled one unwinds. What crosses a file's end is dropped if it
+    names that file and is no more than it could be; anything else out of
+    turn breaks the protocol.
+  - **A piece that doesn't open stops that file alone,** and the connection
+    stays up.
+  - **A file arriving too slowly is stopped,** as a record is: after 10
+    seconds and 1 more for each 16 KiB still to come, counted while a piece
+    is owed. Pieces are granted at most four ahead, each once the one before
+    is written.
+  - **The file is checked whole** against the SHA-256 in its record once it
+    has arrived; a part held from a broken transfer is hashed with it, so a
+    bad part shows only then.
+  - **Only members are sent files,** and only members are asked.
+
+  Left open: **what a blind peer can check of a file,** with neither the key
+  nor the plain hash: only the size, for now. Blind peers aren't built.
+
 ### Housekeeping
 
 - [ ] **F11.** `06:200`: "making this edits" ("these").

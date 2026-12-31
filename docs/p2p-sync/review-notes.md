@@ -843,6 +843,40 @@ files (its `docs/design/records-and-files.md`). Sizes were measured with
   them in dependency order. Decide its bound on IDs held, and how a side says
   it holds an edit, since "not wanted" also covers a full budget and a record
   already arriving from elsewhere.
+- [ ] **N129. Put the rules for walking back from the heads in 06.**
+  brainframe-sync now walks back when a version vector hides a gap, and
+  answers N128's two open points. Every peer must apply the same:
+  - **The side missing edits drives the walk,** and checks its own app for
+    what it has accepted, so no message says "I hold this". It stops only at
+    accepted edits, never at one held pending, which waits on the very edit
+    the walk is looking for. It walks only a note whose summary still
+    differs after its vector is answered, once a connection.
+  - **Messages 15 to 19:** an ask for a note's heads; the heads, at most 256,
+    none twice, or a flag saying there are more; an ask for what up to 64
+    edits build on; the answer, with a 2-byte count, for those edits in the
+    order asked, each held with up to 128 dependencies or not held, then
+    following on down the dependencies they name as far as one message
+    holds, each extra answer of a dependency named earlier and none twice;
+    and an ask to offer up to 64 edits, ended by "caught up".
+  - **Records come oldest first:** the walker sorts what it found by
+    dependency before asking for it, since an edit's clock isn't checked
+    against its dependencies'.
+  - **A walk holds at most 1,024 edits.** Past that, or past 256 heads, the
+    note is fetched whole by an empty version vector, so a gap always heals
+    and an invented endless chain is cut off.
+  - **Anything out of turn breaks the protocol;** an edit asked about that
+    the other side doesn't hold is answered as not held.
+  - **Only members are told heads or dependencies.**
+  - **An edit accepted under another hash** than the other side names is a
+    warning for the app, as for an offer, and not fetched.
+
+  Its cost: a gap of 1,024 edits takes about two round trips. A side that
+  refused a record walks back to it, and takes it again to refuse it, on
+  every connection; whether to remember refusals across connections is for
+  later.
+
+  This changes the 2026-12-28 wording in brainframe-sync's
+  `records-and-files.md`, where each head was offered with its dependencies.
 
 ### Housekeeping
 

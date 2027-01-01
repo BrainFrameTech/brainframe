@@ -943,6 +943,18 @@ files (its `docs/design/records-and-files.md`). Sizes were measured with
   bigger), and whether a note several times the limit still fits in memory on
   the smallest device (N125).
 
+- [ ] **N133. Find out how long a peer may take to answer during catch-up.**
+  A device catching up asks the other side for a bucket's notes, a note's
+  heads and the dependencies of edits it is offered, and waits for each
+  answer. Nothing says how long: a member that never answers leaves catch-up
+  unfinished for as long as the connection stays up, and it is never told
+  that it broke anything. An honest side may itself take a while, since each
+  item it reads from its app gets 10 seconds. Found by an adversarial review
+  of brainframe-sync. To investigate: how long a side may take to answer
+  each request, whether a side that takes longer ends only the pull (marked
+  incomplete, the connection kept) or the whole session, and whether every
+  peer must use the same figure.
+
 ### Housekeeping
 
 - [ ] **F11.** `06:200`: "making this edits" ("these").

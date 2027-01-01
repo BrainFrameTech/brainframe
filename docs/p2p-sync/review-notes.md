@@ -918,6 +918,31 @@ files (its `docs/design/records-and-files.md`). Sizes were measured with
   Left open: **what a blind peer can check of a file,** with neither the key
   nor the plain hash: only the size, for now. Blind peers aren't built.
 
+- [ ] **N131. Find out whether an engram needs a smallest note limit.** N124
+  caps a note limit from above, at 128 KiB, but not from below. A record's
+  body may take note limit × 24 bytes, but each `crdt_lf` change also carries
+  a fixed overhead of about 80 bytes, so under a small limit a full note can't
+  be sealed. Measured in the brainframe-sync demo, with ASCII text brought in
+  as one insert: n characters make a change of about 20n + 79 bytes, plus a
+  16-byte tag, which fits only from a note limit of about 24. One character
+  alone needs a limit of about 5. To investigate: whether these figures hold
+  for typed notes and changes with many dependencies, and whether every peer
+  should refuse an engram under some floor. brainframe-sync refuses under 64
+  for now, as a margin, not a measured need.
+
+- [ ] **N132. Find out what should happen when a merged note is over its
+  note limit.** Each record is checked alone against the engram's note limit,
+  but a note is the merge of every writer's records. Two devices that each
+  fill the same note while apart each seal records within the limit, and the
+  note they merge into holds about twice it; with more writers, more. The
+  brainframe-sync demo can show it: `fill` the same note on both devices
+  while they're offline, then bring them online. brainframe-sync never merges
+  notes, so it can't see this; only the app can. To investigate:
+  whether the limit is meant for each record or for the merged note, what
+  the app does with a note over it (open it, warn, refuse edits that make it
+  bigger), and whether a note several times the limit still fits in memory on
+  the smallest device (N125).
+
 ### Housekeeping
 
 - [ ] **F11.** `06:200`: "making this edits" ("these").

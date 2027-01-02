@@ -955,6 +955,78 @@ files (its `docs/design/records-and-files.md`). Sizes were measured with
   incomplete, the connection kept) or the whole session, and whether every
   peer must use the same figure.
 
+- [ ] **N134. Find out how quickly a connection gone at one end should be
+  replaced.** When a peer loses power or roams and calls back within
+  seconds, the other end still holds the old connection, which looks alive
+  until 90 seconds of silence. The new call is then turned away as a
+  duplicate at both ends, and the two reconnect only after about 5 minutes.
+  brainframe-sync never lets a new call replace a ready connection (its
+  connection.md, decision 6), so a stolen key can't push the real peer off.
+  Pings get no reply, so an end can't check the old connection quickly.
+  Found by an adversarial review of brainframe-sync. To investigate: whether
+  5 minutes is acceptable, whether the protocol should have a ping that is
+  answered so an end can test the old connection before keeping it, and
+  what that costs against a stolen key.
+
+- [ ] **N135. Find out how far a member may keep catch-up busy.** A member
+  answering a pull can list notes that don't exist, one to a page and
+  always with more to come, each ID made to fall in the bucket asked about.
+  Memory stays bounded, but each note costs this device several questions to
+  its app, the pull never finishes, and buckets after that one are never
+  reached on that connection. This differs from N133, where the peer doesn't
+  answer at all. Found by an adversarial review of brainframe-sync. To
+  investigate: whether a pull should stop after so many notes or pages, or
+  after so many listed notes that bring nothing, and whether it then ends
+  incomplete or ends the session, given that a real bucket can hold many
+  notes.
+
+- [ ] **N136. Find out how long an offer may wait for its answers.** N133
+  covers catch-up's requests; record offers have the same gap from the other
+  side. A receiver that wants records and then never grants or answers
+  leaves the offer waiting for good, and the offers behind it fill the 8
+  places for waiting offers. Found by an adversarial review of
+  brainframe-sync. To investigate: how long an offer may wait for each
+  answer, and whether running out of time drops the offer or ends the
+  session, settled together with N133.
+
+- [ ] **N137. Find out whether a replayed knock should tell anyone
+  anything.** A knock recorded on the network and sent again, to any
+  address, is answered only by the device it was meant for, and only while
+  that device still counts the caller a member. So a listener can follow a
+  device from network to network, whatever names discovery rotates through,
+  and can tell whether a member was removed. A stranger who knows a device's
+  public key and ensemble ID may also tell a matching knock by how long the
+  device takes to close. brainframe-sync's connection.md notes that a replay
+  is answered, but not these uses of it. A device that changes network also
+  calls every device it knew at once, before discovery has run again, so the
+  addresses and ports of the old network show on the new one. Found by an
+  adversarial review of brainframe-sync. To investigate: whether knocks need
+  a freshness check, such as a time or a nonce the answering side remembers,
+  and what that costs on the smallest device, and whether a device should
+  wait for discovery before calling after a change of network.
+
+- [ ] **N138. Find out how long a made-up offer may hold up a record.** A
+  receiver claims every record it wants from an offer, up to 64, when it
+  asks for them, and drops them one at a time, each after 10 seconds of
+  nothing arriving. A member that offers 63 made-up records and then a real
+  one, and sends nothing, holds that record's claim for about 10 minutes.
+  Another device's offer of it now waits at most 10 seconds, one stall time,
+  and then fetches it anyway, so the record is delayed by that much, not
+  withheld; but the same record may then arrive twice. Found by an
+  adversarial review of brainframe-sync. To investigate: whether a record
+  should be claimed only once it is granted, or a session ended after so
+  many records dropped in one offer, whether 10 seconds is the right wait,
+  and whether any of it should be a rule every peer follows.
+
+- [ ] **N139. Find out why a device that doesn't choose connects slowly.** Of
+  two peers, the one with the lower key chooses which connection stays
+  (brainframe-sync's connection.md, decision 6). A device that doesn't choose
+  for any of its peers has been seen calling one at a time, where the limit
+  is 4, and a device with 20 such peers can take up to an hour to reach them
+  all. Keys are random, so which devices this happens to is luck. Found by an
+  adversarial review of brainframe-sync's tests. To investigate: what holds
+  the calls back, and whether the rule for who calls whom should change.
+
 ### Housekeeping
 
 - [ ] **F11.** `06:200`: "making this edits" ("these").
